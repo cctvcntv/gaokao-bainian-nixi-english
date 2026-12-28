@@ -1,0 +1,36 @@
+{
+  "name": "gaokao-100-english",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "百日逆袭 · 高考英语：图景记词、FSRS 遗忘曲线、精读与句子主动输出",
+  "scripts": {
+    "dev": "concurrently -k \"node --no-warnings server/index.js\" \"vite\"",
+    "build": "vite build",
+    "start": "node --no-warnings server/index.js",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node --no-warnings scripts/smoke.mjs",
+    "test:auth": "node --no-warnings scripts/auth-test.mjs",
+    "test:games": "node --no-warnings scripts/games-test.mjs",
+    "test:listen": "node --no-warnings scripts/listen-test.mjs",
+    "test:ai": "node --no-warnings scripts/ai-test.mjs",
+    "test": "node --no-warnings scripts/smoke.mjs && node --no-warnings scripts/auth-test.mjs && node --no-warnings scripts/games-test.mjs && node --no-warnings scripts/listen-test.mjs && node --no-warnings scripts/ai-test.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.1",
+    "recharts": "^2.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "s01", "en": "The boy who collected storms finally learned to walk through the rain.", "zh": "那个收集暴风雨的男孩，终于学会了在雨中前行。",
+    "grammar": "定语从句", "level": 1, "tags": ["读后续写"], "tip": "who collected storms 修饰 The boy；learn to do sth 表示“学会做某事”。",
+    "chunks": [{"t": "The boy", "r": "主语"}, {"t": "who collected storms", "r": "定语从句"}, {"t": "finally learned", "r": "谓语"}, {"t": "to walk through the rain", "r": "不定式宾语"}]
+  },
+  {
+    "id": "s02", "en": "Not until she opened the notebook did she realize how much she had changed.", "zh": "直到翻开笔记本，她才意识到自己改变了多少。",
+    "grammar": "部分倒装", "level": 2, "tags": ["写作高级"], "tip": "Not until + 时间状语放句首，主句用部分倒装：did she realize；how much 引导宾语从句。",
+    "chunks": [{"t": "Not until she opened the notebook", "r": "时间状语（句首）"}, {"t": "did she realize", "r": "主句（部分倒装）"}, {"t": "how much she had changed", "r": "宾语从句"}]
+  },
+  {
+    "id": "s03", "en": "What matters most is not the score, but the person you become along the way.", "zh": "最重要的不是分数，而是一路上你成为的那个人。",
+    "grammar": "主语从句 + 表语从句", "level": 2, "tags": ["写作升华"], "tip": "What matters most 是主语从句；not... but... 表并列；you become along the way 是省略关系词的定语从句。",
+    "chunks": [{"t": "What matters most", "r": "主语从句"}, {"t": "is", "r": "系动词"}, {"t": "not the score", "r": "表语（否定）"}, {"t": "but the person", "r": "表语（转折）"}, {"t": "you become along the way", "r": "定语从句"}]
+  },
+  {
+    "id": "s04", "en": "Having reviewed the words for twenty minutes, she closed the book with confidence.", "zh": "复习了二十分钟单词后，她自信地合上了书。",
+    "grammar": "现在分词完成式作状语", "level": 2, "tags": ["读后续写"], "tip": "Having done 表示动作发生在主句谓语之前；with confidence 作方式状语。",
+    "chunks": [{"t": "Having reviewed the words", "r": "完成式分词状语"}, {"t": "for twenty minutes", "r": "时间状语"}, {"t": "she closed the book", "r": "主句"}, {"t": "with confidence", "r": "方式状语"}]
+  },
+  {
+    "id": "s05", "en": "Instead of waiting for the storm to pass, he chose to walk through it.", "zh": "他没有等暴风雨过去，而是选择穿过它。",
+    "grammar": "介词短语 + 不定式", "level": 1, "tags": ["读后续写"], "tip": "instead of doing sth；choose to do sth；wait for sb/sth to do sth。",
+    "chunks": [{"t": "Instead of waiting", "r": "介词短语状语"}, {"t": "for the storm to pass", "r": "不定式复合结构"}, {"t": "he chose", "r": "主句谓语"}, {"t": "to walk through it", "r": "不定式宾语"}]
+  },
+  {
+    "id": "s06", "en": "The harder she worked, the more clearly she understood her own weaknesses.", "zh": "她越努力，就越清楚地了解自己的弱点。",
+    "grammar": "越……越……", "level": 1, "tags": ["写作高级"], "tip": "The + 比较级..., the + 比较级...；the more clearly 修饰动词 understood。",
+    "chunks": [{"t": "The harder she worked", "r": "比较级从句"}, {"t": "the more clearly", "r": "比较级状语"}, {"t": "she understood", "r": "主句"}, {"t": "her own weaknesses", "r": "宾语"}]
+  },
+  {
+    "id": "s07", "en": "It was on that rainy afternoon that she decided to sign her name.", "zh": "正是在那个下雨的午后，她决定写下自己的名字。",
+    "grammar": "强调句", "level": 1, "tags": ["读后续写"], "tip": "It was + 被强调部分 + that...；去掉 It was 和 that 后句子仍完整。",
+    "chunks": [{"t": "It was", "r": "强调句开头"}, {"t": "on that rainy afternoon", "r": "被强调的时间状语"}, {"t": "that she decided", "r": "强调句连接 + 主句"}, {"t": "to sign her name", "r": "不定式宾语"}]
+  },
+  {
+    "id": "s08", "en": "If I had known the forgetting curve earlier, I would have reviewed more wisely.", "zh": "如果我早点了解遗忘曲线，我就会更聪明地复习。",
+    "grammar": "虚拟语气（过去）", "level": 2, "tags": ["语法填空"], "tip": "与过去事实相反：if + had done，主句 would have done。",
+    "chunks": [{"t": "If I had known", "r": "条件从句（过去完成时）"}, {"t": "the forgetting curve earlier", "r": "宾语 + 时间状语"}, {"t": "I would have reviewed", "r": "主句（would have done）"}, {"t": "more wisely", "r": "方式状语"}]
+  },
+  {
+    "id": "s09", "en": "The teacher spoke so gently that even the shyest student raised her hand.", "zh": "老师说得如此温和，连最害羞的学生都举起了手。",
+    "grammar": "结果状语从句", "level": 1, "tags": ["读后续写"], "tip": "so + 形容词/副词 + that...；shyest 是最高级，even 加强语气。",
+    "chunks": [{"t": "The teacher spoke", "r": "主句"}, {"t": "so gently", "r": "程度状语"}, {"t": "that even the shyest student", "r": "结果从句主语"}, {"t": "raised her hand", "r": "从句谓语"}]
+  },
+  {
+    "id": "s10", "en": "Reading widely not only expands our vocabulary but also shapes the way we think.", "zh": "广泛阅读不仅能扩大词汇量，还能塑造我们的思维方式。",
+    "grammar": "动名词主语 + not only... but also...", "level": 1, "tags": ["写作高级"], "tip": "动名词短语 Reading widely 作主语，谓语用单数 expands；not only... but also... 连接并列谓语。",
+    "chunks": [{"t": "Reading widely", "r": "动名词主语"}, {"t": "not only expands", "r": "并列谓语 1"}, {"t": "our vocabulary", "r": "宾语"}, {"t": "but also shapes", "r": "并列谓语 2"}, {"t": "the way we think", "r": "宾语（含定语从句）"}]
+  },
+  {
+    "id": "s11", "en": "Faced with failure, she evaluated every mistake instead of blaming herself.", "zh": "面对失败，她评估每一个错误，而不是责怪自己。",
+    "grammar": "过去分词作状语", "level": 1, "tags": ["读后续写"], "tip": "Faced with... 是过去分词短语作状语，逻辑主语是 she；instead of doing sth。",
+    "chunks": [{"t": "Faced with failure", "r": "过去分词状语"}, {"t": "she evaluated", "r": "主句谓语"}, {"t": "every mistake", "r": "宾语"}, {"t": "instead of blaming herself", "r": "介词短语状语"}]
+  },
+  {
+    "id": "s12", "en": "The reason why she remained calm was that she had prepared for the worst.", "zh": "她能保持冷静的原因是，她已经做好了最坏的准备。",
+    "grammar": "表语从句", "level": 2, "tags": ["写作高级"], "tip": "The reason why... is that...；注意不能用 because 引导表语从句（口语除外）。",
+    "chunks": [{"t": "The reason", "r": "主语"}, {"t": "why she remained calm", "r": "定语从句"}, {"t": "was", "r": "系动词"}, {"t": "that she had prepared", "r": "表语从句"}, {"t": "for the worst", "r": "介词短语"}]
+  },
+  {
+    "id": "s13", "en": "It is essential that we should maintain a balance between study and rest.", "zh": "关键是，我们应该保持学习与休息的平衡。",
+    "grammar": "虚拟语气（should do）", "level": 2, "tags": ["语法填空"], "tip": "It is essential/important/necessary that sb (should) do sth；maintain a balance between A and B。",
+    "chunks": [{"t": "It is essential", "r": "形式主语 + 表语"}, {"t": "that we should maintain", "r": "主语从句（虚拟）"}, {"t": "a balance", "r": "宾语"}, {"t": "between study and rest", "r": "介词短语"}]
+  },
+  {
+    "id": "s14", "en": "Whatever difficulties you may encounter, never abandon the person you could become.", "zh": "无论你可能遇到什么困难，永远不要放弃那个你可能成为的人。",
+    "grammar": "让步状语从句", "level": 2, "tags": ["写作升华"], "tip": "Whatever = No matter what，引导让步状语从句；主句是祈使句 never abandon...。",
+    "chunks": [{"t": "Whatever difficulties", "r": "让步从句宾语"}, {"t": "you may encounter", "r": "让步从句主谓"}, {"t": "never abandon", "r": "主句祈使句"}, {"t": "the person", "r": "宾语"}, {"t": "you could become", "r": "定语从句"}]
+  },
+  {
+    "id": "s15", "en": "Only by turning small actions into daily habits can we truly change ourselves.", "zh": "只有把小小的行动变成日常习惯，我们才能真正改变自己。",
+    "grammar": "部分倒装", "level": 2, "tags": ["写作高级"], "tip": "Only + 方式状语放句首，主句用部分倒装：can we truly change；turn A into B。",
+    "chunks": [{"t": "Only by turning", "r": "only + 方式状语"}, {"t": "small actions", "r": "宾语"}, {"t": "into daily habits", "r": "介词短语"}, {"t": "can we truly change", "r": "主句（部分倒装）"}, {"t": "ourselves", "r": "宾语"}]
+  },
+  {
+    "id": "s16", "en": "So absorbed was she in the story that she forgot the time.", "zh": "她如此沉浸于故事中，以至于忘记了时间。",
+    "grammar": "so... that... 倒装", "level": 2, "tags": ["读后续写"], "tip": "So + 形容词/分词放在句首，主句倒装：So absorbed was she...；that 引导结果状语从句。",
+    "chunks": [{"t": "So absorbed", "r": "表语（句首）"}, {"t": "was she", "r": "主句（倒装）"}, {"t": "in the story", "r": "介词短语"}, {"t": "that she forgot the time", "r": "结果状语从句"}]
+  },
+  {
+    "id": "s17", "en": "Compared with a plain definition, a vivid image makes a word easier to remember.", "zh": "与平淡的释义相比，鲜明的图像让单词更容易被记住。",
+    "grammar": "过去分词作状语 + 比较", "level": 1, "tags": ["写作高级"], "tip": "Compared with... 作状语；make sth + 形容词比较级 + to do。",
+    "chunks": [{"t": "Compared with a plain definition", "r": "过去分词状语"}, {"t": "a vivid image", "r": "主语"}, {"t": "makes a word", "r": "谓语 + 宾语"}, {"t": "easier to remember", "r": "宾语补足语"}]
+  },
+  {
+    "id": "s18", "en": "The girl stood at the gate, holding an umbrella that had been turned inside out.", "zh": "女孩站在门口，举着一把已经被吹翻的伞。",
+    "grammar": "现在分词伴随状语 + 定语从句", "level": 2, "tags": ["读后续写"], "tip": "holding... 作伴随状语；that had been turned inside out 是定语从句，had been done 表示过去的过去被动。",
+    "chunks": [{"t": "The girl stood", "r": "主句"}, {"t": "at the gate", "r": "地点状语"}, {"t": "holding an umbrella", "r": "现在分词伴随状语"}, {"t": "that had been turned", "r": "定语从句"}, {"t": "inside out", "r": "宾语补足语"}]
+  },
+  {
+    "id": "s19", "en": "It is not how much you learn, but how often you return to it that makes memory last.", "zh": "让记忆持久的，不是你学了多少，而是你多久回顾一次。",
+    "grammar": "强调句 + 主语从句", "level": 3, "tags": ["写作升华"], "tip": "强调句框架 It is ... that makes memory last；被强调部分是 not how much..., but how often... 两个主语从句。",
+    "chunks": [{"t": "It is", "r": "强调句开头"}, {"t": "not how much you learn", "r": "被强调的主语从句 1"}, {"t": "but how often you return to it", "r": "被强调的主语从句 2"}, {"t": "that makes memory last", "r": "强调句剩余部分"}]
+  },
+  {
+    "id": "s20", "en": "Unless you put what you have learned into practice, knowledge will soon slip away.", "zh": "除非你把学到的东西付诸实践，否则知识很快就会溜走。",
+    "grammar": "条件状语从句 + 宾语从句", "level": 2, "tags": ["写作高级"], "tip": "Unless = If... not；put... into practice；what you have learned 是宾语从句。",
+    "chunks": [{"t": "Unless you put", "r": "条件状语从句"}, {"t": "what you have learned", "r": "宾语从句"}, {"t": "into practice", "r": "介词短语"}, {"t": "knowledge will soon slip away", "r": "主句"}]
+  },
+  {
+    "id": "s21", "en": "The moment the bell rang, the classroom fell into a tense silence.", "zh": "铃声响起的瞬间，教室陷入一片紧张的寂静。",
+    "grammar": "时间状语从句", "level": 1, "tags": ["读后续写"], "tip": "The moment 直接引导时间状语从句，相当于 as soon as；fall into silence 是常用搭配。",
+    "chunks": [{"t": "The moment", "r": "连词（时间）"}, {"t": "the bell rang", "r": "时间状语从句"}, {"t": "the classroom fell", "r": "主句"}, {"t": "into a tense silence", "r": "介词短语"}]
+  },
+  {
+    "id": "s22", "en": "There is no doubt that persistent effort will eventually pay off.", "zh": "毫无疑问，坚持不懈的努力终将得到回报。",
+    "grammar": "同位语从句", "level": 1, "tags": ["写作高级"], "tip": "There is no doubt that... 是固定句型；that 引导同位语从句说明 doubt 的内容；pay off 意为“得到回报”。",
+    "chunks": [{"t": "There is no doubt", "r": "固定句型"}, {"t": "that persistent effort", "r": "同位语从句主语"}, {"t": "will eventually pay off", "r": "同位语从句谓语"}]
+  },
+  {
+    "id": "s23", "en": "Not only did the experience inspire her, but it also transformed the way she saw failures.", "zh": "这段经历不仅激励了她，也改变了她看待失败的方式。",
+    "grammar": "not only... but also... 倒装", "level": 3, "tags": ["写作高级"], "tip": "Not only 放句首，前一个分句部分倒装 did the experience inspire；后一分句正常语序；the way she saw failures 后省略了 that/in which。",
+    "chunks": [{"t": "Not only did the experience inspire her", "r": "前分句（倒装）"}, {"t": "but it also transformed", "r": "后分句"}, {"t": "the way", "r": "宾语"}, {"t": "she saw failures", "r": "定语从句"}]
+  },
+  {
+    "id": "s24", "en": "She whispered a genuine “thank you” to the old gardener, whose words she would treasure forever.", "zh": "她轻声向老园丁说了句真诚的“谢谢”，她将永远珍藏他的话。",
+    "grammar": "非限制性定语从句", "level": 2, "tags": ["读后续写"], "tip": "whose 引导非限制性定语从句，whose words = the gardener's words；would treasure 表示过去将来。",
+    "chunks": [{"t": "She whispered", "r": "主句谓语"}, {"t": "a genuine “thank you”", "r": "宾语"}, {"t": "to the old gardener", "r": "介词短语"}, {"t": "whose words", "r": "定语从句主语"}, {"t": "she would treasure forever", "r": "定语从句主谓"}]
+  }
+]

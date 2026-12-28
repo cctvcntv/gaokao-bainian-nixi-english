@@ -1,0 +1,178 @@
+[
+  {
+    "id": "brain-forgets",
+    "title": "Why Your Brain Forgets — and How to Remember",
+    "titleZh": "大脑为什么会遗忘，又该如何记住",
+    "subtitle": "读一篇说明文，顺便学会怎样背单词",
+    "category": "学习科学",
+    "level": "适中",
+    "words": 305,
+    "minutes": 7,
+    "tags": ["说明文", "七选五同源", "今日推荐"],
+    "cover": "brain",
+    "palette": ["#12172b", "#6d5efc", "#ffb703"],
+    "lead": "遗忘不是敌人，而是一张标着复习时间的地图。",
+    "paragraphs": [
+      {"en": "You spend an hour memorizing twenty new words. By dinner, ten are gone. By tomorrow, only three remain. This is not a sign that you are lazy or hopeless. Your brain is simply doing its job: it throws away information it does not expect to need again.", "zh": "你花一个小时记住二十个新单词。到晚饭时，十个已经忘了；到明天，只剩三个。这不是懒惰或无望的证据。你的大脑只是在履行职责：丢掉它认为不会再需要的信息。"},
+      {"en": "In 1885, German psychologist Hermann Ebbinghaus tested his own memory again and again and plotted what we now call the forgetting curve. The curve drops steeply at first, then becomes flatter. Without review, most of what we learn disappears within days. The curve is not a punishment; it is a map. It tells us when to look again.", "zh": "1885 年，德国心理学家赫尔曼·艾宾浩斯一次又一次测试自己的记忆，画出了我们现在所说的“遗忘曲线”。曲线起初陡峭下降，之后渐渐变平。如果不复习，我们学到的大部分内容几天内就会消失。这条曲线不是惩罚，而是一张地图，它告诉我们什么时候该再看一眼。", "note": "主旨句：The curve is not a punishment; it is a map. 用“不是……而是……”重新定义事物，是说明文常见的开头方式。"},
+      {"en": "Modern memory research goes further. A model called FSRS describes a memory with three numbers: difficulty, stability, and retrievability. Difficulty is how hard a word is for you. Stability is how long the memory lasts before it drops to 90%; retrievability is the chance that you can recall it right now. Every time you successfully recall a word just before you forget it, its stability grows. Review too early, and you waste time. Review too late, and you have to start over.", "zh": "现代记忆研究走得更远。一个名为 FSRS 的模型用三个数字描述记忆：难度、稳定性和可提取性。难度是这个词对你来说有多难；稳定性是记忆在降到 90% 之前能维持多久；可提取性是你此刻能回忆起来的概率。每当你赶在遗忘前成功回忆一次，它的稳定性就会增长。复习太早，浪费时间；复习太晚，只能从头再来。", "note": "三个术语用分号并列解释，是说明文“下定义”的典型写法；读题时先圈出三个名词。"},
+      {"en": "This explains why cramming fails. Cramming creates a strong feeling of familiarity, but familiarity is not memory. Reading a word again feels easy because recognition is easy; closing the book and writing the word from memory feels hard, and that difficulty is exactly what makes the memory stronger.", "zh": "这解释了为什么临时抱佛脚会失败。突击背诵会制造一种强烈的“熟悉感”，但熟悉不等于记住。再看一遍单词很轻松，因为“认得”很容易；合上书、凭记忆写出来才难，而这种难度恰恰让记忆更牢固。"},
+      {"en": "Images and stories give memory another hook. A word paired with a strange, vivid picture is easier to recall than a word paired with a plain definition. The more unusual the image, the longer it stays. That is why a giant suitcase left on a railway platform can make the word abandon memorable for weeks.", "zh": "图像和故事会给记忆多加一个钩子。一个词如果配上一幅奇特、鲜明的画，会比只配一条平淡释义更容易被想起。画面越不寻常，停留得越久。这就是为什么“站台上被留下的巨大行李箱”能让 abandon 这个词记上好几周。"},
+      {"en": "So do not fear forgetting. Forget less by reviewing at the right moment, by recalling actively instead of rereading, and by attaching meaning, picture, and feeling to every word. Your brain will not remember everything you feed it, but it will keep what you return to, again and again, with increasing confidence.", "zh": "所以，不要害怕遗忘。在恰当的时刻复习，用主动回忆代替重复阅读，并给每个词附上意义、画面和感受，你就能少忘一些。大脑不会记住你塞给它的所有东西，但会留下你一次又一次带着更多把握回过头来的那些东西。", "note": "结尾用三个 by doing 并列给出方法，再用“not... but...”收束，是建议类说明文的高分结构。"}
+    ],
+    "quiz": [
+      {"q": "Why does the brain forget most new words within days, according to paragraph 1?", "options": ["Because students are too lazy to review", "Because the brain removes information it does not expect to need", "Because twenty words are too easy to remember", "Because sleep destroys new memories"], "answer": 1, "explain": "第一段明确说 the brain throws away information it does not expect to need again，遗忘是正常机制，不是懒惰。"},
+      {"q": "What does the forgetting curve show?", "options": ["Memory drops slowly at first and then suddenly", "Memory drops steeply at first and then becomes flatter", "Memory never changes without review", "Memory improves automatically over time"], "answer": 1, "explain": "第二段：The curve drops steeply at first, then becomes flatter。"},
+      {"q": "In the FSRS model, what does “stability” mean?", "options": ["How difficult a word is for the learner", "The chance of recalling a word right now", "How long a memory lasts before it drops to 90%", "The number of words learned in one day"], "answer": 2, "explain": "第三段：Stability is how long the memory lasts before it drops to 90%。"},
+      {"q": "Why does the author say cramming fails?", "options": ["It takes too much time", "It makes students feel tired", "It creates familiarity rather than real memory", "It uses too many pictures"], "answer": 2, "explain": "第四段：Cramming creates a strong feeling of familiarity, but familiarity is not memory。"},
+      {"q": "Which of the following would the author most probably agree with?", "options": ["Rereading a word many times is the best way to remember it", "A strange, vivid image can help a word stay longer", "Students should review only when they have forgotten everything", "Forgetting means a student has no talent for language"], "answer": 1, "explain": "倒数第二段：The more unusual the image, the longer it stays；作者支持图像联想法，反对只靠重读和突击。"}
+    ]
+  },
+  {
+    "id": "storm-boy",
+    "title": "The Boy Who Collected Storms",
+    "titleZh": "收集暴风雨的男孩",
+    "subtitle": "读后续写式记叙文：害怕与勇敢可以同时为真",
+    "category": "成长叙事",
+    "level": "适中",
+    "words": 296,
+    "minutes": 7,
+    "tags": ["记叙文", "读后续写", "完形同源"],
+    "cover": "storm",
+    "palette": ["#0b1e3a", "#3b82f6", "#fbbf24"],
+    "lead": "他没有等暴风雨过去，而是学会了在雨里往前走。",
+    "paragraphs": [
+      {"en": "Eli was known in town for two things: a worn blue notebook and an unusual habit. Whenever a storm approached, while others ran indoors, he climbed the hill behind his house and waited. He was not brave. In fact, the first sound of thunder made his heart beat like a drum. He went anyway.", "zh": "镇上的人都知道伊莱的两样东西：一本磨破的蓝色笔记本，和一个不寻常的习惯。每当暴风雨逼近，别人往屋里跑，他却爬上屋后的山坡等着。他并不勇敢。事实上，第一声雷就让他心跳得像鼓。但他还是去了。", "note": "人物出场用“two things”列举，第二段立刻用 He was not brave. 制造反差，吸引读者。"},
+      {"en": "His grandmother had given him the notebook. “Storms are not here to frighten you,” she said. “They are here to show you how much the sky can hold.” He did not believe her then. He was seven, and thunder sounded like a giant walking across the roof.", "zh": "笔记本是奶奶送给他的。“暴风雨不是来吓你的，”她说，“它们是来让你看看，天空能装下多少东西。”那时他不信。他才七岁，雷声像巨人在屋顶上走过。"},
+      {"en": "One afternoon, a terrible storm arrived without warning. The wind tore branches from the trees, and rain hit the windows like handfuls of small stones. Eli’s little sister, Maya, was still at the library. He felt fear rise in his throat. He hesitated for a second, then grabbed two raincoats and ran out.", "zh": "一个下午，一场可怕的暴风雨毫无预兆地来了。风把树枝从树上扯下，雨点像一把把小石子砸在窗上。伊莱的妹妹玛雅还在图书馆。他感到恐惧涌上喉咙。他犹豫了一秒，然后抓起两件雨衣冲了出去。", "note": "动作链：felt → hesitated → grabbed → ran，四个动词把“害怕但行动”写活了。"},
+      {"en": "The road was flooded, and the wind seemed to push him backward. Halfway there, he saw an old man struggling with a broken bicycle. Eli wanted to keep running, but he stopped. “Can I help?” he shouted. Together they pushed the bike to a bus stop. The old man smiled and pointed ahead. “Your sister is over there.”", "zh": "路被水淹了，风似乎把他往后推。走到一半，他看见一位老人正吃力地扶着一辆坏掉的自行车。伊莱想继续跑，却停了下来。“我能帮忙吗？”他喊道。他们一起把车推到公交站。老人笑着指向前方：“你妹妹在那边。”", "note": "插曲不是闲笔：帮助老人推迟了他到达的时间，却让故事有了温度，也为“勇气”主题加分。"},
+      {"en": "Maya was standing under the library roof, holding a small umbrella that had already been turned inside out. When she saw him, she burst into tears. Eli put the raincoat around her shoulders. “I was scared,” he admitted. “Me too,” she said. They laughed, and for the first time that day, the thunder sounded a little farther away.", "zh": "玛雅站在图书馆屋檐下，举着一把已经被吹翻的小伞。看见他时，她一下子哭了出来。伊莱把雨衣披到她肩上。“我害怕了，”他承认。“我也是，”她说。他们笑了起来，那天的雷声第一次听起来远了一点。", "note": "对话短句 + 情绪转折（cried → laughed），是读后续写常用的“和解/释然”节拍。"},
+      {"en": "That night, Eli wrote in his notebook: “I went out in the storm, and I was afraid. Both are true.” He still did not like thunder. But he no longer waited for storms to pass. He had learned to walk through them — one wet step at a time.", "zh": "那晚，伊莱在笔记本上写道：“我走进暴风雨，我也害怕。两件事都是真的。”他仍然不喜欢打雷。但他不再等暴风雨过去。他学会了穿过它们——一次迈出湿透的一步。", "note": "结尾用日记点题，短句收束；one wet step at a time 与标题、开头形成呼应。"}
+    ],
+    "quiz": [
+      {"q": "Why did Eli climb the hill whenever a storm came?", "options": ["He wanted to show he was braver than others", "He was following a habit connected with his grandmother's notebook", "He was waiting for his sister to come home", "He liked getting wet in the rain"], "answer": 1, "explain": "第一、二段：他带着奶奶送的笔记本，在暴风雨来临时去山坡“收集”暴风雨，这是奶奶留给他的一种习惯。"},
+      {"q": "What does the underlined word “hesitated” in paragraph 3 suggest?", "options": ["He didn't care about Maya", "He was afraid but decided to act", "He forgot where the library was", "He was waiting for the old man"], "answer": 1, "explain": "前文说 He felt fear rise in his throat，随后 grabbed two raincoats and ran out；hesitated 表现的是害怕之下的短暂停顿。"},
+      {"q": "What role does the old man play in the story?", "options": ["He gives Eli an umbrella", "He tells Eli where Maya is hiding", "He shows that Eli is kind even while afraid", "He repairs the road for Eli"], "answer": 2, "explain": "Eli 想继续跑却停下来帮老人，说明他的勇气里包含善良；老人随后告诉他妹妹的位置。"},
+      {"q": "What did Eli mean by “Both are true”?", "options": ["The storm was both frightening and beautiful", "He was both afraid and brave", "Maya was both crying and laughing", "The library was both open and closed"], "answer": 1, "explain": "日记前半句：I went out in the storm（行动），and I was afraid（感受）；两者同时成立，正是文章对勇敢的理解。"},
+      {"q": "Which is the best title for the passage?", "options": ["A Broken Bicycle", "A Rainy Day at the Library", "Walking Through the Storm", "The Loudest Thunder in Town"], "answer": 2, "explain": "全文围绕 Eli 从“等暴风雨过去”到“学会穿过暴风雨”的成长，Walking Through the Storm 最贴合主旨。"}
+    ]
+  },
+  {
+    "id": "future-classroom",
+    "title": "A Letter from the Future Classroom",
+    "titleZh": "来自未来教室的一封信",
+    "subtitle": "科技说明文：AI 会取代老师吗？",
+    "category": "科技前沿",
+    "level": "适中",
+    "words": 286,
+    "minutes": 6,
+    "tags": ["说明文", "科技", "七选五同源"],
+    "cover": "orbit",
+    "palette": ["#0f172a", "#22d3ee", "#f472b6"],
+    "lead": "机器可以讲解，但老师能看见你眼里的光什么时候熄灭。",
+    "paragraphs": [
+      {"en": "In 2040, students at Lakeside High begin their day with a question on the wall: What do you want to understand today? No one takes attendance. No one reads a list of rules. In the center of the room sits a silver desk, and beside it stands a teacher who is drinking tea.", "zh": "2040 年，湖畔高中的学生这样开始一天：墙上写着一个问题——今天你想弄懂什么？没有人点名，没有人念规则。教室中央放着一张银色桌子，旁边站着一位正在喝茶的老师。"},
+      {"en": "The desk is a learning companion called Lumen. It remembers how each student thinks, not just what they get wrong. If a student has understood a rule but keeps making careless mistakes, Lumen offers a short speed drill. If a student is confused about a concept, it slows down and uses a different example. “It never makes me feel stupid,” says sixteen-year-old Nia.", "zh": "这张桌子是一个叫 Lumen 的学习伙伴。它记得每个学生怎样思考，而不只是他们做错了什么。如果学生已经理解规则却总犯粗心错误，Lumen 会提供一组短小的速度练习；如果学生对某个概念感到困惑，它会放慢速度，换一个例子。“它从不让我觉得自己很笨，”十六岁的妮娅说。"},
+      {"en": "Critics argue that such technology will replace teachers. They point to the cost of machine tutors and the speed at which they can answer questions. But the principal of Lakeside disagrees. “A machine can explain,” she says, “but a teacher can notice the light go out in your eyes. That is the moment a real conversation begins.”", "zh": "批评者认为这类技术会取代老师。他们指出机器导师的成本优势，以及它回答问题的速度。但湖畔高中的校长不同意。“机器可以讲解，”她说，“但老师能注意到你眼里的光什么时候熄灭。真正重要的对话，正是从那一刻开始的。”", "note": "观点对立段：Critics argue... But... disagrees. 阅读时先找转折词 But，后面往往是作者真正想传达的观点。"},
+      {"en": "In fact, the teachers at Lakeside spend less time repeating facts and more time designing projects. Last month, Nia's class was asked to solve a real problem: how to make the school building cooler without using more electricity. Students interviewed cleaners, measured shadows, and built a model with Lumen's help. Their final idea — a roof garden — is now being tested on the east wing.", "zh": "事实上，湖畔高中的老师花更少时间重复事实，花更多时间设计项目。上个月，妮娅的班级被要求解决一个真实问题：怎样在不增加用电的情况下让教学楼更凉快。学生们采访保洁员、测量阴影，并在 Lumen 的帮助下搭了一个模型。他们最终的点子——屋顶花园——正在东翼进行测试。"},
+      {"en": "None of this means the road ahead is easy. Screens can distract; data can be wrong; machines cannot hug a student who has failed a test. Yet the students at Lakeside seem to agree on one thing. Technology is most powerful not when it replaces people, but when it gives people more time to be human.", "zh": "这一切都不意味着前路轻松。屏幕会让人分心，数据可能出错，机器也无法拥抱一个考试失利的学生。不过，湖畔高中的学生似乎在一件事上达成了共识：技术最强大的时候，不是它取代人的时候，而是它把更多时间还给“人”的时候。", "note": "结尾让步段：None of this means... Yet... 先承认问题，再给出平衡观点，议论文常用结构。"}
+    ],
+    "quiz": [
+      {"q": "What makes Lumen different from a traditional exercise book?", "options": ["It gives students the same questions every day", "It remembers how each student thinks and adjusts the practice", "It replaces the teacher completely", "It only works for careless students"], "answer": 1, "explain": "第二段：It remembers how each student thinks... 并能根据学生情况调整速度与例子。"},
+      {"q": "What is the principal's attitude towards machine tutors?", "options": ["They should replace teachers soon", "They are useful tools but cannot take the place of teachers", "They are completely useless", "They are more important than teachers"], "answer": 1, "explain": "校长认可机器的讲解功能，但强调老师能察觉学生眼里光熄灭的时刻，即机器无法替代人的部分。"},
+      {"q": "Why does the author mention the roof garden project?", "options": ["To show students depend on Lumen for every answer", "To show how teachers use technology to free time for real projects", "To prove that schools should use less electricity", "To explain how to grow plants on roofs"], "answer": 1, "explain": "第四段：老师少讲事实、多设计项目，Lumen 帮助学生建模；屋顶花园是“技术解放时间用于真实学习”的例子。"},
+      {"q": "What does the last paragraph suggest?", "options": ["Technology has no disadvantages", "Machines will soon learn to hug students", "We should accept technology's limits while using its strengths", "Screens should be removed from all classrooms"], "answer": 2, "explain": "最后一段先列出屏幕分心、数据出错、机器不能拥抱等局限，再总结技术应“把时间还给人”，是平衡立场。"},
+      {"q": "What is the text mainly about?", "options": ["The history of Lakeside High", "How a future school combines AI tools with human teachers", "Why students dislike machine tutors", "The best way to build a roof garden"], "answer": 1, "explain": "全文通过未来课堂场景，说明 AI 工具与教师各自不可替代的作用，主旨是二者结合而非互相取代。"}
+    ]
+  },
+  {
+    "id": "small-choice",
+    "title": "One Small Choice",
+    "titleZh": "一个小选择",
+    "subtitle": "成长记叙文：所谓转变，常常只差举手那一下",
+    "category": "成长叙事",
+    "level": "适中",
+    "words": 274,
+    "minutes": 6,
+    "tags": ["记叙文", "读后续写", "应用文素材"],
+    "cover": "summit",
+    "palette": ["#2e1065", "#f97316", "#fde68a"],
+    "lead": "机会不是没来过，是她差点没抬头。",
+    "paragraphs": [
+      {"en": "The notice had been on the corridor wall for a week: SPEAK UP, a three-minute English speech contest. Lin Yue walked past it every morning, and every morning she told herself the same thing: Not me. I’m not the kind of person who stands on a stage.", "zh": "走廊墙上的通知已经贴了一周：SPEAK UP，三分钟英语演讲比赛。林悦每天早上都从它旁边走过，每天早上都对自己说同样的话：不是我。我不是那种会站上舞台的人。", "note": "开头用重复 every morning 强调回避心理，最后一句内心独白直接立起人物困境。"},
+      {"en": "She was good at reading, but speaking English made her palms sweat. Once, in class, she had read a sentence so quietly that the teacher asked her to repeat it three times. Someone laughed. She had not volunteered since.", "zh": "她擅长阅读，但一说英语就手心冒汗。有一次课堂上，她读一个句子声音太小，老师让她重复了三遍。有人笑了。从那以后，她再没主动举过手。", "note": "插叙（Once...）解释她害怕的根源，只用一个细节——“有人笑了”——就足够。"},
+      {"en": "On the last day of sign-ups, a heavy rain trapped her in the corridor. The poster was wet at the corner, and the last empty line seemed to be waiting. She took out a pen, then put it back. Then she took it out again and wrote her name. Her handwriting shook slightly.", "zh": "报名最后一天，一场大雨把她困在走廊里。海报一角被雨水打湿，最后一行空白似乎在等着谁。她掏出笔，又放回去。然后她又掏出来，写下了自己的名字。字迹微微发抖。", "note": "“掏笔—放回—再掏出”的反复动作，比直接写“她很犹豫”更有张力。"},
+      {"en": "The next two weeks were not a movie. Her first practice sounded like a robot reading a weather report. She wanted to quit. Her English teacher, Ms. Chen, listened and said only one thing: “Don’t try to sound like a native speaker. Try to sound like someone who means it.”", "zh": "接下来的两周并不是电影。她的第一次练习听起来像机器人在念天气预报。她想放弃。英语老师陈老师听完只说了一句话：“别试着听起来像母语者。试着听起来像一个真心想说这句话的人。”", "note": "金句：Try to sound like someone who means it. 可迁移到“自信/表达”类写作。"},
+      {"en": "So she changed her opening. Instead of a famous quote, she began with the rainy afternoon and the pen she picked up twice. She practiced in front of her mirror, then in front of her cat, then in front of three classmates who promised not to laugh. On the day of the contest, her voice still trembled — but it did not stop.", "zh": "于是她改了开场。她没用名人名言，而是从那个下雨的午后和那支拿起两次的笔讲起。她对着镜子练，对着猫练，又对着三个保证不笑的同学练。比赛那天，她的声音依然发抖——但没有停。", "note": "排比 in front of... 写出练习过程；破折号后的 but it did not stop 是情绪落点。"},
+      {"en": "She did not win first prize. She won something quieter: the knowledge that the girl who walked past the notice could also be the girl who stood under the light. When she came down from the stage, her palms were dry. The next notice on the wall was for a debate team. She picked up the pen at once.", "zh": "她没有拿到一等奖。她得到了更安静的东西：她知道了那个从通知旁走过的女孩，也可以成为站在灯下的女孩。走下台时，她的手心是干的。墙上下一张通知是辩论队招新。这一次，她立刻拿起了笔。", "note": "结尾不写“拿第一”而写“手心干了、立刻拿笔”，用细节完成成长闭环，避免套路化。"}
+    ],
+    "quiz": [
+      {"q": "Why had Lin Yue stopped volunteering in class?", "options": ["She disliked her English teacher", "She was laughed at after reading too quietly", "She had too much homework", "She was not good at reading English"], "answer": 1, "explain": "第二段：她读句子声音太小，被要求重复三遍，有人笑了，从此不再主动举手。"},
+      {"q": "What can we learn from the repeated actions with the pen in paragraph 3?", "options": ["She had lost her pen", "She was still hesitating but finally decided to sign up", "She wanted to write a longer speech", "She was angry with the rain"], "answer": 1, "explain": "掏出—放回—再掏出，表现她内心的犹豫和最终迈出一步的决定。"},
+      {"q": "What did Ms. Chen advise Lin Yue to do?", "options": ["Imitate a native speaker's accent", "Speak with genuine meaning rather than trying to sound perfect", "Choose a famous quote as the opening", "Practice only in front of the mirror"], "answer": 1, "explain": "陈老师的话：Don’t try to sound like a native speaker. Try to sound like someone who means it。"},
+      {"q": "Which of the following best describes Lin Yue's change?", "options": ["From a poor reader to a prize winner", "From avoiding speaking to daring to make her voice heard", "From disliking English to becoming an English teacher", "From being shy to becoming the leader of a debate team"], "answer": 1, "explain": "全文核心是从 “Not me” 到主动报名、站上台并立刻报名辩论队，强调敢发声而非获奖。"},
+      {"q": "What is the author's main purpose in writing the passage?", "options": ["To give tips on how to win a speech contest", "To show that small choices can change how we see ourselves", "To complain about competition at school", "To introduce a famous speech contest"], "answer": 1, "explain": "标题 One Small Choice 和结尾“拿起笔”的点题都指向：一个小选择能改变自我认知。"}
+    ]
+  },
+  {
+    "id": "planet-repair",
+    "title": "A Planet in Repair",
+    "titleZh": "正在修复的星球",
+    "subtitle": "环保说明文：改变不是“没人做”，而是“每个人都做一点”",
+    "category": "生态环保",
+    "level": "适中",
+    "words": 278,
+    "minutes": 6,
+    "tags": ["说明文", "环保", "写作素材"],
+    "cover": "sea",
+    "palette": ["#052e2b", "#14b8a6", "#fde047"],
+    "lead": "地球不需要少数人做到完美，它需要很多人愿意开始。",
+    "paragraphs": [
+      {"en": "Every year, eight million tons of plastic reach the ocean. That number is so large that it is easy to feel hopeless. Yet a group of scientists in Portugal decided to look at the problem differently. Instead of asking how to clean the whole sea, they asked a smaller question: what can we remove today, near the shore, with the tools we already have?", "zh": "每年有八百万吨塑料流入海洋。这个数字大到让人容易感到绝望。然而，葡萄牙的一群科学家决定换一种方式看问题。他们没有问“怎样清洁整片大海”，而是问了一个更小的问题：用现有的工具，今天我们在近岸能清掉什么？", "note": "对比设问：Not “how to clean the whole sea” but “what can we remove today”，把宏大问题拆小，是环保类文章常用论证方式。"},
+      {"en": "Their project, called Blue Rivers, places floating barriers at the mouths of eight rivers. The barriers do not stop boats or fish. They simply catch plastic before it is carried out to sea. In the first year, the team collected more than 120 tons of waste. More importantly, local fishermen began to report healthier catches.", "zh": "他们的项目叫“蓝色河流”，在八条河的入海口放置浮动拦网。拦网不阻挡船只和鱼，只是在塑料被冲入大海前把它们截住。第一年，团队收集了 120 多吨垃圾。更重要的是，当地渔民开始报告捕鱼情况变好了。"},
+      {"en": "Critics point out that river barriers are far from a complete solution. Plastic is still produced every day, and much of it never reaches a river. The team agrees. “We are not trying to fix everything,” says Dr. Silva, the project leader. “We are trying to prove that repair is possible. Once people see the change, they are more willing to demand bigger ones.”", "zh": "批评者指出，河流拦网远非完整的解决方案。塑料每天都在生产，其中很多根本不会流入河流。团队同意这一点。“我们不是想解决所有问题，”项目负责人席尔瓦博士说，“我们想证明修复是可能的。一旦人们看见变化，他们就更愿意去争取更大的改变。”", "note": "引语中的 not... but... 逻辑：承认局限 → 说明真正价值（示范与推动）。阅读题常考引语作用。"},
+      {"en": "That idea is spreading. In Kenya, a women's cooperative turns plastic bags into waterproof school bags. In Japan, a small town has built a zero-waste center where residents sort rubbish into forty-five categories. None of these projects can save the planet alone. But each one changes what people believe is normal.", "zh": "这个想法正在传播。在肯尼亚，一个妇女合作社把塑料袋做成防水书包；在日本，一个小镇建起了零废弃中心，居民把垃圾分成四十五类。这些项目没有一个能单独拯救地球，但每一个都在改变人们认为“正常”的事情。"},
+      {"en": "The environment is not a problem waiting for a hero. It is a planet in repair, and repair is a daily habit: a bottle refilled, a light switched off, a river kept a little cleaner. As Dr. Silva puts it, “The ocean is not dying because nobody can fix it. It is healing every time someone decides to try.”", "zh": "环境不是一个等待英雄来解决的问题。它是一颗正在修复的星球，而修复是一种日常习惯：把瓶子重新装满、随手关灯、让一条河干净一点。正如席尔瓦博士所说：“海洋不是因为没人能修好才走向死亡。每当有人决定试一试，它就在愈合。”", "note": "结尾把抽象环保落到三个具体动作，再用引语回扣标题 A Planet in Repair，简洁有力。"}
+    ],
+    "quiz": [
+      {"q": "What is special about the Blue Rivers project?", "options": ["It tries to clean the whole ocean at once", "It catches plastic at river mouths before it reaches the sea", "It stops fishermen from catching fish", "It produces plastic barriers for boats"], "answer": 1, "explain": "第二段：拦网放在八条河入海口，在塑料入海前截住，且不影响船只和鱼。"},
+      {"q": "How does Dr. Silva respond to the criticism?", "options": ["She denies that plastic pollution exists", "She admits the project is limited but sees it as a proof that repair is possible", "She says river barriers can solve every environmental problem", "She blames fishermen for the plastic"], "answer": 1, "explain": "第三段：The team agrees... We are not trying to fix everything... prove that repair is possible。"},
+      {"q": "Why does the author mention Kenya and Japan?", "options": ["To show that repair efforts are spreading in different forms", "To compare their fishing industries", "To prove that Japan is richer than Kenya", "To list countries that have no plastic problem"], "answer": 0, "explain": "第四段：That idea is spreading. 随后举肯尼亚和日本的例子，说明不同形式的修复行动在扩散。"},
+      {"q": "What does the underlined word “healing” in the last paragraph suggest?", "options": ["The ocean can repair itself without any human effort", "Small actions can help the environment recover", "The ocean is already completely healthy", "Nothing can be done about plastic pollution"], "answer": 1, "explain": "最后一段将环保落到日常小动作，并说“每当有人决定试一试，它就在愈合”，强调小行动促成恢复。"},
+      {"q": "What is the best title for the passage?", "options": ["The History of Plastic", "How to Become a Scientist", "A Planet in Repair", "The Beauty of the Ocean"], "answer": 2, "explain": "全文围绕“修复是可能的、修复是日常习惯”展开，A Planet in Repair 既是标题也是主旨。"}
+    ]
+  },
+  {
+    "id": "hundred-day-odyssey",
+    "title": "The Hundred-Day Odyssey",
+    "titleZh": "百日奥德赛：一篇长文，串起高中核心词",
+    "subtitle": "全景长文 · 把 59 个图景精讲词编织成一段真实的百日冲刺",
+    "category": "全景长文",
+    "level": "进阶",
+    "words": 705,
+    "minutes": 16,
+    "tags": ["全景长文", "核心词全覆盖", "百日必读"],
+    "cover": "station",
+    "palette": ["#111827", "#ff5b36", "#fde68a"],
+    "lead": "这不是单词表，是一个女孩用一百天把自己重新写了一遍的故事。",
+    "paragraphs": [
+      {"en": "On the first morning of the countdown, Maya wrote one sentence on the cover of her notebook: “I refuse to abandon the person I could become.” Outside, rain was falling on the railway station, and a suitcase stood alone under the orange light. She did not know it yet, but that image would return to her again and again during the next hundred days, whenever she wanted to give up.", "zh": "倒计时第一天的早晨，玛雅在笔记本封面上写下一句话：“我拒绝放弃那个我可能成为的人。”窗外，雨落在火车站，一只行李箱孤零零地立在橙色灯光下。她还不知道，在接下来的一百天里，每当她想放弃，那幅画面都会一次又一次回到她眼前。", "note": "开篇把 abandon 的画面、标题和人物目标一次立住；读后续写也可用“一句话 + 一个画面”开头。"},
+      {"en": "Her ambition was simple and frightening: to raise her English score by forty points. Her teacher did not laugh. She gave Maya a blank chart and said, “Ambition without a system is only a wish.” So Maya built a system. Every evening, she reviewed the words that were about to slip away. Every morning, she read one passage aloud, even when her voice was still rough with sleep. She had abundant reasons to skip a day — tests, headache, a friend's birthday — but she soon learned that reasons are abundant only when a goal is not.", "zh": "她的雄心简单又吓人：把英语提高四十分。老师没有笑。她给玛雅一张空白表格，说：“没有系统的雄心，只是一个愿望。”于是玛雅搭了一个系统。每天晚上，她复习那些快要溜走的单词；每天早上，她朗读一篇文章，哪怕声音还带着睡意。她有一大堆理由跳过一天——考试、头疼、朋友生日——但她很快发现，理由之所以“丰富”，只是因为目标还不够坚定。"},
+      {"en": "The first breakthrough was small enough to miss. After two weeks, she could concentrate for twenty-five minutes without reaching for her phone. After a month, she began to anticipate which words would appear in a reading passage and which would be tested in a cloze. “Don't just collect words,” her teacher emphasized. “Ask what each word is doing in the sentence.” Maya started to identify patterns: the contrast after but, the conclusion after therefore, the attitude hidden in a single adverb.", "zh": "第一次突破小到容易错过。两周后，她能连续专注二十五分钟不碰手机；一个月后，她开始预判哪些词会出现在阅读里、哪些会在完形中考查。“别只收集单词，”老师强调，“要问每个词在句子里做什么。”玛雅开始识别模式：but 之后的转折、therefore 之后的结论、藏在单个副词里的态度。"},
+      {"en": "Then came the storm. A mock exam handed her a score lower than the one she had started with. She sat in the empty classroom, staring at the red marks, and felt an intense desire to tear the paper apart. It was inevitable, she told herself, that progress would not be a straight line; but inevitable did not mean painless. She hesitated before opening the notebook. Then she remembered the suitcase on the platform. She was not going to leave it there.", "zh": "然后是暴风雨。一次模考给她的分数比起点还低。她坐在空教室里，盯着红色的叉，感到一股强烈的冲动，想把卷子撕碎。她告诉自己，进步不可能是直线，这是不可避免的；但“不可避免”并不意味着不疼。她在翻开笔记本前犹豫了一下，然后想起了站台上的那只行李箱。她不会把它留在那里。", "note": "情绪低谷 + 细节动作（staring, hesitated, remembered），是读后续写“转折段”的典型写法；inevitable 与 abandon 同时复现。"},
+      {"en": "What saved her was not a miracle but a method. She evaluated every mistake instead of simply counting it. She asked why she had chosen the wrong option, and wrote the reason in the margin. Slowly, evidence began to emerge: she was not weak at English; she was weak at rushing. She expanded her review time from ten minutes to twenty, and her accuracy rose. The forgetting curve, once a strange line in a textbook, became a map she could read. Every time a word returned just before she forgot it, she felt her confidence grow, quiet and solid, like roots under snow.", "zh": "救她的不是奇迹，而是方法。她评估每一个错误，而不只是数个数；她问自己为什么选错，并把原因写在页边。渐渐地，证据浮现出来：她不是英语差，而是太急。她把复习时间从十分钟延长到二十分钟，正确率上升了。那条曾经只是课本里陌生线条的遗忘曲线，变成了她看得懂的地图。每一次单词赶在遗忘前回来，她都觉得信心在生长，安静而结实，像雪下的根。"},
+      {"en": "She also learned that transformation is rarely a solo journey. Her deskmate, Leo, was struggling with the same cloze passages. They made a compromise: every lunch break, each would explain two wrong answers to the other. Maya was surprised to discover that explaining forced her to distinguish between “I know the answer” and “I know why.” When Leo failed a speaking test, she did not offer empty comfort. She sat with him, showed compassion, and helped him record his voice. “You are not behind,” she said. “You are just at the beginning of a longer story.”", "zh": "她还懂得，转变很少是一个人的旅程。同桌利奥也在同样的完形填空里挣扎。他们达成一个约定：每天午休，各自给对方讲两道错题。玛雅惊讶地发现，讲解迫使她区分“我知道答案”和“我知道为什么”。利奥口语考试失利时，她没有说空洞的安慰话；她陪他坐下，表达同理心，帮他录下声音。“你没有落后，”她说，“你只是在一个更长故事的起点。”"},
+      {"en": "On bad days, she felt vulnerable. Once, she cried in the school garden because a passage she had read three times still made no sense. An old gardener watering the roses did not tell her to stop crying. He simply said, “Young trees bend in the wind. That is not weakness; that is how they survive.” She never forgot those words. They gave her a new perspective on her own setbacks: being bent was not the same as being broken.", "zh": "在糟糕的日子里，她感到脆弱。有一次，她在校园花园里哭了，因为一篇读了三遍的文章仍然看不懂。一位给月季浇水的老园丁没有叫她别哭，只说：“小树会被风吹弯。那不是软弱，那是它们活下来的方式。”她再没忘记这句话。它给了她看待挫折的新视角：被压弯，不等于被折断。"},
+      {"en": "As the final month approached, her plan became flexible rather than fragile. If a morning was lost to a headache, she moved the reading to evening instead of abandoning the whole day. She pursued progress, not perfection. She maintained a small routine — ten words before bed, one sentence written from memory — and treated each tiny completion as a treasure. Her teacher noticed the change and said, “You have stopped waiting to feel ready. That is the real beginning.”", "zh": "最后一个月临近时，她的计划变得灵活，而不是脆弱。如果早上因头疼耽搁了，她就把阅读移到晚上，而不是放弃一整天。她追求进步，而不是完美。她保持一个小习惯——睡前十个词、凭记忆写一个句子——并把每一次微小的完成当作珍宝。老师注意到了变化，说：“你不再等自己‘准备好’了。这才是真正的开始。”"},
+      {"en": "The night before the exam, she read the first page of her notebook again. “I refuse to abandon the person I could become.” She laughed at how shaky her handwriting had been. So much had changed: she could now concentrate through an entire passage, evaluate her own answers, and face a low score without panic. Yet the most remarkable change was invisible. She no longer saw English as a wall built to keep her out. She saw it as a bridge — imperfect, narrow, but real.", "zh": "考前一晚，她又读了一遍笔记本的第一页：“我拒绝放弃那个我可能成为的人。”她笑自己当时的字抖成那样。一切都变了：她现在能专注读完一整篇，能评估自己的答案，也能面对低分而不慌乱。然而最非凡的变化是看不见的。她不再把英语看作一堵挡她在外的墙，而把它看作一座桥——不完美、狭窄，却真实存在。"},
+      {"en": "When the last bell rang, Maya walked out of the exam room into a sky washed clean by rain. She did not know her score yet, and for once, she did not need to. She had witnessed something quieter than a victory: a girl who once wanted to leave her suitcase on the platform had learned to pick it up and keep walking. Somewhere behind her, the station lights came on, orange and patient, like a promise she had finally kept.", "zh": "最后一场考试结束铃响，玛雅走出考场，天空被雨洗得发亮。她还不知道分数，而这一次，她不需要立刻知道。她见证了一件比胜利更安静的事：那个曾想把行李箱丢在站台上的女孩，学会了把它提起来继续走。身后某个地方，车站的灯亮了起来，橙色而耐心，像一个她终于守住的承诺。", "note": "首尾呼应：suitcase / orange lights / promise 三个意象回归；witness 收束全文，完成从“被看见”到“自己见证自己”的升华。"}
+    ],
+    "quiz": [
+      {"q": "What does the sentence “Ambition without a system is only a wish” mean?", "options": ["Wishes are more important than systems", "A goal needs a practical plan to become real", "Students should not set high goals", "Teachers should give students more wishes"], "answer": 1, "explain": "第二段老师给玛雅空白表格并要求她建立系统，意思是志向需要可执行的计划才能落地。"},
+      {"q": "Why did Maya's mock exam score hurt her so much?", "options": ["She had never studied before", "It was lower than her starting score despite her hard work", "Her teacher refused to talk to her", "She lost her notebook in the rain"], "answer": 1, "explain": "第四段：A mock exam handed her a score lower than the one she had started with。"},
+      {"q": "What does the underlined word “compromise” refer to in paragraph 6?", "options": ["A failure in the speaking test", "An agreement that both Maya and Leo would explain wrong answers to each other", "A new rule made by the teacher", "A way of recording voices"], "answer": 1, "explain": "第六段：They made a compromise: every lunch break, each would explain two wrong answers to the other。"},
+      {"q": "What did the old gardener's words help Maya understand?", "options": ["Trees cannot survive strong wind", "Crying in the garden is not allowed", "Being bent by setbacks is not the same as being broken", "Gardening is a good way to relax"], "answer": 2, "explain": "第七段：They gave her a new perspective on her own setbacks: being bent was not the same as being broken。"},
+      {"q": "Which of the following best describes the theme of the passage?", "options": ["A student becomes perfect by studying all night", "Lasting progress comes from a flexible system, self-reflection, and support from others", "English can only be learned by reading long passages", "Exams are the only measure of a person's growth"], "answer": 1, "explain": "全文强调系统、评估错题、灵活计划、同伴与老师支持，以及“进步而非完美”的成长观，B 项最全面。"}
+    ]
+  }
+]

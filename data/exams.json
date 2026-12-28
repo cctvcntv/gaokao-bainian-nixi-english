@@ -1,0 +1,113 @@
+[
+  {
+    "id": "paper-basic",
+    "title": "基础诊断卷",
+    "subtitle": "词汇辨析 + 核心语法 + 短文理解",
+    "level": "基础", "minutes": 15, "total": 30,
+    "focus": ["词汇", "语法", "阅读"],
+    "sections": [
+      {
+        "title": "一、词汇辨析", "kind": "choice", "points": 3,
+        "instructions": "从 A、B、C、D 四个选项中选出最恰当的一项。",
+        "items": [
+          {"id": "pb1", "q": "The team had to ______ the plan because of the heavy rain.", "options": ["abandon", "adapt", "assess", "approach"], "answer": 0, "skill": "词汇", "explain": "句意为“因为大雨，团队不得不放弃计划”。abandon = 放弃；adapt 适应；assess 评估；approach 靠近。"},
+          {"id": "pb2", "q": "Reading widely can ______ our horizons and deepen our understanding.", "options": ["expand", "hesitate", "compromise", "struggle"], "answer": 0, "skill": "词汇", "explain": "expand our horizons 是固定搭配，“开阔视野”。"},
+          {"id": "pb3", "q": "She was ______ about the advertisement and asked for more evidence.", "options": ["curious", "skeptical", "genuine", "abundant"], "answer": 1, "skill": "词汇", "explain": "后文“要求更多证据”说明她持怀疑态度，be skeptical about 对……持怀疑态度。"}
+        ]
+      },
+      {
+        "title": "二、语法选择", "kind": "choice", "points": 3,
+        "instructions": "从 A、B、C、D 四个选项中选出最佳答案。",
+        "items": [
+          {"id": "pb4", "q": "By the time we arrived at the hall, the meeting ______.", "options": ["has begun", "had begun", "begins", "would begin"], "answer": 1, "skill": "时态", "explain": "“到达”是过去时，会议开始发生在到达之前，即“过去的过去”，用过去完成时 had begun。"},
+          {"id": "pb5", "q": "______ from the top of the hill, the village looks like a painting.", "options": ["Seeing", "To see", "Seen", "See"], "answer": 2, "skill": "非谓语", "explain": "village 与 see 是被动关系（被从山顶看），用过去分词 Seen 作状语。"},
+          {"id": "pb6", "q": "It is essential that every student ______ a realistic study plan.", "options": ["makes", "made", "make", "will make"], "answer": 2, "skill": "虚拟语气", "explain": "It is essential that... 后用 (should) do 的虚拟语气，should 可省略，故用 make。"},
+          {"id": "pb7", "q": "The reason ______ she stayed calm was that she had prepared well.", "options": ["why", "which", "what", "when"], "answer": 0, "skill": "定语从句", "explain": "先行词是 the reason，从句 she stayed calm 成分完整，缺原因状语，用 why。"}
+        ]
+      },
+      {
+        "title": "三、短文理解", "kind": "choice", "points": 3,
+        "instructions": "阅读短文，选出最佳答案。",
+        "passage": "Most people believe that success requires one huge decision. In fact, research suggests that small habits repeated every day often matter more. A student who reads ten pages each night may finish twelve books in a year. The same idea applies to vocabulary: ten words reviewed at the right time can stay in memory far longer than fifty words crammed the night before. The key is not how much you do once, but whether you return to it.",
+        "items": [
+          {"id": "pb8", "q": "What do most people believe about success?", "options": ["It requires one huge decision", "It comes from small daily habits", "It depends mainly on luck", "It is impossible without talent"], "answer": 0, "skill": "阅读细节", "explain": "首句：Most people believe that success requires one huge decision。注意作者随后用 In fact 转折。"},
+          {"id": "pb9", "q": "Why is reading ten pages each night effective according to the passage?", "options": ["It is much faster than cramming", "Small repeated actions add up over time", "Books are easier than vocabulary", "It requires no plan at all"], "answer": 1, "skill": "阅读推断", "explain": "一晚十页，一年十二本；作者用这个例子说明 small habits repeated every day often matter more。"},
+          {"id": "pb10", "q": "What is the best title for the passage?", "options": ["How to Read Faster", "The Power of Small Habits", "Why Cramming Works", "The History of Books"], "answer": 1, "skill": "阅读主旨", "explain": "全文围绕“小习惯重复的力量”，首尾呼应，B 最全面。"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "paper-reading",
+    "title": "阅读专项卷",
+    "subtitle": "说明文阅读 + 七选五",
+    "level": "适中", "minutes": 18, "total": 30,
+    "focus": ["阅读", "七选五"],
+    "sections": [
+      {
+        "title": "一、阅读理解", "kind": "choice", "points": 3,
+        "instructions": "阅读短文，从 A、B、C、D 四个选项中选出最佳答案。",
+        "passage": "For thousands of years, humans looked up at a sky full of stars. Today, for more than a third of the world's population, the Milky Way is hidden by artificial light. This is not only a loss for poets and dreamers. Scientists have found that excessive night light disturbs the sleep of humans and the migration of birds. Some cities have begun to take action. In Flagstaff, Arizona, streetlights are designed to shine downward, and strict rules limit how bright they can be. As a result, the town has become a safe harbor for birds and a popular destination for stargazers. Dark skies, it turns out, are not the opposite of progress. They are a sign that a city has learned to use light wisely.",
+        "items": [
+          {"id": "pr1", "q": "What is the main idea of the passage?", "options": ["Cities should turn off all lights at night", "Excessive night light harms people and wildlife, and cities can take action", "Stars are much brighter than in the past", "Arizona is the best place for tourists"], "answer": 1, "skill": "阅读主旨", "explain": "文章先说明光污染对人和鸟类的危害，再以 Flagstaff 为例说明城市可以合理用光，B 最全面。"},
+          {"id": "pr2", "q": "What does the underlined phrase “artificial light” refer to?", "options": ["Light from the stars", "Light from the sun", "Man-made light", "Light from the moon"], "answer": 2, "skill": "词义猜测", "explain": "后文提到 streetlights 和 night light，可知 artificial light 指“人造光”。"},
+          {"id": "pr3", "q": "What does the example of Flagstaff show?", "options": ["Light pollution cannot be solved", "Carefully designed lighting can reduce harm to wildlife", "Birds prefer to live in cities", "Streetlights are unnecessary in modern cities"], "answer": 1, "skill": "写作目的", "explain": "Flagstaff 把路灯设计成向下照并限制亮度，结果成为鸟类的安全港湾，说明合理设计能减少危害。"},
+          {"id": "pr4", "q": "What does the author think of dark skies?", "options": ["They slow down the progress of cities", "They show that a city uses light wisely", "They are only useful for poets", "They make cities dangerous at night"], "answer": 1, "skill": "作者观点", "explain": "末句：They are a sign that a city has learned to use light wisely。"},
+          {"id": "pr5", "q": "What is the author's attitude towards Flagstaff's action?", "options": ["Doubtful", "Supportive", "Indifferent", "Strongly opposed"], "answer": 1, "skill": "态度题", "explain": "作者用 safe harbor、popular destination 等积极表述，并总结为 use light wisely，态度是支持。"}
+        ]
+      },
+      {
+        "title": "二、七选五", "kind": "choice", "points": 3,
+        "instructions": "从 A–G 七个选项中，为每个空格选出最佳句子。每个选项最多使用一次。",
+        "passage": "Learning a language is a little like learning to swim. __6__ You cannot learn either one by only watching videos. Here are a few tips that may help.\n\nFirst, spend a short time every day. __7__ Twenty minutes a day is far better than three hours once a week.\n\nSecond, use what you have learned almost immediately. __8__ When you write a sentence with a new word, your brain receives clear evidence that the word is useful.\n\nThird, do not be afraid of mistakes. __9__ Every mistake you correct makes your memory a little stronger.\n\nFinally, find a reason to keep going. __10__ It may be a dream school, a favourite film, or a friend you want to talk to.",
+        "options": ["You have to get into the water to feel how it works.", "They are proof that you are trying something new.", "The reason should be personal and strong enough to pull you back on hard days.", "The more often you review, the better your memory will be.", "It is also one of the most expensive hobbies.", "For example, write a short message to a friend in English.", "Some people prefer to learn alone."],
+        "items": [
+          {"id": "pr6", "q": "空格 6", "options": ["A", "B", "C", "D", "E", "F", "G"], "answer": 0, "skill": "七选五", "explain": "前句把学语言比作学游泳，后句说“只看视频学不会”，A“必须下水才能感受”承接比喻。"},
+          {"id": "pr7", "q": "空格 7", "options": ["A", "B", "C", "D", "E", "F", "G"], "answer": 3, "skill": "七选五", "explain": "本段主题是“每天花一点时间”，后句“每天 20 分钟好过每周 3 小时”说明重复复习，D 承接。"},
+          {"id": "pr8", "q": "空格 8", "options": ["A", "B", "C", "D", "E", "F", "G"], "answer": 5, "skill": "七选五", "explain": "本段讲“学完立刻使用”，后句说“用新词写句子”，F“例如给朋友写一条英文消息”是具体例子。"},
+          {"id": "pr9", "q": "空格 9", "options": ["A", "B", "C", "D", "E", "F", "G"], "answer": 1, "skill": "七选五", "explain": "本段讲“不要怕犯错”，B“它们是你在尝试新事物的证明”承接 mistakes，并给安慰。"},
+          {"id": "pr10", "q": "空格 10", "options": ["A", "B", "C", "D", "E", "F", "G"], "answer": 2, "skill": "七选五", "explain": "本段讲“找到坚持下去的理由”，后句“可能是一个梦想学校、一部电影或一个朋友”，C 中的 The reason 与之呼应。"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "paper-sprint",
+    "title": "冲刺综合卷",
+    "subtitle": "微完形 + 语法填空 + 阅读",
+    "level": "进阶", "minutes": 20, "total": 30,
+    "focus": ["完形", "语法填空", "阅读"],
+    "sections": [
+      {
+        "title": "一、微完形", "kind": "choice", "points": 3,
+        "instructions": "阅读短文，从 A、B、C、D 四个选项中选出最佳答案。",
+        "passage": "On my first day as a volunteer, I was __1__ to talk to strangers. I stood behind a table, holding a box of leaflets, hoping nobody would notice me. Then an old man walked over. He did not ask me to explain the project; instead, he asked me how I was feeling. “A little __2__,” I admitted. He smiled. “Good. That means you care.” He took one leaflet and listened to every word I said. By the end of the day, I had talked to thirty people. I realized that confidence is not something you wait for. It is something you build __3__ you do the thing you fear. And the first step is often as small as __4__ one kind stranger.",
+        "items": [
+          {"id": "ps1", "q": "空格 1", "options": ["curious", "reluctant", "excited", "proud"], "answer": 1, "skill": "完形", "explain": "后文“站在桌后，希望没人注意到我”说明他很不情愿，be reluctant to do sth。"},
+          {"id": "ps2", "q": "空格 2", "options": ["nervous", "angry", "bored", "confident"], "answer": 0, "skill": "完形", "explain": "老人说“那说明你在乎”，对应前面的紧张；a little nervous 最贴合。"},
+          {"id": "ps3", "q": "空格 3", "options": ["until", "unless", "while", "though"], "answer": 2, "skill": "完形", "explain": "“自信是在你做害怕的事情的过程中建立起来的”，用 while 表“当……的时候/在……过程中”。"},
+          {"id": "ps4", "q": "空格 4", "options": ["to talk", "talking", "talked", "talk"], "answer": 1, "skill": "完形", "explain": "as small as 中 as 是介词，后接动名词 talking，与前面的 the first step 并列。"}
+        ]
+      },
+      {
+        "title": "二、语法填空", "kind": "fill", "points": 3,
+        "instructions": "在空格处填入适当的词或所给词的正确形式（每空一词或一个短语）。",
+        "items": [
+          {"id": "ps5", "q": "If I ______ (know) about the forgetting curve earlier, I would have reviewed more wisely.", "answer": "had known", "accept": ["had known"], "skill": "虚拟语气", "explain": "与过去事实相反：if + had done，主句 would have done。"},
+          {"id": "ps6", "q": "The novel ______ (write) by Lu Xun is still widely read today.", "answer": "written", "accept": ["written"], "skill": "非谓语", "explain": "novel 与 write 为被动关系，用过去分词 written 作后置定语。"},
+          {"id": "ps7", "q": "It was not until she failed the test ______ she realized the importance of review.", "answer": "that", "accept": ["that"], "skill": "强调句", "explain": "强调句 It was not until... that...，去掉框架后句子完整，填 that。"}
+        ]
+      },
+      {
+        "title": "三、短文理解", "kind": "choice", "points": 3,
+        "instructions": "阅读短文，选出最佳答案。",
+        "passage": "Many students believe that taking notes means copying every word the teacher says. Yet a study comparing two groups of students found something surprising. The first group copied notes word for word, while the second group wrote only key ideas and added questions in the margin. When tested a week later, the second group remembered far more, even though their notes were shorter. The reason is simple: summarizing forces the brain to decide what matters. A page of perfect notes is useless if you never look at it again. A page of messy notes with three good questions may be the beginning of real learning.",
+        "items": [
+          {"id": "ps8", "q": "What did the study find?", "options": ["Copying every word is the best way to take notes", "Summarizing and questioning improved memory", "The length of notes decides how much you remember", "Tests are unnecessary for learning"], "answer": 1, "skill": "阅读细节", "explain": "第二、三句：第二组只记要点并在页边写问题，一周后记住更多。"},
+          {"id": "ps9", "q": "Why did the second group remember more?", "options": ["They had longer notes", "They reviewed every day", "Summarizing required them to think about what mattered", "They copied the teacher's words carefully"], "answer": 2, "skill": "阅读细节", "explain": "第四句：summarizing forces the brain to decide what matters。"},
+          {"id": "ps10", "q": "What does the author suggest about notes?", "options": ["They should always be perfect", "They are only useful when actively used", "They should never be messy", "They can replace listening in class"], "answer": 1, "skill": "阅读推断", "explain": "末两句对比“完美但不再看的笔记”和“凌乱但带着三个好问题的笔记”，强调笔记要被主动使用。"}
+        ]
+      }
+    ]
+  }
+]

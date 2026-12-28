@@ -1,0 +1,887 @@
+[
+  {
+    "id": "abandon", "w": "abandon", "phonetic": "/əˈbændən/", "pos": "v.", "zh": "放弃；抛弃；遗弃", "core": "松开手，不再坚持",
+    "tags": ["完形高频", "读后续写"], "scene": "station", "palette": ["#111827", "#ff5b36", "#ffd166"],
+    "caption": "阿本不等了，把行李箱留在站台",
+    "collocations": [{"en": "abandon a plan", "zh": "放弃计划"}, {"en": "abandon hope", "zh": "放弃希望"}, {"en": "abandon oneself to", "zh": "沉溺于"}],
+    "memory": {
+      "homophone": "「阿本等」——阿本不等了，转身离开，把箱子留在站台。等不到，就 abandon（放弃）。",
+      "root": "a-(去) + bandon(控制)：把控制权交出去 → 放手、放弃。",
+      "story": "暴雨夜，阿本提着箱子冲到站台，电子屏忽然熄灭。他看了看表，又看了看箱子，最后把箱子留在长椅上，只带走一张车票。那个转身，就是 abandon。",
+      "image": "橙色落日压住铁轨，一只孤零零的行李箱被光拉出很长的影子。"
+    },
+    "examples": [{"en": "They had to abandon the match because of the storm.", "zh": "因为暴风雨，他们不得不放弃比赛。"}, {"en": "She never abandoned her dream of becoming a doctor.", "zh": "她从未放弃成为医生的梦想。"}],
+    "compare": "abandon 强调“彻底放手”；give up 更口语，多指放弃尝试；desert 带“背弃责任/人”的贬义。",
+    "examTip": "完形里常考“abandon one's plan / hope”，读后续写可用“He abandoned the umbrella and ran into the rain.”制造画面。"
+  },
+  {
+    "id": "ambition", "w": "ambition", "phonetic": "/æmˈbɪʃn/", "pos": "n.", "zh": "雄心；抱负；野心", "core": "心里那团想往上走的火",
+    "tags": ["写作高级", "阅读高频"], "scene": "summit", "palette": ["#1e1b4b", "#ff7a45", "#fde68a"],
+    "caption": "把台阶垒成山，把野心踩成路",
+    "collocations": [{"en": "achieve one's ambition", "zh": "实现抱负"}, {"en": "full of ambition", "zh": "雄心勃勃"}, {"en": "a lifelong ambition", "zh": "毕生志向"}],
+    "memory": {
+      "homophone": "「俺必胜」——心里喊着“俺必胜”的人，有 ambition（雄心）。",
+      "root": "amb-(周围) + it-(走) → 四处奔走争取 → 野心、抱负。",
+      "story": "少年把旧课桌一层层叠成台阶，踩着“abandon”“doubt”“fear”这些词往上爬。山顶没有奖杯，只有一面镜子，镜子里的人喘着气说：俺必胜。",
+      "image": "墨蓝夜空下，一摞巨大的字母台阶通向发光的山顶，一个小小的人影正伸手去够星星。"
+    },
+    "examples": [{"en": "Her ambition is to study medicine at a top university.", "zh": "她的抱负是去顶尖大学学医。"}, {"en": "He is a young man full of ambition.", "zh": "他是个雄心勃勃的年轻人。"}],
+    "compare": "ambition 可褒可贬；goal 是具体目标；dream 更感性、更私人。",
+    "examTip": "应用文写“理想与规划”时，用“My ambition is to...”比“I want to...”更有力量。"
+  },
+  {
+    "id": "abundant", "w": "abundant", "phonetic": "/əˈbʌndənt/", "pos": "a.", "zh": "丰富的；充裕的；大量的", "core": "多到像潮水一样涌出来",
+    "tags": ["阅读高频", "写作高级"], "scene": "sea", "palette": ["#052e2b", "#14b8a6", "#fde047"],
+    "caption": "一网拉起，整片海都在发光",
+    "collocations": [{"en": "abundant natural resources", "zh": "丰富的自然资源"}, {"en": "be abundant in", "zh": "富含……"}, {"en": "abundant evidence", "zh": "大量证据"}],
+    "memory": {
+      "homophone": "「一帮等它」——一帮渔民等它落网，因为这片海里的鱼 abundant（多得装不下）。",
+      "root": "ab-(加强) + und(波浪) + -ant(形容词后缀)：波浪一波接一波 → 大量的、丰富的。",
+      "story": "渔船撒下网，海面先是安静，随后整张网被银光撑满。老船长说：海从不小气，它只是把 abundant 藏在水下，等肯下网的人。",
+      "image": "青绿海面上，一张巨大的网被鱼群撑成满月形，金色光点从网眼往外溢。"
+    },
+    "examples": [{"en": "The region is abundant in clean energy.", "zh": "该地区清洁能源十分丰富。"}, {"en": "There is abundant evidence that sleep improves memory.", "zh": "有大量证据表明睡眠能改善记忆。"}],
+    "compare": "abundant 正式、书面；plenty of 口语；rich 强调“富饶/富含”，常接 in。",
+    "examTip": "语法填空常考“be abundant in”；写作里用“abundant evidence”替代“a lot of proof”，立刻提档。"
+  },
+  {
+    "id": "accomplish", "w": "accomplish", "phonetic": "/əˈkʌmplɪʃ/", "pos": "v.", "zh": "完成；实现；达到", "core": "把一件事真正做成",
+    "tags": ["完形高频", "应用文"], "scene": "ladder", "palette": ["#172554", "#38bdf8", "#fbbf24"],
+    "caption": "阿康铺里十件事，件件都打上勾",
+    "collocations": [{"en": "accomplish a task", "zh": "完成任务"}, {"en": "accomplish one's goal", "zh": "实现目标"}, {"en": "a sense of accomplishment", "zh": "成就感"}],
+    "memory": {
+      "homophone": "「阿康铺里十」——阿康铺子里列了十件事，今天全部 accomplish（完成）。",
+      "root": "ac-(加强) + com-(完全) + pl(填满) + -ish：把事情完全填满 → 完成。",
+      "story": "阿康在便利贴上写下十件小事：背二十个词、跑两公里、给妈妈打电话……每做完一件就画一个响亮的勾。第十个勾落笔时，他忽然明白：完成感不是天赋，是一件一件做出来的。",
+      "image": "深蓝背景上，十级发光的阶梯，每一级都贴着一张打勾的便签，顶端是一枚金色星星。"
+    },
+    "examples": [{"en": "We accomplished the task ahead of schedule.", "zh": "我们提前完成了任务。"}, {"en": "She felt a strong sense of accomplishment after the speech.", "zh": "演讲结束后，她感到强烈的成就感。"}],
+    "compare": "accomplish 强调“达成成果”；complete 强调“补全、结束”；finish 最口语。",
+    "examTip": "读后续写结尾写成长，可用“For the first time, he felt he had accomplished something that mattered.”"
+  },
+  {
+    "id": "adapt", "w": "adapt", "phonetic": "/əˈdæpt/", "pos": "v.", "zh": "适应；改编；使适合", "core": "把自己调到合适的频道",
+    "tags": ["阅读高频", "语法填空"], "scene": "key", "palette": ["#3b0764", "#c084fc", "#fde68a"],
+    "caption": "不是锁变了，是你把钥匙磨成了它的形状",
+    "collocations": [{"en": "adapt to", "zh": "适应……"}, {"en": "adapt ... for ...", "zh": "把……改编成……"}, {"en": "adapt oneself to", "zh": "使自己适应"}],
+    "memory": {
+      "homophone": "「阿呆不脱」——阿呆不肯脱下旧外套，结果花了很久才 adapt（适应）新环境；后来他换了一件，立刻合身。",
+      "root": "ad-(向) + apt(适合)：朝“适合”的方向调整 → 适应、改编。",
+      "story": "转学生第一天穿着大城市的外套，站在小镇的雨里格格不入。第二天，他把外套反过来穿，学着同学踩水坑。不是小镇变了，是他把钥匙磨成了锁的形状。",
+      "image": "一把发光的紫色钥匙缓慢变形，最终严丝合缝地插进一扇写着“NEW”的门锁。"
+    },
+    "examples": [{"en": "It took him a week to adapt to the new school.", "zh": "他花了一周适应新学校。"}, {"en": "The novel was adapted for the screen.", "zh": "这部小说被改编成了电影。"}],
+    "compare": "adapt to 是“适应”；adopt 是“采纳/收养”；adept 是“熟练的”，三词只差一个字母。",
+    "examTip": "语法填空高频：adapt (oneself) to doing sth；写作中用“adapt to”讨论“变化与成长”很稳。"
+  },
+  {
+    "id": "advocate", "w": "advocate", "phonetic": "/ˈædvəkeɪt/", "pos": "v. / n.", "zh": "提倡；拥护；倡导者", "core": "为某件事大声发声",
+    "tags": ["阅读高频", "写作高级"], "scene": "spark", "palette": ["#451a03", "#f97316", "#fef3c7"],
+    "caption": "把声音举成喇叭，让更多人听见",
+    "collocations": [{"en": "advocate doing sth", "zh": "提倡做某事"}, {"en": "an advocate of/for", "zh": "……的倡导者"}, {"en": "advocate for", "zh": "为……发声"}],
+    "memory": {
+      "homophone": "「爱的沃克」——爱的沃克拿着喇叭走遍街区，advocate（倡导）大家互相关心。",
+      "root": "ad-(向) + voc(声音) + -ate(动词后缀)：朝着人群发声 → 提倡、拥护。",
+      "story": "广场上没人注意那个举纸牌的女孩。她没有喊，只把纸牌举得更高。后来一个人停下，两个人停下，最后整条街都听见了。Advocate，不是嗓门最大，而是愿意先开口。",
+      "image": "橙黑撞色海报：一个侧脸剪影对着巨大喇叭发声，声波变成一排发光的单词飞向城市。"
+    },
+    "examples": [{"en": "Many experts advocate reading aloud every morning.", "zh": "许多专家提倡每天早上朗读。"}, {"en": "She is a strong advocate for equal education.", "zh": "她是教育公平的坚定倡导者。"}],
+    "compare": "advocate 后接 doing；support 更宽泛；argue 强调“论证、争辩”。",
+    "examTip": "议论文开头：Some people advocate doing..., while others argue that...，是稳妥的高分句型。"
+  },
+  {
+    "id": "anticipate", "w": "anticipate", "phonetic": "/ænˈtɪsɪpeɪt/", "pos": "v.", "zh": "预料；预期；期盼", "core": "提前站到今天之前，看见明天",
+    "tags": ["阅读高频", "七选五"], "scene": "orbit", "palette": ["#0c1445", "#60a5fa", "#f472b6"],
+    "caption": "把目光先送到明天，脚下才不会慌",
+    "collocations": [{"en": "anticipate problems", "zh": "预见问题"}, {"en": "as anticipated", "zh": "正如预料"}, {"en": "anticipate doing sth", "zh": "预计做某事"}],
+    "memory": {
+      "homophone": "「安提西佩特」——比赛前，安提西佩特悄悄把对手的路线走了三遍，他早已 anticipate（预料）到每一个弯道。",
+      "root": "ante-(前) + cip(拿) + -ate：提前把结果拿到手里 → 预料、预期。",
+      "story": "棋手落子前，总要先在脑中多走三步。对手的每一种回应，他都提前看见。真正的从容，不是运气好，而是早已把“万一”演过一遍。",
+      "image": "深蓝宇宙里，一颗小小棋子沿发光轨道向前滚动，前方三个节点已提前亮起粉色预警灯。"
+    },
+    "examples": [{"en": "We anticipate that prices will rise next month.", "zh": "我们预计下个月价格会上涨。"}, {"en": "She anticipated the question and had already prepared an answer.", "zh": "她预料到了这个问题，早已准备好答案。"}],
+    "compare": "anticipate 更正式，强调“提前想到并准备”；expect 最常用；predict 偏重“预测结果”。",
+    "examTip": "阅读中常考“as anticipated / than anticipated”；写作可用“We should anticipate difficulties rather than fear them.”"
+  },
+  {
+    "id": "appreciate", "w": "appreciate", "phonetic": "/əˈpriːʃieɪt/", "pos": "v.", "zh": "欣赏；感激；理解", "core": "看见一样东西真正的价值",
+    "tags": ["应用文", "读后续写"], "scene": "gift", "palette": ["#3f0d2d", "#f43f5e", "#fcd34d"],
+    "caption": "阿婆洗鞋特认真，那双旧鞋也值得被看见",
+    "collocations": [{"en": "appreciate doing sth", "zh": "感激做某事"}, {"en": "I would appreciate it if...", "zh": "如果……我将不胜感激"}, {"en": "appreciate the value of", "zh": "认识到……的价值"}],
+    "memory": {
+      "homophone": "「阿婆洗鞋特」——阿婆洗鞋特别认真，连一双旧鞋都洗得发亮，让人 appreciate（感激、欣赏）这份用心。",
+      "root": "ap-(加强) + preci(价值，同 price) + -ate：看出价值 → 欣赏、感激。",
+      "story": "毕业那天，他把穿了三年的球鞋刷得发白，放回鞋盒。妈妈问他为什么不扔，他说：鞋底每一道折痕都在提醒我，有人每天五点起床给我做早饭。",
+      "image": "酒红背景，一双刷得发亮的旧球鞋放在礼盒上，金色光线从鞋带间穿过，像一封没说出口的感谢信。"
+    },
+    "examples": [{"en": "I really appreciate your help with my English.", "zh": "我非常感激你在英语上给我的帮助。"}, {"en": "I would appreciate it if you could reply at your earliest convenience.", "zh": "如果您能尽早回复，我将不胜感激。"}],
+    "compare": "appreciate 后接 it if...，不能写 appreciate you to do；thank 后直接接人。",
+    "examTip": "应用文万能句：I would appreciate it if you could...；注意 appreciate 后接 doing，不接 to do。"
+  },
+  {
+    "id": "approach", "w": "approach", "phonetic": "/əˈprəʊtʃ/", "pos": "v. / n.", "zh": "接近；方法；途径", "core": "一步一步靠近，也指靠近目标的路",
+    "tags": ["阅读高频", "写作高级"], "scene": "bridge", "palette": ["#083344", "#22d3ee", "#fda4af"],
+    "caption": "阿婆凑近桥头：听，答案正朝你走来",
+    "collocations": [{"en": "approach to (doing) sth", "zh": "做某事的方法"}, {"en": "as winter approaches", "zh": "随着冬天临近"}, {"en": "a new approach", "zh": "一种新方法"}],
+    "memory": {
+      "homophone": "「阿婆凑近」——阿婆凑近耳边说：别急，好的 approach（方法）是慢慢靠近问题。",
+      "root": "ap-(向) + proach(近，同 proximity)：向近处走 → 接近；延伸为“接近问题的路径” → 方法。",
+      "story": "河上没有桥，他试过跳、试过游、试过等人背。最后他沿着河岸走了三天，找到一处最窄的水面，搬来两块石板。所谓方法，不过是离问题更近一点。",
+      "image": "青色峡谷之间，一座由巨大书页搭成的桥慢慢合拢，远处有个人提着灯向桥心走来。"
+    },
+    "examples": [{"en": "As the exam approaches, she becomes more confident.", "zh": "随着考试临近，她变得越来越自信。"}, {"en": "We need a new approach to learning vocabulary.", "zh": "我们需要一种新的背单词方法。"}],
+    "compare": "approach to 中的 to 是介词，后接 doing；way to do / way of doing；method 更强调系统步骤。",
+    "examTip": "语法填空易错：an approach to solving the problem（不是 to solve）；写作里“a practical approach to...”非常加分。"
+  },
+  {
+    "id": "assess", "w": "assess", "phonetic": "/əˈses/", "pos": "v.", "zh": "评估；评定；估算", "core": "坐到旁边，把真实水平量一量",
+    "tags": ["阅读高频", "写作高级"], "scene": "mirror", "palette": ["#1c1917", "#eab308", "#f5f5f4"],
+    "caption": "先照镜子，再谈进步",
+    "collocations": [{"en": "assess the situation", "zh": "评估形势"}, {"en": "assess one's progress", "zh": "评估进步"}, {"en": "an assessment of", "zh": "对……的评估"}],
+    "memory": {
+      "homophone": "「阿塞斯」——阿塞斯每次考完都不急着哭，先坐下来给错题 assess（评估）一遍。",
+      "root": "as-(在旁) + sess(坐，同 sit)：坐在旁边仔细看 → 评估、评定。",
+      "story": "医生没有立刻开药，而是让男孩先跑一百米、深呼吸、再坐下。他一边看表一边记录：不是“你不行”，而是“你的起跑快了 0.3 秒，后程慢了 2 秒”。评估，是把模糊的焦虑变成具体的数字。",
+      "image": "黑色背景上，一面金色边框的镜子，镜中不是人脸，而是一张被标出高低曲线的成绩图。"
+    },
+    "examples": [{"en": "Teachers assess students' progress in different ways.", "zh": "老师用不同方式评估学生的进步。"}, {"en": "It is too early to assess the damage.", "zh": "现在评估损失还为时过早。"}],
+    "compare": "assess 强调“评估水平/价值”；evaluate 强调“按标准计算价值”；estimate 是“估算数量”。",
+    "examTip": "写作中谈“AI 批改”：AI can help students assess their weaknesses quickly, but it cannot replace human encouragement."
+  },
+  {
+    "id": "attitude", "w": "attitude", "phonetic": "/ˈætɪtjuːd/", "pos": "n.", "zh": "态度；看法；姿态", "core": "你用什么姿势面对一件事",
+    "tags": ["阅读态度题", "写作高级"], "scene": "orbit", "palette": ["#2e1065", "#a78bfa", "#fdba74"],
+    "caption": "同一场雨，有人躲，有人跳舞",
+    "collocations": [{"en": "attitude towards/to", "zh": "对……的态度"}, {"en": "a positive attitude", "zh": "积极的态度"}, {"en": "change one's attitude", "zh": "改变态度"}],
+    "memory": {
+      "homophone": "「爱踢球的人」——爱踢球的人摔倒了先看球在哪，这就是 attitude（态度）。",
+      "root": "apt(适合/姿势) + -itude(状态)：身体摆出的姿势 → 引申为心里的姿态 → 态度。",
+      "story": "同一场突如其来的雨，有人骂天气，有人把书包顶在头上狂奔，有人干脆站在水洼里跳了起来。雨没有变，变的是每个人面对它的姿势。",
+      "image": "紫色雨幕下，两个剪影站在同一个水洼边：一个缩着肩，一个张开双臂，脚下溅起橙色水花。"
+    },
+    "examples": [{"en": "A positive attitude can make a big difference.", "zh": "积极的态度能带来很大不同。"}, {"en": "What is the author's attitude towards online learning?", "zh": "作者对在线学习持什么态度？"}],
+    "compare": "attitude to/towards；阅读态度题常见词：supportive, critical, doubtful, objective, cautious。",
+    "examTip": "阅读态度题先找作者的评价词（形容词/副词），再判断 positive / negative / neutral，别被文中人物观点带偏。"
+  },
+  {
+    "id": "available", "w": "available", "phonetic": "/əˈveɪləbl/", "pos": "a.", "zh": "可获得的；可用的；有空的", "core": "伸手就能拿到、腾得出手",
+    "tags": ["应用文", "听力高频"], "scene": "key", "palette": ["#052e16", "#4ade80", "#fef08a"],
+    "caption": "门一直开着，等你抬头看见",
+    "collocations": [{"en": "be available to sb", "zh": "对某人可用"}, {"en": "be available for", "zh": "可用于……；有空……"}, {"en": "make sth available", "zh": "使某物可被获得"}],
+    "memory": {
+      "homophone": "「额威勒宝」——桌上那块“额威勒宝”谁都能拿，因为它 available（随时可用）。",
+      "root": "a-(加强) + vail(价值) + -able(能……的)：能拿得出价值的 → 可用的、有空的。",
+      "story": "图书馆最旧的那排书架前，管理员把一张小牌子翻过来：OPEN。她说，知识最公平的地方在于，它不问你来自哪里，只问你来不来。门一直开着，资源一直 available。",
+      "image": "墨绿背景，一扇半开的门透出金光，门把手上挂着一把写着“FREE”的钥匙，地上散落着几本发光的书。"
+    },
+    "examples": [{"en": "Tickets are available at the school gate.", "zh": "校门口有票出售。"}, {"en": "Are you available for a meeting tomorrow afternoon?", "zh": "你明天下午有空开会吗？"}],
+    "compare": "available 强调“能用/有空”；accessible 强调“容易到达/使用”；free 强调“免费/空闲”。",
+    "examTip": "应用文高频：I am writing to ask whether the activity is available to senior students. / Are you available at 3 p.m.?"
+  },
+  {
+    "id": "benefit", "w": "benefit", "phonetic": "/ˈbenɪfɪt/", "pos": "n. / v.", "zh": "好处；益处；受益", "core": "做了之后，真正落到你口袋里的好",
+    "tags": ["写作高频", "语法填空"], "scene": "gift", "palette": ["#1e3a8a", "#60a5fa", "#fcd34d"],
+    "caption": "本尼做了一件好事，好处绕了一圈回到她手里",
+    "collocations": [{"en": "benefit from", "zh": "从……中受益"}, {"en": "be of benefit to", "zh": "对……有益"}, {"en": "for the benefit of", "zh": "为了……的利益"}],
+    "memory": {
+      "homophone": "「本尼费特」——本尼费特力气帮邻居修屋顶，后来下雨天邻居替他收了衣服，benefit（好处）回来了。",
+      "root": "bene-(好) + fit(做)：做好事 → 带来好处；做得好，自然受益。",
+      "story": "本尼每天提前十分钟到教室擦黑板。没人要求他，也没人发工资。一个月后，他的字变工整了，值日表上多了三个愿意帮他的名字，连老师都记住了他。好处从来不只落在被帮的人身上。",
+      "image": "深蓝教室，一个男孩擦着黑板，粉笔灰变成金色萤火虫，绕一圈飞回他的书包里。"
+    },
+    "examples": [{"en": "Students can benefit a lot from reading English aloud.", "zh": "学生能从朗读英语中获益良多。"}, {"en": "Regular exercise brings both physical and mental benefits.", "zh": "规律运动带来身体和心理的双重益处。"}],
+    "compare": "benefit from 主语是受益者；benefit sb 主语是给予者；beneficial 是形容词“有益的”。",
+    "examTip": "语法填空常考 benefit from / be beneficial to；写作结尾：Both individuals and society will benefit from this change."
+  },
+  {
+    "id": "challenge", "w": "challenge", "phonetic": "/ˈtʃælɪndʒ/", "pos": "n. / v.", "zh": "挑战；质疑；向……发起挑战", "core": "把眼前的难关当成对手，正面接招",
+    "tags": ["写作高频", "七选五"], "scene": "summit", "palette": ["#450a0a", "#ef4444", "#facc15"],
+    "caption": "拆了剑，山就矮了一截",
+    "collocations": [{"en": "face a challenge", "zh": "面对挑战"}, {"en": "meet the challenge", "zh": "迎接挑战"}, {"en": "challenge sb to do sth", "zh": "向某人挑战做某事"}],
+    "memory": {
+      "homophone": "「拆了剑」——少年把“我不行”这把剑拆了，发现 challenge（挑战）不过是下一级台阶。",
+      "root": "chall(叫喊、争辩，同 call) + -enge：当面叫阵 → 挑战；引申为质疑。",
+      "story": "棋盘上只剩最后一枚棋子，所有人都以为他要认输。他却把棋子往前推了一格，说：再来。挑战从来不是“我很强”，而是“我还想试一次”。",
+      "image": "红色巨山下，一个少年把一把断剑插在石缝里，脚下是向上延伸的金色台阶。"
+    },
+    "examples": [{"en": "Learning a language well is a challenge, but it is worth it.", "zh": "学好一门语言是个挑战，但值得。"}, {"en": "The crisis challenged his courage.", "zh": "这场危机考验了他的勇气。"}],
+    "compare": "challenge 作动词是“向……挑战/质疑”；challenging 形容“有挑战性的”；difficulty 偏“困难”。",
+    "examTip": "读后续写写冲突升级可用：The real challenge was not the task itself, but the voice inside saying “you can't”. "
+  },
+  {
+    "id": "commit", "w": "commit", "phonetic": "/kəˈmɪt/", "pos": "v.", "zh": "承诺；投入；犯（错/罪）", "core": "把自己交出去，也为后果负责",
+    "tags": ["完形高频", "写作高级"], "scene": "bridge", "palette": ["#292524", "#fb923c", "#fef3c7"],
+    "caption": "把心交出去，桥才会向你延伸",
+    "collocations": [{"en": "commit oneself to doing sth", "zh": "致力于做某事"}, {"en": "commit a mistake", "zh": "犯错"}, {"en": "be committed to", "zh": "致力于；忠于"}],
+    "memory": {
+      "homophone": "「可米特」——可米特在承诺书上按下手印：说了就做，这叫 commit（承诺、投入）。",
+      "root": "com-(共同/完全) + mit(送，同 mission)：把自己整个送出去 → 承诺、投入；交出去的东西也可能是错误 → 犯错。",
+      "story": "他在训练本扉页写了一句话：每天六点，操场见。前两周没人相信，第三周有人跟着来了，第四周整个班都来了。承诺不是说出来那一刻，而是第二天闹钟响时，你仍然起身。",
+      "image": "暖橙色晨光里，一队少年跑过悬在雾中的长桥，桥板由他们脚下的脚印一块块亮起。"
+    },
+    "examples": [{"en": "She has committed herself to protecting wild animals.", "zh": "她致力于保护野生动物。"}, {"en": "Everyone makes mistakes, but only fools commit the same one twice.", "zh": "人人都会犯错，但只有傻瓜才会重复同一个错误。"}],
+    "compare": "commit to doing 中 to 是介词；promise 偏“口头答应”；devote 强调“投入时间精力”。",
+    "examTip": "语法填空：be committed to improving（to 是介词，后接 doing）；写作中“be committed to”比“try hard”高级。"
+  },
+  {
+    "id": "compassion", "w": "compassion", "phonetic": "/kəmˈpæʃn/", "pos": "n.", "zh": "同情；怜悯；同理心", "core": "愿意蹲下来，和别人一起疼一下",
+    "tags": ["读后续写", "写作高级"], "scene": "hand", "palette": ["#042f2e", "#2dd4bf", "#fde68a"],
+    "caption": "肯怕心：看见别人的疼，肯停下来",
+    "collocations": [{"en": "show compassion for", "zh": "对……表示同情"}, {"en": "with compassion", "zh": "怀着同理心"}, {"en": "a man of compassion", "zh": "有同情心的人"}],
+    "memory": {
+      "homophone": "「肯怕心」——肯怕心的人，看到别人疼会停下来问一句“你还好吗”，这就是 compassion（同情、同理心）。",
+      "root": "com-(共同) + pass(受苦，同 passion) + -ion：一起承受痛苦 → 同情、同理心。",
+      "story": "地铁口，一个老人蹲着系鞋带，系了很久。赶路的人绕开他，只有女孩蹲下来问：需要帮忙吗？老人摇摇头，笑着说只是手有点抖。女孩没有走，她替他挡住人流，直到那根鞋带系好。",
+      "image": "青绿色夜雨里，一把大伞下，两个人蹲在地上，一双苍老的手和一双年轻的手正在系同一根鞋带。"
+    },
+    "examples": [{"en": "The nurse treated every patient with great compassion.", "zh": "这位护士以极大的同理心对待每一位病人。"}, {"en": "Compassion is not pity; it is the courage to stand beside someone.", "zh": "同情不是怜悯，而是站到某人身边的勇气。"}],
+    "compare": "compassion 带行动感的“同理”；sympathy 偏“同情、惋惜”；empathy 强调“感同身受”。",
+    "examTip": "读后续写高分主题词：a wave of compassion / with compassion in her eyes，比“kind”更有画面。"
+  },
+  {
+    "id": "compromise", "w": "compromise", "phonetic": "/ˈkɒmprəmaɪz/", "pos": "n. / v.", "zh": "妥协；折中；达成和解", "core": "各退一步，让事情继续往前走",
+    "tags": ["阅读高频", "完形"], "scene": "bridge", "palette": ["#4a044e", "#e879f9", "#fde68a"],
+    "caption": "看破 promise：不是谁输，而是一起过桥",
+    "collocations": [{"en": "reach a compromise", "zh": "达成妥协"}, {"en": "make a compromise", "zh": "作出让步"}, {"en": "compromise with sb", "zh": "与某人和解"}],
+    "memory": {
+      "homophone": "「看破 promise」——两人都看破了“必须听我的”这个 promise，各退一步，compromise（妥协）。",
+      "root": "com-(共同) + promise(承诺)：共同许下都能接受的承诺 → 折中、妥协。",
+      "story": "姐姐要开窗，弟弟要关窗，两个人吵到脸红。妈妈把窗推开一条缝：风进来，但纸不会被吹跑。姐姐退半步，弟弟也退半步，房间终于安静下来。",
+      "image": "紫红暮色中，一扇窗开到一半，两侧各有一只手扶着窗框，窗外是同一片金色晚霞。"
+    },
+    "examples": [{"en": "After a long talk, they finally reached a compromise.", "zh": "长谈之后，他们终于达成了妥协。"}, {"en": "We should never compromise on safety.", "zh": "我们在安全问题上绝不让步。"}],
+    "compare": "compromise 可作名词/动词；compromise on sth 表示“在……上让步”；promise 是“承诺”。",
+    "examTip": "阅读中常考态度：a reasonable compromise；写作讨论“手机管理”可写“a compromise between freedom and responsibility”。"
+  },
+  {
+    "id": "concentrate", "w": "concentrate", "phonetic": "/ˈkɒnsntreɪt/", "pos": "v.", "zh": "集中（注意力）；聚拢；浓缩", "core": "把散开的光束收成一个点",
+    "tags": ["写作高频", "听力"], "scene": "magnet", "palette": ["#2e1065", "#8b5cf6", "#fbbf24"],
+    "caption": "把乱飞的注意力，吸回这一个点",
+    "collocations": [{"en": "concentrate on", "zh": "专注于"}, {"en": "concentrate one's attention", "zh": "集中注意力"}, {"en": "concentrated", "zh": "浓缩的；集中的"}],
+    "memory": {
+      "homophone": "「康森吹特」——康森把手机调成飞行模式，吹灭桌上的香薰蜡烛，说：现在只做这一件事。",
+      "root": "con-(共同) + centr(中心，同 center) + -ate：全部聚到中心 → 集中、浓缩。",
+      "story": "阳光照在纸上只是一个亮斑，怎么都点不着。直到他把放大镜慢慢抬高，把所有光收成一个极小的白点，纸面冒出青烟。注意力不是更用力，而是更集中。",
+      "image": "靛紫暗室里，一束光穿过放大镜，在书页上聚成一颗金色光点，周围飘着被吸过来的词片。"
+    },
+    "examples": [{"en": "I can't concentrate on my homework with the TV on.", "zh": "电视开着，我没法专心写作业。"}, {"en": "Try to concentrate your attention on one task at a time.", "zh": "试着一次只专注于一项任务。"}],
+    "compare": "concentrate on 与 focus on 基本同义；concentrate 还可表示“浓缩”。",
+    "examTip": "写作建议：Put your phone in another room so that you can concentrate fully on what matters."
+  },
+  {
+    "id": "confidence", "w": "confidence", "phonetic": "/ˈkɒnfɪdəns/", "pos": "n.", "zh": "信心；信任；把握", "core": "一次次做到之后，心里长出来的底气",
+    "tags": ["写作高频", "完形"], "scene": "summit", "palette": ["#0f172a", "#f59e0b", "#fef3c7"],
+    "caption": "康飞等死？不，是相信自己能飞过去",
+    "collocations": [{"en": "have confidence in", "zh": "对……有信心"}, {"en": "build up confidence", "zh": "建立信心"}, {"en": "with confidence", "zh": "自信地"}],
+    "memory": {
+      "homophone": "「康飞等死」——康飞站在崖边说“等死不如飞过去”，纵身一跃，信心（confidence）让他抓住了对岸的藤蔓。",
+      "root": "con-(完全) + fid(相信，同 faith) + -ence：完全相信自己 → 信心、信任。",
+      "story": "第一次上台，他手里的稿纸一直在抖。老师没让他“别紧张”，只让他把第一句念十遍。第十一遍时，他抬起头，发现台下的眼睛并没有那么可怕。底气，是一次次做到之后长出来的。",
+      "image": "深蓝悬崖之间，一个少年张开双臂跃向对岸，金色光带从他脚下铺开，像一条看得见的信念。"
+    },
+    "examples": [{"en": "Practice gave her the confidence to speak in public.", "zh": "练习给了她公开演讲的信心。"}, {"en": "I have every confidence in your ability.", "zh": "我对你的能力完全有信心。"}],
+    "compare": "confidence 不可数，说 have confidence in；confident 是形容词 be confident about/of；self-esteem 是“自尊”。",
+    "examTip": "读后续写成长弧线：nervous → tried → gained confidence → smiled with confidence。"
+  },
+  {
+    "id": "consequence", "w": "consequence", "phonetic": "/ˈkɒnsɪkwəns/", "pos": "n.", "zh": "结果；后果；重要性", "core": "跟着某个选择走来的那件事",
+    "tags": ["阅读高频", "议论文"], "scene": "clock", "palette": ["#1c1917", "#f97316", "#fed7aa"],
+    "caption": "每按下一个选择，时间都会把结果送到门口",
+    "collocations": [{"en": "as a consequence", "zh": "结果；因此"}, {"en": "face the consequences", "zh": "承担后果"}, {"en": "be of little consequence", "zh": "无关紧要"}],
+    "memory": {
+      "homophone": "「康西宽死」——康西宽总说“没关系”，结果小错拖成大祸，最后 consequences（后果）找上门。",
+      "root": "con-(一起) + sequ(跟随，同 sequence) + -ence：紧跟着来的东西 → 结果、后果。",
+      "story": "早上多睡了十分钟，他错过了那班公交；错过公交，他错过了一场面试；错过面试，他却在候车厅遇见了改变他一生的人。每一个“结果”，都曾是一个不起眼的选择。",
+      "image": "深色钟表盘上，一根指针指向“选择”，另一根指向“结果”，两个刻度之间用橙色锁链连在一起。"
+    },
+    "examples": [{"en": "He was late, and as a consequence, he missed the beginning of the film.", "zh": "他迟到了，结果错过了电影开头。"}, {"en": "Every choice has its consequences.", "zh": "每个选择都有它的后果。"}],
+    "compare": "consequence 中性偏正式，常指“后果”；result 最通用；outcome 强调“最终结局”。",
+    "examTip": "写作连接词：As a consequence / Consequently / Therefore，注意 consequence 可数，as a consequence 不加 s。"
+  },
+  {
+    "id": "curious", "w": "curious", "phonetic": "/ˈkjʊəriəs/", "pos": "a.", "zh": "好奇的；求知欲强的；奇特的", "core": "心里有只小猫，总想扒開看看",
+    "tags": ["阅读高频", "完形"], "scene": "eye", "palette": ["#083344", "#facc15", "#fef9c3"],
+    "caption": "邱瑞斯趴在洞口：里面到底是什么？",
+    "collocations": [{"en": "be curious about", "zh": "对……好奇"}, {"en": "be curious to do sth", "zh": "很想做某事"}, {"en": "out of curiosity", "zh": "出于好奇"}],
+    "memory": {
+      "homophone": "「邱瑞斯」——邱瑞斯蹲在树洞口，眼睛越睁越大：里面到底藏着什么？好奇心（curious）让他忘了回家吃饭。",
+      "root": "cur(关心、在意，同 care) + -ious：对一件事特别上心 → 好奇的。",
+      "story": "四岁的妹妹把闹钟拆成一桌零件，妈妈正要发火，爸爸蹲下问：你发现它是怎么让指针走动的了吗？妹妹眼睛一亮：里面有个小人在推！那晚，她没有挨骂，她得到了一把螺丝刀。",
+      "image": "青蓝夜色里，一只巨大的金色眼睛，瞳孔中映着一扇半开的门，门缝里透出星星点点的光。"
+    },
+    "examples": [{"en": "Children are naturally curious about the world around them.", "zh": "孩子天生对周围的世界充满好奇。"}, {"en": "I was curious to see what was inside the box.", "zh": "我很想看看盒子里装了什么。"}],
+    "compare": "curious about sth / to do sth；curiosity 名词；注意 curious 还有“奇怪的”之意（It is curious that...）。",
+    "examTip": "读后续写人物动机：Curious and a little nervous, she pushed the door open. 形容词作状语，画面感强。"
+  },
+  {
+    "id": "demonstrate", "w": "demonstrate", "phonetic": "/ˈdemənstreɪt/", "pos": "v.", "zh": "证明；演示；示威", "core": "把看不见的道理摆到眼前给你看",
+    "tags": ["阅读高频", "写作高级"], "scene": "spark", "palette": ["#431407", "#fb923c", "#fef3c7"],
+    "caption": "呆萌死吹特：吹一口气，蜡烛全亮了",
+    "collocations": [{"en": "demonstrate that...", "zh": "证明……"}, {"en": "demonstrate how to do sth", "zh": "演示如何做某事"}, {"en": "demonstrate one's ability", "zh": "展示能力"}],
+    "memory": {
+      "homophone": "「呆萌死吹特」——呆萌同学对着实验装置猛吹特吹，蜡烛一根根亮起来，他用实验 demonstrate（证明）了原理。",
+      "root": "de-(完全) + monstr(展示，同 monster 原意“显现”) + -ate：完全展示出来 → 证明、演示。",
+      "story": "老师说“空气有重量”，全班半信半疑。他没有争辩，只是把两个没吹气的气球挂上细棍，再往其中一个里吹气。细棍慢慢倾斜。有时候，最有说服力的不是“我觉得”，而是“你看”。",
+      "image": "橙红实验台上，一束光照亮悬浮的发光粒子，两只气球像天平一样倾斜，旁边粉笔写着“PROOF”。"
+    },
+    "examples": [{"en": "The experiment demonstrates how important sleep is for memory.", "zh": "这个实验证明了睡眠对记忆有多重要。"}, {"en": "She demonstrated the steps clearly to the whole class.", "zh": "她向全班清楚地演示了步骤。"}],
+    "compare": "demonstrate 偏“用证据/演示证明”；prove 更绝对的“证明”；show 最口语、最通用。",
+    "examTip": "写作中替代 show：A survey demonstrates that... / The chart demonstrates a clear upward trend."
+  },
+  {
+    "id": "determine", "w": "determine", "phonetic": "/dɪˈtɜːmɪn/", "pos": "v.", "zh": "决定；确定；查明；下决心", "core": "把模糊的边界划清，然后不再摇摆",
+    "tags": ["阅读高频", "语法填空"], "scene": "split", "palette": ["#172554", "#3b82f6", "#fbbf24"],
+    "caption": "弟特敏在岔路口画了一条线：就这条路",
+    "collocations": [{"en": "be determined to do sth", "zh": "决心做某事"}, {"en": "determine whether...", "zh": "确定是否……"}, {"en": "determination", "zh": "决心"}],
+    "memory": {
+      "homophone": "「弟特敏」——弟弟特别敏感，选兴趣班时纠结了三天，最后自己拍板：就它了！这就是 determine（决定）。",
+      "root": "de-(加强) + termin(界限，同 terminal) + -e：划清界限 → 确定、决定。",
+      "story": "岔路口有两条路，一条平整但看得见尽头，一条泥泞却通向山顶。他蹲下来，用树枝在泥地上划了一道线，站起来说：走这条。风把线吹散了，但他没有再回头。",
+      "image": "深蓝旷野上，一条发光的岔路，一个人用粉笔画下坚定的分界线，线的一侧升起金色太阳。"
+    },
+    "examples": [{"en": "She was determined to finish the race, no matter how slow she was.", "zh": "无论多慢，她都决心跑完比赛。"}, {"en": "The results will determine our next step.", "zh": "结果将决定我们的下一步。"}],
+    "compare": "be determined to do（强调决心）；decide to do（做出决定）；determine 还有“查明、测定”之意。",
+    "examTip": "语法填空：be determined to do / determination；阅读中 determine 常考“查明事实”而非“决定”。"
+  },
+  {
+    "id": "distinguish", "w": "distinguish", "phonetic": "/dɪˈstɪŋɡwɪʃ/", "pos": "v.", "zh": "区分；辨别；使杰出", "core": "在相似的东西上，看见那条细线",
+    "tags": ["阅读高频", "完形"], "scene": "mirror", "palette": ["#1e293b", "#a3e635", "#fef08a"],
+    "caption": "迪斯汀规什拿粉笔一划：左边是像，右边是是",
+    "collocations": [{"en": "distinguish between A and B", "zh": "区分 A 和 B"}, {"en": "distinguish A from B", "zh": "把 A 与 B 区分开"}, {"en": "be distinguished for", "zh": "因……而著名"}],
+    "memory": {
+      "homophone": "「迪斯汀规什」——迪斯汀拿粉笔在规尺上划了一条线：误差和正确，差的就是这一线，要 distinguish（区分）。",
+      "root": "dis-(分开) + sting(刺、做记号) + -ish：用记号分开 → 区分、辨别。",
+      "story": "双胞胎站在门口，一个左手戴红绳，一个没有。邻居阿姨看了半天还是叫错名字。只有奶奶从不叫错，她说：不是看脸，是看他们笑的时候，一个先眯左眼，一个先皱鼻子。",
+      "image": "冷灰背景，一面被绿色光线一分为二的镜子，左右两张几乎一样的脸，一道细线标出微妙差别。"
+    },
+    "examples": [{"en": "It is important to distinguish fact from opinion.", "zh": "区分事实与观点很重要。"}, {"en": "The twins are hard to distinguish at first sight.", "zh": "这对双胞胎乍看很难分辨。"}],
+    "compare": "distinguish between A and B = distinguish A from B；tell A from B 更口语；differ 是“不同”。",
+    "examTip": "阅读主旨/写作常用：We should distinguish between “being busy” and “being productive”."
+  },
+  {
+    "id": "embrace", "w": "embrace", "phonetic": "/ɪmˈbreɪs/", "pos": "v. / n.", "zh": "拥抱；欣然接受；包含", "core": "张开手臂，把变化抱进怀里",
+    "tags": ["读后续写", "写作高级"], "scene": "hand", "palette": ["#4c0519", "#fb7185", "#fde68a"],
+    "caption": "恩布雷丝张开手臂：来吧，我不怕了",
+    "collocations": [{"en": "embrace a change", "zh": "欣然接受变化"}, {"en": "embrace the opportunity", "zh": "抓住机会"}, {"en": "a warm embrace", "zh": "温暖的拥抱"}],
+    "memory": {
+      "homophone": "「恩布雷丝」——恩布雷丝张开双臂，把哭泣的朋友和即将到来的新生活一起抱住，embrace（拥抱、接受）。",
+      "root": "em-(进入) + brace(手臂)：把……放进手臂里 → 拥抱、接受。",
+      "story": "搬到新城市的第一晚，她站在空荡荡的房间里，连窗外的鸟叫都陌生。她深吸一口气，把窗户推开，让风灌进来。既然躲不开，那就张开手。",
+      "image": "玫红暮色里，一个女孩在楼顶张开双臂，风把她的围巾吹成一道弧线，远处万家灯火像一片星海。"
+    },
+    "examples": [{"en": "Instead of fearing new technology, we should learn to embrace it.", "zh": "与其害怕新技术，我们不如学会接纳它。"}, {"en": "She gave her little brother a warm embrace.", "zh": "她给了弟弟一个温暖的拥抱。"}],
+    "compare": "embrace 更书面、更有情感；hug 更口语；accept 偏“接受事实”，没有“张开手臂”的画面。",
+    "examTip": "写作升华句：Embrace what you fear, and it will become the door you walk through."
+  },
+  {
+    "id": "emerge", "w": "emerge", "phonetic": "/ɪˈmɜːdʒ/", "pos": "v.", "zh": "出现；浮现；显露", "core": "从水面下、从黑暗里慢慢露出来",
+    "tags": ["阅读高频", "完形"], "scene": "sea", "palette": ["#0f172a", "#38bdf8", "#fde68a"],
+    "caption": "一猫急：水面一响，答案浮出来了",
+    "collocations": [{"en": "emerge from", "zh": "从……中出现"}, {"en": "it emerged that...", "zh": "后来才得知……"}, {"en": "emerging", "zh": "新兴的"}],
+    "memory": {
+      "homophone": "「一猫急」——河面咕嘟一响，一只猫急着从水里冒出来，emerge（出现、浮现）。",
+      "root": "e-(向外) + merg(沉，同 merge 原意“浸入”)：从沉没中出来 → 浮现、显露。",
+      "story": "天还没亮，渔船在雾里慢慢走。船夫忽然熄了引擎，指着水面。先是一个气泡，接着是一片银色的背，最后整群海豚从晨雾中跃出。有些答案不是喊出来的，是等出来的。",
+      "image": "深蓝海面与晨雾之间，一轮金色太阳刚刚浮出水平线，水下隐约有巨大的银色鱼群剪影。"
+    },
+    "examples": [{"en": "The sun emerged from behind the clouds.", "zh": "太阳从云后露了出来。"}, {"en": "New problems emerged as the project went on.", "zh": "随着项目推进，新问题逐渐浮现。"}],
+    "compare": "emerge 强调“从隐藏状态出现”；appear 最通用；arise 多指问题/情况“产生”。",
+    "examTip": "阅读中“It emerged that...”= 后来发现；写作中“An idea emerged in my mind”比“I thought of an idea”更有画面。"
+  },
+  {
+    "id": "emphasize", "w": "emphasize", "phonetic": "/ˈemfəsaɪz/", "pos": "v.", "zh": "强调；着重；使突出", "core": "把一句话用荧光笔涂得发亮",
+    "tags": ["写作高级", "阅读高频"], "scene": "spark", "palette": ["#1e1b4b", "#facc15", "#fef9c3"],
+    "caption": "俺法塞斯把重点画了三遍：看这里！",
+    "collocations": [{"en": "emphasize the importance of", "zh": "强调……的重要性"}, {"en": "it should be emphasized that...", "zh": "应当强调的是……"}, {"en": "emphasis", "zh": "强调；重点"}],
+    "memory": {
+      "homophone": "「俺法塞斯」——俺的法子是把重点塞进荧光笔里，涂三遍！emphasize（强调）。",
+      "root": "em-(加强) + phas(显示、说) + -ize(动词后缀)：着重显示出来 → 强调。",
+      "story": "老师在黑板上写满四十个词，转身把其中一个圈了三圈，又在旁边画了一颗很大的星。第二天考试，四十个词都考了，但只有那一个，全班都记得。",
+      "image": "靛蓝黑板上密密麻麻的粉笔字，一束金色追光只打在一个被反复圈出的单词上。"
+    },
+    "examples": [{"en": "The teacher emphasized the importance of reading every day.", "zh": "老师强调了每天阅读的重要性。"}, {"en": "He emphasized that the idea was still at an early stage.", "zh": "他强调这个想法仍处于早期阶段。"}],
+    "compare": "emphasize 是动词，后接名词/that 从句；emphasis 是名词，常用 put/lay emphasis on；stress 同义更口语。",
+    "examTip": "写作中用“It is worth emphasizing that...”引出核心观点；比“I think”更有力度。"
+  },
+  {
+    "id": "encounter", "w": "encounter", "phonetic": "/ɪnˈkaʊntə(r)/", "pos": "v. / n.", "zh": "遭遇；偶遇；邂逅", "core": "迎面撞上，无论好坏",
+    "tags": ["完形高频", "读后续写"], "scene": "split", "palette": ["#3b0764", "#fb923c", "#fde68a"],
+    "caption": "恩康特在拐角迎面撞上了一场意外",
+    "collocations": [{"en": "encounter a problem", "zh": "遇到问题"}, {"en": "a chance encounter", "zh": "偶遇"}, {"en": "encounter difficulties", "zh": "遭遇困难"}],
+    "memory": {
+      "homophone": "「恩康特」——恩康特转过街角，迎面撞上一个人，也撞上了一场改变命运的偶遇（encounter）。",
+      "root": "en-(使) + counter(相对、迎面)：迎面相对 → 遭遇、偶遇。",
+      "story": "他拖着行李箱在陌生城市找旅馆，导航失灵，雨越下越大。拐角处，一把伞忽然伸过来：“你也是去一中报到的？”后来，那把伞的主人成了他高中三年最好的朋友。",
+      "image": "雨夜街角，两把伞在暖黄路灯下相遇，水洼里倒映出橙色与紫色的光，像两条命运的交点。"
+    },
+    "examples": [{"en": "We encountered many difficulties at the beginning of the project.", "zh": "项目开始时我们遇到了很多困难。"}, {"en": "It was a chance encounter that changed his life.", "zh": "那是一次改变他一生的偶遇。"}],
+    "compare": "encounter 比 meet 更正式，常搭 problem/difficulty；meet 最通用；come across 偏“偶然遇到”。",
+    "examTip": "读后续写转折句：It was then that he encountered a stranger who would change everything."
+  },
+  {
+    "id": "essential", "w": "essential", "phonetic": "/ɪˈsenʃl/", "pos": "a. / n.", "zh": "必不可少的；本质的；要素", "core": "少了它，这件事就不成立",
+    "tags": ["写作高频", "语法填空"], "scene": "key", "palette": ["#14532d", "#86efac", "#fef08a"],
+    "caption": "一座森林守住，靠的是那把不起眼的钥匙",
+    "collocations": [{"en": "be essential to/for", "zh": "对……至关重要"}, {"en": "it is essential that...", "zh": "……是必要的"}, {"en": "essential skills", "zh": "基本技能"}],
+    "memory": {
+      "homophone": "「一森守」——要守住一座森林，水和火种是 essential（必不可少的）。",
+      "root": "ess(存在、本质，同 essence) + -ential：关乎存在的 → 本质的、必不可少的。",
+      "story": "探险队带了帐篷、相机、零食和地图，却把水壶落在了车上。第三天，他们用半瓶水换掉了所有“也许有用”的东西。真正重要的东西，往往在失去时才显出分量。",
+      "image": "翡翠色森林中央，一把绿色钥匙插在树干里，钥匙上刻着“ESSENTIAL”，周围所有植物都向它弯腰。"
+    },
+    "examples": [{"en": "Water is essential to all living things.", "zh": "水对所有生物都必不可少。"}, {"en": "It is essential that we should keep calm in an emergency.", "zh": "在紧急情况下保持冷静是至关重要的。"}],
+    "compare": "essential 强调“缺了不行/本质”；necessary 偏“必要”；vital 强调“关乎生命/极其重要”。",
+    "examTip": "语法填空：It is essential that sb (should) do；写作中“is essential to”比“is very important for”更简洁高级。"
+  },
+  {
+    "id": "evaluate", "w": "evaluate", "phonetic": "/ɪˈvæljueɪt/", "pos": "v.", "zh": "评价；评估；估值", "core": "把价值拿到天平上称一称",
+    "tags": ["阅读高频", "写作高级"], "scene": "mirror", "palette": ["#164e63", "#67e8f9", "#fde68a"],
+    "caption": "一瓦六 ate：六块瓦值多少，上秤称一称",
+    "collocations": [{"en": "evaluate the effectiveness of", "zh": "评估……的有效性"}, {"en": "evaluate one's performance", "zh": "评价某人的表现"}, {"en": "evaluation", "zh": "评价；评估"}],
+    "memory": {
+      "homophone": "「一瓦六 ate」——屋顶六块旧瓦，他一块块拿起来称重估价：这叫 evaluate（评估）。",
+      "root": "e-(出) + valu(价值，同 value) + -ate：算出价值 → 评估、评价。",
+      "story": "剧本围读结束，导演没有说“好”或“不好”，只问三个问题：哪一句让你走了神？哪个人物你记不住？如果只能留一场戏，你留哪场？评价不是打分，是找到下一步该改的地方。",
+      "image": "青蓝实验室里，一架发光的天平，左盘放着单词卡，右盘放着星星，一束激光扫描出数据曲线。"
+    },
+    "examples": [{"en": "We need to evaluate the results carefully before making a decision.", "zh": "做决定前，我们需要仔细评估结果。"}, {"en": "The teacher evaluated each group's performance.", "zh": "老师评价了每个小组的表现。"}],
+    "compare": "evaluate 强调按标准衡量；assess 更常用在“评估水平/形势”；judge 偏“判断、评判”。",
+    "examTip": "写作中：It is important to evaluate both advantages and disadvantages before making a decision."
+  },
+  {
+    "id": "evidence", "w": "evidence", "phonetic": "/ˈevɪdəns/", "pos": "n.", "zh": "证据；证明；迹象", "core": "让事实自己站出来说话的东西",
+    "tags": ["阅读高频", "写作高级"], "scene": "eye", "palette": ["#0c0a09", "#fbbf24", "#fef3c7"],
+    "caption": "爱维等死？不，是让证据自己开口",
+    "collocations": [{"en": "there is evidence that...", "zh": "有证据表明……"}, {"en": "in evidence", "zh": "显眼；明显"}, {"en": "evidence of/for", "zh": "……的证据"}],
+    "memory": {
+      "homophone": "「爱维等死」——爱维坚信“没有证据不下结论”，宁可在原地等，也不凭感觉乱说，他在等 evidence（证据）。",
+      "root": "e-(向外) + vid(看，同 video/vision) + -ence：能被人看见的东西 → 证据、迹象。",
+      "story": "侦探蹲在门口看了十分钟。桌上没有指纹，窗台却有一小片湿泥，鞋印朝向屋内。他没有说“凶手是谁”，只在笔记本上写：证据不会撒谎，但会躲藏。",
+      "image": "黑色背景，一只金色眼睛变成放大镜，镜片下是一串发光的脚印和几个悬浮的证据编号。"
+    },
+    "examples": [{"en": "There is strong evidence that regular reading improves vocabulary.", "zh": "有强有力的证据表明，规律阅读能提高词汇量。"}, {"en": "The police found new evidence at the scene.", "zh": "警方在现场发现了新证据。"}],
+    "compare": "evidence 不可数，不能加 a/an 或 s；proof 可数/不可数，偏“最终证明”；witness 是“证人/目睹”。",
+    "examTip": "写作万能句：There is growing evidence that...；注意“evidence”不可数，用 a piece of evidence。"
+  },
+  {
+    "id": "expand", "w": "expand", "phonetic": "/ɪkˈspænd/", "pos": "v.", "zh": "扩大；扩展；膨胀", "core": "像气球一样向外撑开",
+    "tags": ["阅读高频", "语法填空"], "scene": "orbit", "palette": ["#1e3a8a", "#93c5fd", "#fbcfe8"],
+    "caption": "一克斯胖：吸一口气，整个宇宙都撑大了",
+    "collocations": [{"en": "expand one's knowledge", "zh": "拓展知识"}, {"en": "expand into", "zh": "扩展到……"}, {"en": "expansion", "zh": "扩张；扩展"}],
+    "memory": {
+      "homophone": "「一克斯胖」——一吸气，克斯胖了一圈：气球 expand（膨胀），视野也 expand（扩大）。",
+      "root": "ex-(向外) + pand(展开，同 spread)：向外展开 → 扩大、膨胀。",
+      "story": "他原来只读故事书，后来试着读科普、读诗歌、读菜谱。书还是那些书，但他的世界从一条巷子变成了一座城。阅读不会增加页数，却会 expand 你的边界。",
+      "image": "深蓝宇宙里，一个透明的球体不断向外膨胀，里面装着城市、森林、海洋和漂浮的单词。"
+    },
+    "examples": [{"en": "Reading widely helps expand your vocabulary.", "zh": "广泛阅读有助于扩大词汇量。"}, {"en": "The company plans to expand into new markets.", "zh": "公司计划拓展新市场。"}],
+    "compare": "expand 强调“体积/范围向外扩大”；extend 强调“长度/时间延长”；enlarge 强调“尺寸变大”。",
+    "examTip": "写作常用：Reading is a window that expands our horizons. 比 open our eyes 更有高级感。"
+  },
+  {
+    "id": "flexible", "w": "flexible", "phonetic": "/ˈfleksəbl/", "pos": "a.", "zh": "灵活的；可变通的；柔韧的", "core": "能弯下去，也能弹回来",
+    "tags": ["阅读高频", "写作高级"], "scene": "tree", "palette": ["#052e16", "#4ade80", "#fef9c3"],
+    "caption": "弗莱克西宝：风来了就弯腰，风走了再站直",
+    "collocations": [{"en": "a flexible schedule", "zh": "灵活的时间表"}, {"en": "be flexible about", "zh": "在……上灵活变通"}, {"en": "flexibility", "zh": "灵活性"}],
+    "memory": {
+      "homophone": "「弗莱克西宝」——弗莱克西宝的尺子能弯成圆，也能弹直，他说：能弯能直才叫 flexible（灵活的）。",
+      "root": "flex(弯曲，同反射 reflex) + -ible(能……的)：能弯曲的 → 灵活的、柔韧的。",
+      "story": "台风过境，院子里最高的那棵杨树拦腰折断，墙角的小竹子却只是弯成一道弧，第二天又慢慢直起身。它没有赢过风，但它留到了风停之后。",
+      "image": "墨绿风暴中，一棵树被吹弯成弓形却根须紧抓大地，绿色光脉从树根一路亮到树梢。"
+    },
+    "examples": [{"en": "Our study plan should be flexible enough to fit real life.", "zh": "我们的学习计划应该足够灵活，能适应真实生活。"}, {"en": "She is flexible about the time of the meeting.", "zh": "她对会议时间很灵活。"}],
+    "compare": "flexible 强调“可调整”；adaptable 强调“能适应新环境”；elastic 偏“有弹性的材料”。",
+    "examTip": "写作建议类：Make your plan flexible — a rigid plan often dies on the first busy day."
+  },
+  {
+    "id": "genuine", "w": "genuine", "phonetic": "/ˈdʒenjuɪn/", "pos": "a.", "zh": "真正的；真诚的；真心的", "core": "不带装饰、不掺假的那一份",
+    "tags": ["读后续写", "完形"], "scene": "gift", "palette": ["#422006", "#f59e0b", "#fef3c7"],
+    "caption": "杰纽因把标签撕了：真心不需要防伪标",
+    "collocations": [{"en": "genuine interest", "zh": "真正的兴趣"}, {"en": "genuine concern", "zh": "真诚的关心"}, {"en": "a genuine smile", "zh": "真诚的微笑"}],
+    "memory": {
+      "homophone": "「杰纽因」——杰纽因把自己做的丑杯子送给妈妈，没有包装也没有牌子，但那是 genuine（真心的）。",
+      "root": "genu(出生、天生，同 gene) + -ine：天生的、未经伪装的 → 真正的、真诚的。",
+      "story": "生日那天，他收到一盒包装精美的巧克力，和一张皱巴巴的手绘卡片。卡片上画着三个歪歪扭扭的人，旁边写着：谢谢你们每天等我回家。很多年后，巧克力早就忘了味道，卡片还夹在书里。",
+      "image": "琥珀色暖光里，一个没有包装的手工礼物盒微微发光，盒盖上贴着稚嫩的手写卡片，周围是金色尘埃。"
+    },
+    "examples": [{"en": "She showed a genuine interest in helping others.", "zh": "她对帮助他人表现出真正的兴趣。"}, {"en": "His apology sounded genuine.", "zh": "他的道歉听起来很真诚。"}],
+    "compare": "genuine 强调“真实不假/真诚”；real 最通用；sincere 强调“发自内心、不虚伪”。",
+    "examTip": "读后续写情感描写：a genuine smile / genuine warmth，比“very kind”更能打动人。"
+  },
+  {
+    "id": "glimpse", "w": "glimpse", "phonetic": "/ɡlɪmps/", "pos": "n. / v.", "zh": "一瞥；瞥见；短暂的感受", "core": "只看见一眼，却记了很久",
+    "tags": ["读后续写", "完形"], "scene": "eye", "palette": ["#1e1b4b", "#c4b5fd", "#fde68a"],
+    "caption": "哥林普斯透过门缝，只看了那么一眼",
+    "collocations": [{"en": "catch a glimpse of", "zh": "瞥见"}, {"en": "a glimpse into", "zh": "对……的一瞥/一窥"}, {"en": "glimpse at", "zh": "瞥了一眼"}],
+    "memory": {
+      "homophone": "「哥林普斯」——哥林普斯路过橱窗，只看了那么一眼，却记了很多年：glimpse（一瞥）。",
+      "root": "glim(微光，同 glimmer) + -pse：光一闪而过 → 一瞥、瞥见。",
+      "story": "火车进站只有两分钟。他隔着车窗看见站台上的妈妈，她踮着脚，手里举着那件洗得发白的蓝外套。车开了，他只来得及挥一下手。那一眼很短，短到后来每次想起，都像慢镜头。",
+      "image": "靛蓝夜色里，一辆列车的车窗框住一束暖黄灯光，窗外站着一个小小的挥手身影，光影像一帧定格胶片。"
+    },
+    "examples": [{"en": "I caught a glimpse of the sea from the train window.", "zh": "我从火车窗口瞥见了大海。"}, {"en": "The diary offers a glimpse into life in the 1920s.", "zh": "这本日记让人得以一窥 20 世纪 20 年代的生活。"}],
+    "compare": "glimpse 强调“看一眼/短促”；glance 是“快速看一眼”的动作（take a glance at）；stare 是“盯着看”。",
+    "examTip": "读后续写高频：catch a glimpse of sb doing sth；The diary gives us a glimpse into... 可用于应用文推荐。"
+  },
+  {
+    "id": "humble", "w": "humble", "phonetic": "/ˈhʌmbl/", "pos": "a.", "zh": "谦逊的；卑微的；简陋的", "core": "站得很高，却把姿态放得很低",
+    "tags": ["写作高级", "完形"], "scene": "tree", "palette": ["#292524", "#84cc16", "#fef3c7"],
+    "caption": "憨宝把头低下来，不是认输，是让风过去",
+    "collocations": [{"en": "be humble about", "zh": "对……很谦逊"}, {"en": "a humble beginning", "zh": "卑微的起点"}, {"en": "in my humble opinion", "zh": "依我拙见"}],
+    "memory": {
+      "homophone": "「憨宝」——憨宝考了第一，挠挠头说“运气好”，大家都喜欢这个谦逊（humble）的男孩。",
+      "root": "hum(地面、低，同 humus 泥土) + -ble：贴近地面的 → 谦逊的、卑微的。",
+      "story": "老教授听完学生的提问，没有说“这都不懂”，而是从包里掏出一个旧笔记本：这个问题，我三十年前也问过。真正见过高山的人，从不急着证明自己站得高。",
+      "image": "深褐土地与金黄色麦田之间，一株饱满的稻穗弯下腰，穗尖几乎触到大地，背景是辽阔的落日。"
+    },
+    "examples": [{"en": "Despite his success, he remained humble and hard-working.", "zh": "尽管取得了成功，他仍然谦逊而努力。"}, {"en": "She came from a humble family but never gave up her dream.", "zh": "她出身卑微，却从未放弃梦想。"}],
+    "compare": "humble 是褒义“谦逊”；modest 也可指“谦虚/不大”；humiliate 是动词“羞辱”，别混。",
+    "examTip": "人物品质写作：For all his achievements, he stays humble — and that is what makes him great."
+  },
+  {
+    "id": "identify", "w": "identify", "phonetic": "/aɪˈdentɪfaɪ/", "pos": "v.", "zh": "识别；认出；确认；认同", "core": "在一堆相似里，准确叫出它的名字",
+    "tags": ["阅读高频", "七选五"], "scene": "mirror", "palette": ["#0f172a", "#f472b6", "#fde68a"],
+    "caption": "爱登踢饭：一眼认出人群里那个熟悉的背影",
+    "collocations": [{"en": "identify with", "zh": "认同；与……产生共鸣"}, {"en": "identify A as B", "zh": "确认 A 是 B"}, {"en": "identification", "zh": "鉴定；身份证明"}],
+    "memory": {
+      "homophone": "「爱登踢饭」——食堂里，他只看背影就认出了爱登：爱登每次踢完球都来打饭，太好认了！这就是 identify（识别）。",
+      "root": "ident(相同，同 identity) + -ify(使……)：认出是同一个 → 识别、确认。",
+      "story": "操场上一百多个校服背影，母亲隔着铁丝网一眼就找到了自己的孩子。她说不清是肩膀的弧度，还是走路时左脚先迈的样子。爱让人拥有一种能力：在人群里，准确识别出你。",
+      "image": "暗蓝操场上，一百个灰色人影中只有一个被粉色光圈圈出，一道金色视线从看台穿过人群落在他身上。"
+    },
+    "examples": [{"en": "Can you identify the main idea of the passage?", "zh": "你能找出这篇文章的主旨吗？"}, {"en": "Many teenagers identify with the hero of the novel.", "zh": "许多青少年对小说主人公产生了共鸣。"}],
+    "compare": "identify 强调“认出/确认身份或名称”；recognize 强调“以前见过所以认得”；distinguish 是“区分”。",
+    "examTip": "阅读题干高频：What does the author identify as the main cause? 写作中 identify the problem 是议论文第一步。"
+  },
+  {
+    "id": "impact", "w": "impact", "phonetic": "/ˈɪmpækt/", "pos": "n. / v.", "zh": "影响；冲击；撞击", "core": "撞上去，留下一个改不掉的印子",
+    "tags": ["写作高频", "阅读高频"], "scene": "spark", "palette": ["#450a0a", "#f43f5e", "#fde68a"],
+    "caption": "硬拍客特：一颗石子落水，涟漪撞到整个湖面",
+    "collocations": [{"en": "have an impact on", "zh": "对……有影响"}, {"en": "a lasting impact", "zh": "持久的影响"}, {"en": "environmental impact", "zh": "环境影响"}],
+    "memory": {
+      "homophone": "「硬拍客特」——硬拍客人一下，留下了印子：impact（冲击、影响）。",
+      "root": "im-(向内) + pact(压紧、钉住，同 compact)：压进去 → 撞击、影响。",
+      "story": "一颗石子落进湖心，声音很小，涟漪却一圈圈推到岸边。十年后，他在另一座城市看见有人把垃圾捡起来，忽然想起初中老师说过的那句话。有些影响，当时听不见回声。",
+      "image": "深红水面上，一颗黑色石子刚落入中心，金色涟漪一圈圈扩散，涟漪上漂着细小的单词碎片。"
+    },
+    "examples": [{"en": "Teachers can have a lasting impact on their students.", "zh": "老师能对学生产生持久的影响。"}, {"en": "The new policy will impact the way we learn.", "zh": "新政策将影响我们的学习方式。"}],
+    "compare": "impact on 是名词常用搭配；affect 是动词，直接接宾语；influence 偏“潜移默化的影响”。",
+    "examTip": "写作高分搭配：have a profound/lasting impact on；注意 impact 作名词可数，an impact on。"
+  },
+  {
+    "id": "inevitable", "w": "inevitable", "phonetic": "/ɪnˈevɪtəbl/", "pos": "a.", "zh": "不可避免的；必然发生的", "core": "躲不开，那就提前准备好",
+    "tags": ["阅读高频", "写作高级"], "scene": "clock", "palette": ["#1e1b4b", "#818cf8", "#fde68a"],
+    "caption": "因爱未特宝：躲不掉的风雨，不如学会撑伞",
+    "collocations": [{"en": "an inevitable result", "zh": "必然结果"}, {"en": "it is inevitable that...", "zh": "……是不可避免的"}, {"en": "inevitably", "zh": "不可避免地"}],
+    "memory": {
+      "homophone": "「因爱未特宝」——因为太爱那个“未特宝”，他早知离别不可避免（inevitable），于是把每一天都过得很认真。",
+      "root": "in-(不) + evit(避开，同 avoid 的变体) + -able(能……的)：不能避开的 → 必然的。",
+      "story": "风筝线断的那一刻，女孩没有追。她抬头看着风筝越飞越小，说：它本来就不属于我的手。有些失去是 inevitable，但怎么面对，永远可以选择。",
+      "image": "靛蓝高空，一只风筝挣脱细线飞向星群，下方女孩仰着头，影子被夕阳拉得很长，手里还握着那截断线。"
+    },
+    "examples": [{"en": "Change is inevitable; what matters is how we respond to it.", "zh": "变化不可避免，重要的是我们如何回应。"}, {"en": "It is inevitable that students will make mistakes while learning.", "zh": "学生在学习过程中犯错是不可避免的。"}],
+    "compare": "inevitable 强调“必然发生”；unavoidable 更口语，强调“躲不开”；necessary 是“必要的”。",
+    "examTip": "议论文结尾：Failure is inevitable on the road to growth; what defines us is what we do next."
+  },
+  {
+    "id": "inspire", "w": "inspire", "phonetic": "/ɪnˈspaɪə(r)/", "pos": "v.", "zh": "激励；鼓舞；启发；赋予灵感", "core": "往你心里吹进一口气，让你想站起来",
+    "tags": ["写作高频", "完形"], "scene": "fire", "palette": ["#431407", "#f97316", "#fde68a"],
+    "caption": "应思派尔：一口气吹进心里，火就亮了",
+    "collocations": [{"en": "inspire sb to do sth", "zh": "激励某人做某事"}, {"en": "be inspired by", "zh": "受到……的启发"}, {"en": "inspiring", "zh": "鼓舞人心的"}],
+    "memory": {
+      "homophone": "「应思派尔」——应思派尔说：每个人都该思考自己的火花在哪里，然后把它点亮，inspire（激励）。",
+      "root": "in-(进入) + spir(呼吸、气息，同 spirit)：把一口气吹进去 → 鼓舞、启发。",
+      "story": "马拉松最后一名跑进体育场时，观众已经散了一半。一个小男孩挣脱妈妈的手，站在跑道边喊：“加油！”那人抬起头，笑了笑，加快了脚步。后来男孩说：那天我才知道，跑得慢也可以很酷。",
+      "image": "深棕旷野上，一个人弯下腰对一堆将熄的篝火轻轻吹气，火星腾起变成金色飞鸟，飞向远处一个仰望的孩子。"
+    },
+    "examples": [{"en": "Her story inspired me to keep trying.", "zh": "她的故事激励我继续尝试。"}, {"en": "The film was inspired by a true event.", "zh": "这部电影的灵感来自一个真实事件。"}],
+    "compare": "inspire sb to do 是“激励某人做”；encourage 更日常；motivate 强调“给动机/动力”；inspire 还含“灵感”之意。",
+    "examTip": "应用文/读后续写高频：What he said inspired me to... / I was deeply inspired by...\n注意后缀：inspiring（令人鼓舞的）vs inspired（受到鼓舞的）。"
+  },
+  {
+    "id": "intense", "w": "intense", "phonetic": "/ɪnˈtens/", "pos": "a.", "zh": "强烈的；紧张的；激烈的；认真的", "core": "弦绷到最紧，一秒都不松",
+    "tags": ["完形高频", "读后续写"], "scene": "storm", "palette": ["#0f172a", "#ef4444", "#fde68a"],
+    "caption": "硬疼死：弦绷得太紧，连空气都在响",
+    "collocations": [{"en": "intense competition", "zh": "激烈的竞争"}, {"en": "intense pain", "zh": "剧烈的疼痛"}, {"en": "intensely", "zh": "强烈地"}],
+    "memory": {
+      "homophone": "「硬疼死」——他咬着牙跑完最后一圈，腿硬得像石头、疼得要命，那是 intense（强烈的）冲刺。",
+      "root": "in-(向内) + tens(拉紧，同 tension) + -e：拉到最紧的 → 强烈的、紧张的。",
+      "story": "决赛最后十秒，整个球馆安静得能听见球鞋摩擦地板的声音。她低着头，汗水顺着下巴滴在地上，眼前只有篮筐。那十秒很长，长到足够一个人决定：我不是来参与的。",
+      "image": "黑蓝体育馆里，一束红色聚光灯打在球员身上，背景是模糊的记分牌和绷紧如弓弦的光线。"
+    },
+    "examples": [{"en": "The competition was intense, but she enjoyed every minute of it.", "zh": "竞争很激烈，但她享受其中的每一分钟。"}, {"en": "He felt an intense desire to prove himself.", "zh": "他感到一股强烈的证明自己的渴望。"}],
+    "compare": "intense 强调“强度高/紧张”；intensive 强调“密集、集中”（intensive reading 精读）；tense 形容人/气氛“紧张的”。",
+    "examTip": "读后续写氛围：The silence grew intense. / She felt an intense mixture of fear and excitement."
+  },
+  {
+    "id": "maintain", "w": "maintain", "phonetic": "/meɪnˈteɪn/", "pos": "v.", "zh": "维持；保持；保养；坚持认为", "core": "用手稳稳托住，不让它掉下去",
+    "tags": ["阅读高频", "语法填空"], "scene": "bridge", "palette": ["#134e4a", "#2dd4bf", "#fef08a"],
+    "caption": "门疼也要撑住：桥每天都要有人维护",
+    "collocations": [{"en": "maintain a balance", "zh": "保持平衡"}, {"en": "maintain that...", "zh": "坚持认为……"}, {"en": "maintain good habits", "zh": "保持好习惯"}],
+    "memory": {
+      "homophone": "「门疼」——老桥的门一开就“门疼”，所以每天都要上油维护，才能 maintain（维持）通行。",
+      "root": "main(手，同 manual) + tain(握住，同 contain)：用手一直握住 → 维持、保养。",
+      "story": "桥看上去一直在那里，直到有一天栏杆锈断了，人们才发现它并不是“本来就在”。每天清晨，养护工都会沿着桥走一遍，敲一敲松动的螺丝。稳定从来不是静态的，是有人每天在托着。",
+      "image": "青绿晨雾中，一座长长的吊桥横跨峡谷，一个工人蹲在桥心拧紧发光的螺栓，桥身泛起柔和的金色光。"
+    },
+    "examples": [{"en": "It is important to maintain a balance between study and rest.", "zh": "保持学习与休息的平衡很重要。"}, {"en": "She maintained that she had done nothing wrong.", "zh": "她坚持认为自己没有做错任何事。"}],
+    "compare": "maintain 强调“持续保持/保养”；keep 最口语；preserve 强调“保护不受破坏”；remain 是“仍然是”。",
+    "examTip": "语法填空/写作：maintain a healthy diet / maintain that...；写作中用“maintain a balance between A and B”非常稳。"
+  },
+  {
+    "id": "motivate", "w": "motivate", "phonetic": "/ˈməʊtɪveɪt/", "pos": "v.", "zh": "激励；激发；成为……的动机", "core": "给心里的发动机点一把火",
+    "tags": ["写作高级", "完形"], "scene": "fire", "palette": ["#3b0764", "#f472b6", "#fde68a"],
+    "caption": "摩托喂特：给摩托加满油，再喂它一口特制燃料",
+    "collocations": [{"en": "motivate sb to do sth", "zh": "激励某人做某事"}, {"en": "be motivated by", "zh": "受……驱动"}, {"en": "motivation", "zh": "动机；积极性"}],
+    "memory": {
+      "homophone": "「摩托喂特」——摩托没油了，他喂它一口特制燃料，车子轰地发动：motivate（激发动力）。",
+      "root": "mot(移动，同 motion) + -ivate(使……)：使动起来 → 激励、激发。",
+      "story": "父亲没有没收他的游戏机，只和他约定：每天先读二十分钟英语，再玩二十分钟。一个月后，英语从五十多分涨到了八十。真正让人动起来的，从来不是“你必须”，而是“我可以”。",
+      "image": "紫色夜色里，一辆旧摩托车的油箱盖上长出金色火焰，火焰化作一只小鸟飞向远处的单词路标。"
+    },
+    "examples": [{"en": "Good teachers know how to motivate students to learn.", "zh": "好老师知道如何激励学生主动学习。"}, {"en": "She was motivated by a strong desire to help her community.", "zh": "她被帮助社区的强烈愿望所驱动。"}],
+    "compare": "motivate 强调“给动力/动机”；inspire 强调“启发、鼓舞人心”；encourage 最日常。",
+    "examTip": "写作中：What motivates students is not punishment but a sense of progress. 名词 motivation 常用。"
+  },
+  {
+    "id": "negotiate", "w": "negotiate", "phonetic": "/nɪˈɡəʊʃieɪt/", "pos": "v.", "zh": "谈判；协商；顺利通过", "core": "坐下来，把各自的条件摆上桌",
+    "tags": ["阅读高频", "听力"], "scene": "bridge", "palette": ["#292524", "#fbbf24", "#fef3c7"],
+    "caption": "你哥们儿 ate：边吃边谈，桥终于谈通了",
+    "collocations": [{"en": "negotiate with sb", "zh": "与某人谈判"}, {"en": "negotiate a deal", "zh": "谈成一笔交易"}, {"en": "negotiation", "zh": "谈判；协商"}],
+    "memory": {
+      "homophone": "「你哥们儿 ate」——你哥们儿边吃边谈，最后把两家的条件谈拢了：negotiate（谈判、协商）。",
+      "root": "neg-(不) + oti(闲暇，同 leisure) + -ate：没空闲着 → 坐下来谈正事 → 谈判、协商。",
+      "story": "小组海报做成什么样，六个人吵了半节课。组长把纸翻到背面，画了两栏：必须有的、可以让的。最后他们用“蓝底+黄字”的方案交了上去，拿了第一。好的谈判不是赢过对方，而是把事做成。",
+      "image": "暖黄桌灯下，一张长桌两端各坐一人，桌上的两杯咖啡冒出的热气在半空连成一座小桥的形状。"
+    },
+    "examples": [{"en": "The two sides finally negotiated a new agreement.", "zh": "双方最终谈成了一项新协议。"}, {"en": "He negotiated with the seller for a lower price.", "zh": "他与卖家讨价还价，想争取更低的价格。"}],
+    "compare": "negotiate with sb about/for sth；argue 是“争吵/论证”；bargain 偏“讨价还价”。",
+    "examTip": "听力/阅读常见：negotiate a solution / reach a negotiated agreement；写作中“learn to negotiate”是团队合作话题的好角度。"
+  },
+  {
+    "id": "opportunity", "w": "opportunity", "phonetic": "/ˌɒpəˈtjuːnəti/", "pos": "n.", "zh": "机会；时机", "core": "一扇刚好开在你面前的窗，关键在于你抬不抬头",
+    "tags": ["写作高频", "应用文"], "scene": "key", "palette": ["#1e1b4b", "#38bdf8", "#fbbf24"],
+    "caption": "阿婆求你特：风正好，船正好，机会正好",
+    "collocations": [{"en": "take the opportunity to do sth", "zh": "抓住机会做某事"}, {"en": "a golden opportunity", "zh": "绝佳机会"}, {"en": "have an opportunity to do", "zh": "有机会做"}],
+    "memory": {
+      "homophone": "「阿婆求你特」——阿婆求你特别留意：机会敲门时声音很轻，别假装没听见。",
+      "root": "op-(朝) + port(港口，同 port) + -unity：风正好把船吹向港口 → 良机、机会。",
+      "story": "学校征集英语演讲选手，海报贴在走廊尽头，边角已经卷起来。她路过了三次，第四次停下，掏出笔把名字写在报名表最后一格。后来她说：机会不是没来过，是我差点没抬头。",
+      "image": "深蓝夜空下，一扇写着“OPPORTUNITY”的门微微开启，门外是金色港口与一艘正要启航的船，门内站着一个犹豫的剪影。"
+    },
+    "examples": [{"en": "I am glad to have the opportunity to share my ideas.", "zh": "我很高兴有机会分享我的想法。"}, {"en": "Don't miss this golden opportunity to improve your English.", "zh": "别错过这个提高英语的绝佳机会。"}],
+    "compare": "opportunity 偏“有利时机/机遇”；chance 更口语，还可表示“可能性/偶然”；occasion 是“场合”。",
+    "examTip": "应用文开头：I am writing to take this opportunity to express my sincere thanks to you. 注意 opportunity 可数，an opportunity to do。"
+  },
+  {
+    "id": "overcome", "w": "overcome", "phonetic": "/ˌəʊvəˈkʌm/", "pos": "v.", "zh": "克服；战胜；解决", "core": "翻过那堵挡住你的墙",
+    "tags": ["读后续写", "写作高频"], "scene": "summit", "palette": ["#0c4a6e", "#38bdf8", "#fbbf24"],
+    "caption": "欧沃康翻过最后一块石头，看见了整片海",
+    "collocations": [{"en": "overcome difficulties", "zh": "克服困难"}, {"en": "overcome one's fear", "zh": "战胜恐惧"}, {"en": "overcome obstacles", "zh": "越过障碍"}],
+    "memory": {
+      "homophone": "「欧沃康」——欧沃康摔了七次，第八次翻过土坡，发现山那边是海：overcome（克服、战胜）。",
+      "root": "over(越过) + come(来)：越过障碍来到另一边 → 克服、战胜。",
+      "story": "他怕水，连洗脸都不敢把眼睛闭上。教练没让他直接跳，只让他每天把脸埋进盆里多一秒。第十二天，他松开池边，游出了第一米。恐惧没有消失，只是他终于走到了恐惧前面。",
+      "image": "深蓝清晨，一个背着书包的少年站在山顶，脚下是一道被翻过的石墙，远处海面上升起金色太阳。"
+    },
+    "examples": [{"en": "With her parents' encouragement, she overcame her fear of speaking English.", "zh": "在父母的鼓励下，她克服了说英语的恐惧。"}, {"en": "There is no shortcut to overcoming difficulties.", "zh": "克服困难没有捷径。"}],
+    "compare": "overcome 后直接接宾语（困难/恐惧/障碍），不接 to do；beat 偏“打败对手”；conquer 更书面、更有征服感。",
+    "examTip": "读后续写主题升华：He did not just finish the race; he overcame the voice that told him to quit."
+  },
+  {
+    "id": "persistent", "w": "persistent", "phonetic": "/pəˈsɪstənt/", "pos": "a.", "zh": "坚持不懈的；持续的；顽固的", "core": "一次不行就再来一次，直到门开",
+    "tags": ["完形高频", "读后续写"], "scene": "ladder", "palette": ["#1c1917", "#f97316", "#fef3c7"],
+    "caption": "破鞋子疼：鞋底磨穿了，他还在往上走",
+    "collocations": [{"en": "persistent efforts", "zh": "持续不断的努力"}, {"en": "be persistent in doing sth", "zh": "坚持做某事"}, {"en": "persistence", "zh": "坚持；毅力"}],
+    "memory": {
+      "homophone": "「破鞋子疼」——鞋子破了、脚也疼，他还是每天多走一层楼：persistent（坚持不懈的）。",
+      "root": "per-(一直) + sist(站，同 insist) + -ent：一直站着不倒下 → 坚持不懈的、持续的。",
+      "story": "他英语听力的前五道题总是全错。于是他每天只听同一段，听写、对答案、再听。第四十天，他忽然发现不用看原文也能跟上每一个词。不是耳朵变灵了，是他终于把“再来一次”变成了习惯。",
+      "image": "暖橙晨光里，一双磨破鞋头的球鞋正在攀登一架直通云层的长梯，每一步下方都亮起一个小小的“again”。"
+    },
+    "examples": [{"en": "Her persistent efforts finally paid off.", "zh": "她坚持不懈的努力终于有了回报。"}, {"en": "Persistent practice is the key to mastering a language.", "zh": "持续练习是掌握一门语言的关键。"}],
+    "compare": "persistent 可褒（坚持的）可贬（纠缠不休的）；consistent 强调“一贯的”；insistent 强调“再三要求的”。",
+    "examTip": "读后续写结尾：It was not talent but persistent effort that carried him across the finish line."
+  },
+  {
+    "id": "perspective", "w": "perspective", "phonetic": "/pəˈspektɪv/", "pos": "n.", "zh": "视角；观点；透视感", "core": "站在哪一层楼，决定你看见什么",
+    "tags": ["阅读高频", "写作高级"], "scene": "eye", "palette": ["#1e1b4b", "#a78bfa", "#fbbf24"],
+    "caption": "破死派克提夫：换个窗口，世界换了一副样子",
+    "collocations": [{"en": "from a ... perspective", "zh": "从……的角度"}, {"en": "put sth into perspective", "zh": "客观看待某事"}, {"en": "a fresh perspective", "zh": "新视角"}],
+    "memory": {
+      "homophone": "「破死派克提夫」——他趴在破窗边，死盯着派克笔尖，忽然换了个角度，看见了整片屋顶的风景：perspective（视角）。",
+      "root": "per-(穿透) + spect(看，同 inspect) + -ive：看进去的方式 → 视角、透视。",
+      "story": "同一场考试，有人看见“又没考好”，有人看见“完形比上次少错三个”。试卷没有变，变的是看它的人站在哪里。成长，常常只是把镜头往后拉了一点。",
+      "image": "紫色楼梯间，三层楼的窗口各站着一个人，分别看见雨、乌云和彩虹，三束视线在空中交汇成一个发光的透视网格。"
+    },
+    "examples": [{"en": "Try to see the problem from your parents' perspective.", "zh": "试着从父母的角度看这个问题。"}, {"en": "Travelling gives us a fresh perspective on life.", "zh": "旅行让我们对生活有了新的视角。"}],
+    "compare": "perspective 强调“看问题的角度/观点”；opinion 是“意见”；viewpoint 更接近“立场”。",
+    "examTip": "议论文高级表达：From a long-term perspective, ... / put ... into perspective；阅读作者观点题高频。"
+  },
+  {
+    "id": "pursue", "w": "pursue", "phonetic": "/pəˈsjuː/", "pos": "v.", "zh": "追求；追赶；继续进行", "core": "认准一个方向，不松手地追下去",
+    "tags": ["写作高频", "完形"], "scene": "orbit", "palette": ["#0f172a", "#f472b6", "#fde68a"],
+    "caption": "扑咻：向着那颗星，一直追到风都累了",
+    "collocations": [{"en": "pursue one's dream", "zh": "追求梦想"}, {"en": "pursue a career", "zh": "从事某职业"}, {"en": "in pursuit of", "zh": "为了追求……"}],
+    "memory": {
+      "homophone": "「扑咻」——他扑向目标，“咻”地一下追了出去，风都累了，他还在 pursue（追求）。",
+      "root": "pur-(向前，同 pro-) + sue(跟随，同 sequence)：跟在后面一直向前 → 追求、追赶。",
+      "story": "村里的邮递员每天骑同一辆旧自行车，车筐里总放着一本英语书。别人笑他“这么大的年纪还学什么”，他笑笑说：我想有一天能看懂原版小说。五年后，他成了县里第一个通过英语导游考试的人。",
+      "image": "深蓝夜空中，一个骑单车的身影沿着金色星轨奋力向前，车筐里亮着一本打开的书，前方是一颗粉色星球。"
+    },
+    "examples": [{"en": "She decided to pursue a degree in environmental science.", "zh": "她决定攻读环境科学学位。"}, {"en": "Happiness cannot be pursued as a final goal; it often comes along the way.", "zh": "幸福不能当作终点去追逐，它常常在路上不期而至。"}],
+    "compare": "pursue 强调“持续追求/从事”；chase 偏“追赶、追逐”；seek 偏“寻找”。",
+    "examTip": "写作中：pursue one's dream / in pursuit of；注意搭配不是 pursue for。"
+  },
+  {
+    "id": "remarkable", "w": "remarkable", "phonetic": "/rɪˈmɑːkəbl/", "pos": "a.", "zh": "非凡的；值得注意的；显著的", "core": "好到让人忍不住回头再做一次记号",
+    "tags": ["阅读高频", "写作高级"], "scene": "spark", "palette": ["#1e1b4b", "#fbbf24", "#fef3c7"],
+    "caption": "瑞马克宝：值得用红笔再标一次的宝贝",
+    "collocations": [{"en": "a remarkable achievement", "zh": "非凡的成就"}, {"en": "remarkably", "zh": "显著地；非常"}, {"en": "it is remarkable that...", "zh": "值得注意的是……"}],
+    "memory": {
+      "homophone": "「瑞马克宝」——瑞马克把这块宝石用红笔重重标了一下：它太值得注意了，remarkable（非凡的）。",
+      "root": "re-(再次) + mark(标记) + -able(值得……的)：值得再打一次标记的 → 非凡的、显著的。",
+      "story": "一个左手写字、说话结巴的男孩，在全校朗诵比赛上拿了第一名。评委说：不是因为他没有缺点，而是他让所有人忘记了缺点。真正 remarkable 的，往往是把“不可能”念成了“再看我一次”。",
+      "image": "靛蓝舞台上，一个男孩站在聚光灯下，周围飘着红色记号笔划出的星星，每个星星里写着一个单词。"
+    },
+    "examples": [{"en": "She has made remarkable progress in English this term.", "zh": "这学期她的英语取得了显著进步。"}, {"en": "It is remarkable how quickly children learn a new language.", "zh": "孩子们学习新语言的速度之快令人惊叹。"}],
+    "compare": "remarkable 强调“值得注意/非凡”；amazing 更口语、情感更强；outstanding 强调“出众、杰出”。",
+    "examTip": "写作评价人物/成就：make remarkable progress / a remarkable achievement，比“very good”高级得多。"
+  },
+  {
+    "id": "resilient", "w": "resilient", "phonetic": "/rɪˈzɪliənt/", "pos": "a.", "zh": "有韧性的；能迅速恢复的；有弹性的", "core": "被压弯、被摔倒，还能弹回原来的形状",
+    "tags": ["写作高级", "读后续写"], "scene": "tree", "palette": ["#052e16", "#22c55e", "#fde68a"],
+    "caption": "瑞思林：被雨压弯的草，天晴又站了起来",
+    "collocations": [{"en": "a resilient person", "zh": "有韧性的人"}, {"en": "resilient to", "zh": "对……有承受力"}, {"en": "resilience", "zh": "韧性；恢复力"}],
+    "memory": {
+      "homophone": "「瑞思林」——瑞思林考试失利后没有一直哭，她擦干眼泪重新列计划：像弹簧一样，压得越低，弹得越高（resilient）。",
+      "root": "re-(回) + sil(跳，同 salient) + -ient：能跳回来的 → 有韧性、能恢复的。",
+      "story": "雨停后，花园里的月季落了一地花瓣，角落的野草却慢慢抬起了头。它没有躲过风雨，只是每一次被压下去，都知道怎么再站起来。韧性不是不受伤，是受伤之后还愿意生长。",
+      "image": "雨后青绿草地上，一株被压弯的小草正抖落水珠重新挺直，水滴在空中折射出金色晨光，根须在泥土里发光。"
+    },
+    "examples": [{"en": "Children are often more resilient than adults expect.", "zh": "孩子的恢复力往往比大人以为的更强。"}, {"en": "Resilient people see failure as feedback, not a final verdict.", "zh": "有韧性的人把失败看作反馈，而不是最终判决。"}],
+    "compare": "resilient 强调“受挫后恢复”；strong 偏“强壮/强大”；tough 强调“能吃苦、扛得住”。",
+    "examTip": "读后续写/议论文高分主题词：resilience / resilient；例：True resilience is not never falling, but always getting up."
+  },
+  {
+    "id": "significant", "w": "significant", "phonetic": "/sɪɡˈnɪfɪkənt/", "pos": "a.", "zh": "重要的；显著的；有重大意义的", "core": "重要到值得在时间线上画一个记号",
+    "tags": ["写作高频", "阅读高频"], "scene": "key", "palette": ["#1c1917", "#f59e0b", "#fef3c7"],
+    "caption": "谁个你飞看特：这个发现，值得所有人停下来看",
+    "collocations": [{"en": "a significant difference", "zh": "显著差异"}, {"en": "play a significant role in", "zh": "在……中起重要作用"}, {"en": "significantly", "zh": "显著地"}],
+    "memory": {
+      "homophone": "「谁个你飞看特」——谁个你飞起来特别看一看？当然是最重要的发现：significant（重要的、显著的）。",
+      "root": "sign(记号、标志) + -ificant(有……的)：值得做记号的 → 重要的、显著的。",
+      "story": "历史书上，某一天只有一行字。但对那个在图书馆借到第一本英文原版书的人来说，那天他第一次发现：原来世界比课本大。很多 significant 的时刻，在当时都安静得像普通的一天。",
+      "image": "黑色时间轴上，一个普通日期被金色图钉钉住，图钉周围扩散出年轮般的同心圆，圆心写着一个发光的“SIGN”。"
+    },
+    "examples": [{"en": "Reading plays a significant role in language learning.", "zh": "阅读在语言学习中起着重要作用。"}, {"en": "There was a significant increase in the number of readers.", "zh": "读者人数显著增加。"}],
+    "compare": "significant 偏正式，强调“重要/显著”；important 最通用；vital 强调“至关重要”。",
+    "examTip": "写作高频替换：play an important role in → play a significant role in；图表作文用 a significant increase/decrease。"
+  },
+  {
+    "id": "skeptical", "w": "skeptical", "phonetic": "/ˈskeptɪkl/", "pos": "a.", "zh": "怀疑的；持怀疑态度的", "core": "不急着信，先盯住证据看三遍",
+    "tags": ["阅读态度题", "写作高级"], "scene": "eye", "palette": ["#0f172a", "#94a3b8", "#fbbf24"],
+    "caption": "死磕提扣：把每个细节死磕一遍，再决定信不信",
+    "collocations": [{"en": "be skeptical about/of", "zh": "对……持怀疑态度"}, {"en": "a skeptical look", "zh": "怀疑的神色"}, {"en": "skepticism", "zh": "怀疑态度"}],
+    "memory": {
+      "homophone": "「死磕提扣」——他死磕每一个细节，连一个小提扣都要检查三遍：skeptical（怀疑的）。",
+      "root": "skept(审视、仔细观察) + -ical：反复审视的 → 怀疑的。",
+      "story": "广告说“七天记住三千词”，全班都在转发。只有她举起手问：每天记多少个？复习几次？谁做过对照实验？她不是不合群，她只是知道：真正想帮你的人，通常不怕你问细节。",
+      "image": "冷蓝背景，一只金色眼睛通过放大镜审视一张写满“7 DAYS”的海报，海报边缘露出细小的问号。"
+    },
+    "examples": [{"en": "Many scientists are skeptical about the claim.", "zh": "许多科学家对这项说法持怀疑态度。"}, {"en": "She gave me a skeptical look but agreed to try.", "zh": "她怀疑地看了我一眼，但还是同意试试。"}],
+    "compare": "skeptical 强调“不轻信、要看证据”；doubtful 偏“觉得不太可能”；suspicious 偏“觉得有问题/可疑”。",
+    "examTip": "阅读态度题：skeptical / doubtful / critical 属“质疑类”，和 supportive / favorable 相反；写作议论文可写“We should be skeptical of claims that sound too good to be true.”"
+  },
+  {
+    "id": "struggle", "w": "struggle", "phonetic": "/ˈstrʌɡl/", "pos": "v. / n.", "zh": "奋斗；挣扎；努力；难事", "core": "被浪打下去，又扑腾着浮上来",
+    "tags": ["读后续写", "完形高频"], "scene": "storm", "palette": ["#0c1445", "#60a5fa", "#fde68a"],
+    "caption": "死抓够：浪再大，也要死死抓住那根绳子",
+    "collocations": [{"en": "struggle to do sth", "zh": "努力/挣扎着做某事"}, {"en": "struggle with/against", "zh": "与……作斗争"}, {"en": "a struggle for", "zh": "为……而奋斗"}],
+    "memory": {
+      "homophone": "「死抓够」——落水者死死抓住那根浮木，怎么也不松手：struggle（挣扎、奋斗）。",
+      "root": "st + rug?（记忆锚点：st 站住 + rug 粗糙地面）在粗糙地面上站住不掉下去 → 挣扎、奋斗。",
+      "story": "第一次英语演讲，他在台上卡了整整十秒。台下有人偷笑，他攥紧话筒，深吸一口气，把忘掉的那句换成更简单的话说完。走下台时，手心全是汗。他没有赢过紧张，但他没有让它替自己下台。",
+      "image": "深蓝暴风雨海面，一只小船在巨浪间起伏，船上的人死死抓住发光的缆绳，远处云缝里透出一道金色光。"
+    },
+    "examples": [{"en": "Many students struggle with English grammar at first.", "zh": "许多学生起初在英语语法上很吃力。"}, {"en": "She struggled to hold back her tears.", "zh": "她努力忍住眼泪。"}],
+    "compare": "struggle to do 强调“吃力地做/挣扎着做”；try to do 只是“尝试”；fight 强调“对抗”。",
+    "examTip": "读后续写冲突/成长：She struggled to her feet. / He struggled against the urge to give up. 注意 struggle to one's feet 是“挣扎着站起来”。"
+  },
+  {
+    "id": "transform", "w": "transform", "phonetic": "/trænsˈfɔːm/", "pos": "v.", "zh": "改变；转变；使改观", "core": "不只是修修补补，而是换了一种样子",
+    "tags": ["写作高频", "读后续写"], "scene": "mirror", "palette": ["#3b0764", "#f0abfc", "#fde68a"],
+    "caption": "穿死佛母？不，是穿过旧壳，长出新样子",
+    "collocations": [{"en": "transform A into B", "zh": "把 A 变成 B"}, {"en": "be transformed by", "zh": "因……而改变"}, {"en": "transformation", "zh": "转变；改革"}],
+    "memory": {
+      "homophone": "「穿死佛母」——传说中穿过一层旧壳，就能脱胎换骨：transform（彻底改变）。",
+      "root": "trans-(跨越、改变) + form(形状)：改变形状 → 转变、使改观。",
+      "story": "高一开学时，她坐在最后一排，回答问题的声音小得像蚊子。三年后，她站在礼堂中央主持毕业典礼。校服还是那套校服，但镜子里的那个人，已经不再害怕被看见。",
+      "image": "紫色镜面两侧，一边是缩着肩的灰暗剪影，一边是张开双臂的发光剪影，中间镜面荡开金色涟漪。"
+    },
+    "examples": [{"en": "The internet has transformed the way we learn.", "zh": "互联网改变了我们的学习方式。"}, {"en": "The empty factory was transformed into a library.", "zh": "这座空工厂被改造成了一座图书馆。"}],
+    "compare": "transform 强调“彻底改变外观/性质”；change 最通用；convert 强调“转换用途/形式”。",
+    "examTip": "写作升华：Learning English transformed me from a silent listener into a confident speaker. 注意 transform A into B。"
+  },
+  {
+    "id": "treasure", "w": "treasure", "phonetic": "/ˈtreʒə(r)/", "pos": "n. / v.", "zh": "珍宝；财富；珍视；珍惜", "core": "值得藏进最里面那个盒子里的东西",
+    "tags": ["读后续写", "写作高级"], "scene": "gift", "palette": ["#422006", "#fbbf24", "#fef3c7"],
+    "caption": "踹着宝：踹开旧箱子，里面全是舍不得扔的宝贝",
+    "collocations": [{"en": "treasure every moment", "zh": "珍惜每一刻"}, {"en": "national treasure", "zh": "国宝"}, {"en": "treasure hunt", "zh": "寻宝"}],
+    "memory": {
+      "homophone": "「踹着宝」——他踹开床底旧纸箱，里面全是舍不得扔的“宝”：奖状、车票、朋友写的纸条，treasure（珍宝、珍惜）。",
+      "root": "treas(宝库，同 thesaurus) + -ure：收藏起来的值钱之物 → 珍宝、珍视。",
+      "story": "搬家时，妈妈把一堆旧物装进黑袋子。他翻出其中一张泛黄的纸条，上面是小学同桌写的：今天你把橡皮分我一半，我们永远是好朋友。字很丑，但他还是把它放进了新书包最里层。",
+      "image": "琥珀色暖光里，一只旧铁盒被打开，里面飞出发光的车票、纸星星和半块橡皮，光点像萤火虫一样升起。"
+    },
+    "examples": [{"en": "I treasure the time spent with my grandparents.", "zh": "我珍惜和祖父母共度的时光。"}, {"en": "Health is the greatest treasure we often take for granted.", "zh": "健康是我们常常忽视的最大的财富。"}],
+    "compare": "treasure 作动词比 value 更有情感温度；cherish 同样强调“珍爱”，更书面；prize 强调“珍视某物为重要”。",
+    "examTip": "读后续写结尾：It was not a valuable gift, but a memory she would treasure forever."
+  },
+  {
+    "id": "trigger", "w": "trigger", "phonetic": "/ˈtrɪɡə(r)/", "pos": "v. / n.", "zh": "触发；引起；扳机", "core": "轻轻一碰，整串反应就开始了",
+    "tags": ["阅读高频", "完形"], "scene": "spark", "palette": ["#450a0a", "#fb923c", "#fef3c7"],
+    "caption": "吹哥：他轻轻一吹，警报和灵感一起响了",
+    "collocations": [{"en": "trigger a reaction", "zh": "引发反应"}, {"en": "trigger off", "zh": "触发；引起"}, {"en": "pull the trigger", "zh": "扣动扳机"}],
+    "memory": {
+      "homophone": "「吹哥」——吹哥对着风铃轻轻一吹，整串风铃都响了：trigger（触发）。",
+      "root": "trig(拉、拽) + -ger：拉动机关 → 扳机；引申为“引发、触发”。",
+      "story": "同桌只是随口说了一句“你发音挺好啊”，他却记了一整个学期。后来他才明白，有些改变不是靠一场大道理，而是某一个很小的瞬间，轻轻扣动了心里的扳机。",
+      "image": "深红机械齿轮间，一只手指轻轻按下发光的橙色按钮，一圈圈能量波向外扩散，变成飞起的单词。"
+    },
+    "examples": [{"en": "The smell of rain triggered memories of his childhood.", "zh": "雨的气味唤起了他童年的记忆。"}, {"en": "The news triggered a heated discussion among students.", "zh": "这条消息在学生中引发了热烈讨论。"}],
+    "compare": "trigger 强调“引发连锁反应”；cause 最通用；lead to 偏“导致结果”；arouse 常用于“唤起情绪/兴趣”。",
+    "examTip": "阅读因果题高频词：trigger / lead to / result in / give rise to；写作中“A single sentence triggered a change in me”很有画面。"
+  },
+  {
+    "id": "vulnerable", "w": "vulnerable", "phonetic": "/ˈvʌlnərəbl/", "pos": "a.", "zh": "脆弱的；易受伤害的；有弱点的", "core": "外壳有裂缝，风一吹就会疼",
+    "tags": ["阅读高频", "写作高级"], "scene": "hand", "palette": ["#164e63", "#fda4af", "#fef3c7"],
+    "caption": "瓦呢若宝：再坚硬的壳，里面也藏着需要轻拿轻放的心",
+    "collocations": [{"en": "be vulnerable to", "zh": "易受……伤害"}, {"en": "feel vulnerable", "zh": "感到脆弱"}, {"en": "vulnerability", "zh": "脆弱性；弱点"}],
+    "memory": {
+      "homophone": "「瓦呢若宝」——屋顶的瓦呢？若把它当宝贝一样捧着，是因为它一碰就碎：vulnerable（脆弱的）。",
+      "root": "vulner(伤口，同 ulcer) + -able(易……的)：容易受伤的 → 脆弱的、易受伤害的。",
+      "story": "班里最会讲笑话的男生，作文里写：其实我每次逗大家笑，是因为我怕安静下来没人理我。老师没有在班上念，只在本子后面写了一句：敢把脆弱写出来的人，比假装坚强的人勇敢。",
+      "image": "青蓝深海般的背景里，一缕光落在一颗玻璃心上，玻璃有一道细细的裂纹，却用金色修补线连在一起。"
+    },
+    "examples": [{"en": "Teenagers are especially vulnerable to peer pressure.", "zh": "青少年尤其容易受到同伴压力的影响。"}, {"en": "It is okay to feel vulnerable sometimes.", "zh": "偶尔感到脆弱是正常的。"}],
+    "compare": "vulnerable 强调“容易受伤/受攻击”；fragile 偏“易碎、不牢固”；weak 最通用，偏“弱”。",
+    "examTip": "阅读/写作高级话题：Protecting vulnerable groups / Young plants are vulnerable to cold nights. 搭配 be vulnerable to。"
+  },
+  {
+    "id": "witness", "w": "witness", "phonetic": "/ˈwɪtnəs/", "pos": "v. / n.", "zh": "目睹；见证；证人", "core": "事情发生时，你正好在场，并且记住了",
+    "tags": ["读后续写", "写作高级"], "scene": "eye", "palette": ["#0c0a09", "#fbbf24", "#fef3c7"],
+    "caption": "维特尼斯：站在时间旁边，把发生的一切记下来",
+    "collocations": [{"en": "witness sth", "zh": "目睹某事"}, {"en": "be a witness to", "zh": "是……的见证人"}, {"en": "witness great changes", "zh": "见证巨大变化"}],
+    "memory": {
+      "homophone": "「维特尼斯」——维特尼斯每天站在街角，看四季变化、看人来人往，他是这条街的见证者（witness）。",
+      "root": "wit(知道，同 wise) + -ness：知道实情的人 → 证人；亲眼看见 → 见证。",
+      "story": "老梧桐树下，他第一次学会骑自行车；三年后，他在同一棵树下等到了录取通知书。树不会说话，但它都看见了。有些成长，不需要观众，只需要一个愿意记住的见证者。",
+      "image": "暖金色街角，一棵巨大的梧桐树伫立在画面右侧，树下依次叠印着小孩、少年和拿到信封的青年三个半透明剪影。"
+    },
+    "examples": [{"en": "We witnessed a remarkable change in the village.", "zh": "我们见证了村庄的巨大变化。"}, {"en": "She was the only witness to the accident.", "zh": "她是这场事故唯一的目击者。"}],
+    "compare": "witness 强调“亲眼看见/见证”；see 最通用；observe 强调“观察、注意到细节”。",
+    "examTip": "写作高分句：The past three years have witnessed my growth from a shy girl into a confident speaker. 注意 witness 的主语常是时间/地点。"
+  }
+]

@@ -1,0 +1,176 @@
+[
+  {
+    "id": "l01", "title": "A Book to Renew", "titleZh": "图书馆续借", "type": "短对话", "scene": "校园图书馆", "level": "基础", "accent": "美音", "minutes": 4, "words": 92,
+    "warmup": "借书后想续借，需要确认哪些条件？还书箱在哪里？",
+    "keywords": ["library", "receipt", "due", "renew", "reserve", "return box"],
+    "lines": [
+      {"speaker": "W", "en": "Excuse me, I borrowed this book last Friday, but I can't find the receipt.", "zh": "打扰一下，我上周五借了这本书，但找不到借书凭条了。"},
+      {"speaker": "M", "en": "No problem. Let me check your student card. Ah, here it is. It's due next Wednesday.", "zh": "没关系。我查一下你的学生证。啊，找到了。下周三到期。"},
+      {"speaker": "W", "en": "Great. By the way, can I renew it online if I haven't finished?", "zh": "太好了。顺便问一下，如果我还没看完，可以在线续借吗？"},
+      {"speaker": "M", "en": "Yes, as long as nobody else has reserved it. Just log in to the library website and click Renew.", "zh": "可以，只要没有别人预约这本书。登录图书馆网站，点“续借”就行。"},
+      {"speaker": "W", "en": "Thanks. One more thing, where can I return it when the library is closed?", "zh": "谢谢。还有一件事，图书馆关门时我可以在哪里还书？"},
+      {"speaker": "M", "en": "There's a return box next to the main entrance. It's open twenty-four hours.", "zh": "正门旁边有一个还书箱，二十四小时开放。"},
+      {"speaker": "W", "en": "That's really convenient. I'll renew it tonight then.", "zh": "那太方便了。那我今晚就续借。"}
+    ],
+    "questions": [
+      {"q": "Why does the woman come to the library?", "options": ["To borrow a new book", "To ask about returning and renewing a book", "To find her lost student card", "To reserve a study room"], "answer": 1, "explain": "女士开门见山说借的书找不到凭条，随后问续借和关门后如何还书，所以她来咨询借还和续借规则。"},
+      {"q": "What can the woman do if nobody else has reserved the book?", "options": ["Renew it online", "Keep it for free", "Return it a month later", "Buy it at a lower price"], "answer": 0, "explain": "工作人员说 as long as nobody else has reserved it，就可以登录网站点击 Renew，即在线续借。"},
+      {"q": "Where can she return the book after hours?", "options": ["At the front desk", "In the reading room", "In a return box next to the main entrance", "At a nearby bookstore"], "answer": 2, "explain": "原文明确：There's a return box next to the main entrance. It's open twenty-four hours。"}
+    ],
+    "tips": ["听前先圈题干里的时间、地点、条件词（如 next Wednesday, as long as, when the library is closed）。", "续借条件常考：没人预约（nobody else has reserved it）是关键词组。"],
+    "vocabulary": [{"w": "receipt", "zh": "收据；凭条"}, {"w": "due", "zh": "到期的"}, {"w": "renew", "zh": "续借；更新"}, {"w": "reserve", "zh": "预约；预订"}]
+  },
+  {
+    "id": "l02", "title": "A Birthday Dinner", "titleZh": "餐厅订位", "type": "短对话", "scene": "电话订餐", "level": "基础", "accent": "美音", "minutes": 4, "words": 102,
+    "warmup": "订位时要确认哪几件事：时间、人数、位置、特殊要求？",
+    "keywords": ["book a table", "available", "celebrate", "garden", "birthday cake"],
+    "lines": [
+      {"speaker": "M", "en": "Good evening, Riverside Restaurant. How may I help you?", "zh": "晚上好，河畔餐厅。请问有什么可以帮您？"},
+      {"speaker": "W", "en": "Hi, I'd like to book a table for six people this Saturday evening.", "zh": "你好，我想订这周六晚上六个人的桌。"},
+      {"speaker": "M", "en": "Certainly. We have a table available at six thirty and another at eight fifteen. Which would you prefer?", "zh": "好的。我们六点半和八点一刻各有一张空桌，您想选哪个？"},
+      {"speaker": "W", "en": "Six thirty would be perfect. We're celebrating my mother's birthday.", "zh": "六点半正好。我们要给妈妈庆祝生日。"},
+      {"speaker": "M", "en": "Lovely! Would you like a quiet table near the window, or one in the garden?", "zh": "太好了！您想要靠窗安静的位置，还是花园里的位置？"},
+      {"speaker": "W", "en": "The garden would be nice, if it doesn't rain. Could we have a birthday cake with a candle?", "zh": "如果不下雨，花园挺好。可以准备一个插蜡烛的生日蛋糕吗？"},
+      {"speaker": "M", "en": "Of course. We'll prepare a small chocolate cake and write Happy Birthday on it.", "zh": "当然。我们会准备一个小巧克力蛋糕，并在上面写“生日快乐”。"},
+      {"speaker": "W", "en": "Thank you. The name is Laura Smith, and my phone number is 555-0142.", "zh": "谢谢。名字是劳拉·史密斯，电话是 555-0142。"}
+    ],
+    "questions": [
+      {"q": "When does the woman want to book the table?", "options": ["Friday at 6:30", "Saturday at 6:30", "Saturday at 8:15", "Sunday at 8:15"], "answer": 1, "explain": "女士说 this Saturday evening，并在两个时间中选 Six thirty would be perfect。"},
+      {"q": "Why is the woman booking the table?", "options": ["For a business meeting", "To celebrate her mother's birthday", "For her parents' anniversary", "For a class reunion"], "answer": 1, "explain": "原文：We're celebrating my mother's birthday。"},
+      {"q": "What does the restaurant offer to do?", "options": ["Give the family a free dinner", "Prepare a small chocolate cake with a birthday message", "Move the party to Sunday", "Arrange a singer for the party"], "answer": 1, "explain": "服务员说准备一个小巧克力蛋糕并写上 Happy Birthday，没有提到免费晚餐或歌手。"}
+    ],
+    "tips": ["电话订位题先抓数字：人数 six、时间 6:30 / 8:15、电话号码，避免张冠李戴。", "注意条件句 if it doesn't rain，座位偏好可能因此变化。"],
+    "vocabulary": [{"w": "book a table", "zh": "订桌"}, {"w": "available", "zh": "可用的；有空的"}, {"w": "celebrate", "zh": "庆祝"}, {"w": "reserve", "zh": "预订"}]
+  },
+  {
+    "id": "l03", "title": "A Delayed Train", "titleZh": "列车晚点", "type": "短对话", "scene": "火车站台", "level": "适中", "accent": "英音", "minutes": 5, "words": 108,
+    "warmup": "火车晚点时，乘客通常担心什么？工作人员会给哪些替代方案？",
+    "keywords": ["platform", "delay", "expected", "journey", "in a hurry"],
+    "lines": [
+      {"speaker": "W", "en": "Excuse me, is this the platform for the nine fifteen train to Oxford?", "zh": "打扰一下，这是九点一刻去牛津的列车站台吗？"},
+      {"speaker": "M", "en": "It was, but there's been a delay. The train is now expected at nine fifty.", "zh": "原本是，但列车晚点了。现在预计九点五十到。"},
+      {"speaker": "W", "en": "Oh no, I need to be at the university by eleven.", "zh": "糟了，我十一点前要到大学。"},
+      {"speaker": "M", "en": "Don't worry. The journey only takes fifty minutes, so you'll still arrive by ten forty. You can also use this ticket on the bus if you're in a hurry.", "zh": "别担心。车程只要五十分钟，所以你十点四十前还是能到。如果赶时间，这张票也可以坐公交。"},
+      {"speaker": "W", "en": "Really? How long does the bus take?", "zh": "真的吗？公交要坐多久？"},
+      {"speaker": "M", "en": "About an hour and a half in the morning, so the train is still faster.", "zh": "早上大概要一个半小时，所以还是火车更快。"},
+      {"speaker": "W", "en": "I'll wait for the train then. Thank you.", "zh": "那我就等火车吧。谢谢。"}
+    ],
+    "questions": [
+      {"q": "What is the man's most likely job?", "options": ["A bus driver", "A university student", "A station worker", "A tour guide"], "answer": 2, "explain": "男士熟悉站台、晚点时间、车程和车票改乘规则，最可能是车站工作人员。"},
+      {"q": "When is the train now expected to arrive?", "options": ["9:15", "9:50", "10:40", "11:00"], "answer": 1, "explain": "原文：The train is now expected at nine fifty。"},
+      {"q": "Why does the woman decide to wait for the train?", "options": ["The bus takes longer", "The bus is more expensive", "The train has more comfortable seats", "The bus stops too early"], "answer": 0, "explain": "公交要一个半小时，而火车五十分钟且十点四十前能到；她说 I'll wait for the train then。"}
+    ],
+    "tips": ["时间题边听边在草稿上写时间轴：原定 9:15 → 晚点 9:50 → 到达 10:40 → 要求 11:00。", "注意数字连读：nine fifteen, nine fifty, ten forty, an hour and a half。"],
+    "vocabulary": [{"w": "platform", "zh": "站台"}, {"w": "delay", "zh": "延误；推迟"}, {"w": "be expected at", "zh": "预计在……到达"}, {"w": "in a hurry", "zh": "匆忙；赶时间"}]
+  },
+  {
+    "id": "l04", "title": "Joining the Photography Club", "titleZh": "加入摄影社", "type": "长对话", "scene": "校园社团招新", "level": "适中", "accent": "美音", "minutes": 6, "words": 142,
+    "warmup": "社团招新对话通常涉及：活动时间、设备、费用、周末安排。听的时候各记一条。",
+    "keywords": ["photography club", "beginner's course", "borrow", "photo walk", "sign up"],
+    "lines": [
+      {"speaker": "M", "en": "Hi, Lily. I heard the photography club is looking for new members. Are you going to join?", "zh": "嗨，莉莉。听说摄影社在招新，你要加入吗？"},
+      {"speaker": "W", "en": "I'm thinking about it. I like taking pictures with my phone, but I don't know anything about real cameras.", "zh": "我在考虑。我喜欢用手机拍照，但对真正的相机一窍不通。"},
+      {"speaker": "M", "en": "Don't worry. The club has a beginner's course every Tuesday afternoon. You'll learn how to use the light, choose a subject, and edit photos.", "zh": "别担心。社团每周二下午有新手课，会教你用光、选景和修图。"},
+      {"speaker": "W", "en": "That sounds useful. Do I need to bring my own camera?", "zh": "听起来很有用。我需要自己带相机吗？"},
+      {"speaker": "M", "en": "No. Members can borrow one from the school for free, but you need to return it before Friday.", "zh": "不用。成员可以免费向学校借一台，但要在周五前归还。"},
+      {"speaker": "W", "en": "Great. What about the activities on weekends?", "zh": "太好了。那周末有什么活动？"},
+      {"speaker": "M", "en": "We usually go on a photo walk once a month. Last month we visited the old town, and the best photos were shown at the school art festival.", "zh": "我们通常每月一次出去摄影采风。上个月我们去了老城，最好的照片还在学校艺术节展出了。"},
+      {"speaker": "W", "en": "That sounds exciting. I'll sign up today.", "zh": "听起来很让人兴奋。我今天就报名。"}
+    ],
+    "questions": [
+      {"q": "What is the woman worried about?", "options": ["The club fee is too high", "She doesn't know how to use a real camera", "She may miss the art festival", "She can't return the camera on time"], "answer": 1, "explain": "女士说 like taking pictures with my phone, but I don't know anything about real cameras。"},
+      {"q": "What can members do with cameras?", "options": ["Keep them for a year", "Buy them at a discount", "Borrow one from school for free and return it before Friday", "Use them only on weekends"], "answer": 2, "explain": "原文：Members can borrow one from the school for free, but you need to return it before Friday。"},
+      {"q": "What do members usually do on weekends?", "options": ["Go on a photo walk once a month", "Take written exams", "Sell their photos at the art festival", "Visit art museums every week"], "answer": 0, "explain": "原文：We usually go on a photo walk once a month。上个月去老城是举例，不是每周。"}
+    ],
+    "tips": ["长对话先分角色：男生介绍，女生提问；女生问的每个问题几乎都对应一道题。", "警惕频率偷换：once a month 不是 every week；for free 不是 buy at a discount。"],
+    "vocabulary": [{"w": "beginner's course", "zh": "新手课程"}, {"w": "photo walk", "zh": "摄影采风"}, {"w": "sign up", "zh": "报名；注册"}, {"w": "art festival", "zh": "艺术节"}]
+  },
+  {
+    "id": "l05", "title": "Voices of Spring", "titleZh": "校园广播：诗歌比赛", "type": "独白", "scene": "校园广播站", "level": "适中", "accent": "美音", "minutes": 5, "words": 128,
+    "warmup": "听校园广播时重点记：活动名称、参赛要求、截止日期、奖励。",
+    "keywords": ["poetry competition", "own work", "forty lines", "April 18", "winners"],
+    "lines": [
+      {"speaker": "W", "en": "Good morning, everyone. This is the school radio station.", "zh": "大家早上好，这里是校园广播站。"},
+      {"speaker": "W", "en": "Are you good at writing poems? Then our Voices of Spring poetry competition is for you.", "zh": "你擅长写诗吗？那我们的“春之声”诗歌比赛就是为你准备的。"},
+      {"speaker": "W", "en": "You can write about spring, friendship, or your dreams.", "zh": "你可以写春天、友谊或你的梦想。"},
+      {"speaker": "W", "en": "The poem must be your own work and no longer than forty lines.", "zh": "诗歌必须是你自己的原创，且不超过四十行。"},
+      {"speaker": "W", "en": "Please send it to the English Department office before April 18.", "zh": "请在 4 月 18 日前交到英语系办公室。"},
+      {"speaker": "W", "en": "Don't forget to write your name and class on the back.", "zh": "别忘了在背面写上你的姓名和班级。"},
+      {"speaker": "W", "en": "A group of teachers will read all the poems and choose ten winners.", "zh": "一组老师会阅读所有诗歌并选出十名获奖者。"},
+      {"speaker": "W", "en": "The winners will read their poems at the spring concert on April 30, and each winner will receive a copy of the latest English poetry collection.", "zh": "获奖者将在 4 月 30 日的春季音乐会上朗诵自己的诗，每人还会获得一本最新的英文诗集。"},
+      {"speaker": "W", "en": "If you have any questions, you can ask your English teacher or send an email to radio@school.edu. We look forward to reading your work!", "zh": "如有问题，可以问英语老师或发邮件至 radio@school.edu。我们期待读到你的作品！"}
+    ],
+    "questions": [
+      {"q": "What is the main purpose of the announcement?", "options": ["To invite students to join a poetry competition", "To sell English poetry books", "To announce a change to the spring concert", "To introduce a new English teacher"], "answer": 0, "explain": "广播开头直接介绍 Voices of Spring poetry competition，并在结尾鼓励投稿，主旨是宣传诗歌比赛。"},
+      {"q": "What must students do with their poems?", "options": ["Send them online before April 30", "Write their name and class on the back", "Make them longer than forty lines", "Read them to the whole school before April 18"], "answer": 1, "explain": "原文：Don't forget to write your name and class on the back。截止日期是 April 18，演出在 April 30，别混淆。"},
+      {"q": "What will winners receive?", "options": ["A concert ticket", "A copy of the latest English poetry collection", "A new radio", "A trip to a museum"], "answer": 1, "explain": "原文：each winner will receive a copy of the latest English poetry collection。"}
+    ],
+    "tips": ["独白题按“目的 → 要求 → 时间 → 奖励”四格记笔记，日期 4 月 18 日和 4 月 30 日要分清。", "no longer than forty lines = 不超过 40 行；your own work = 原创。"],
+    "vocabulary": [{"w": "competition", "zh": "比赛"}, {"w": "no longer than", "zh": "不超过"}, {"w": "winner", "zh": "获胜者"}, {"w": "poetry collection", "zh": "诗集"}]
+  },
+  {
+    "id": "l06", "title": "Less Plastic, More Action", "titleZh": "环保讲座：少用塑料", "type": "独白", "scene": "学校环保讲座", "level": "适中", "accent": "英音", "minutes": 5, "words": 116,
+    "warmup": "环保独白常结构：问题 → 危害 → 解决办法 → 号召。听的时候抓三个“First / Second / Third”。",
+    "keywords": ["plastic", "waste", "break down", "ocean", "reusable", "clean-up"],
+    "lines": [
+      {"speaker": "M", "en": "Hello, everyone. Today I'd like to talk about something we use every day: plastic.", "zh": "大家好。今天我想谈谈我们每天都用的东西：塑料。"},
+      {"speaker": "M", "en": "Plastic is light, cheap and useful, but it causes serious problems when it becomes waste.", "zh": "塑料轻便、便宜、有用，但变成垃圾后会造成严重问题。"},
+      {"speaker": "M", "en": "A plastic bottle can take hundreds of years to break down.", "zh": "一个塑料瓶可能需要数百年才能降解。"},
+      {"speaker": "M", "en": "Much of it ends up in rivers and finally reaches the ocean, where fish and seabirds may mistake it for food.", "zh": "许多塑料最终进入河流，流入海洋，鱼和海鸟可能误把它当食物。"},
+      {"speaker": "M", "en": "So what can we do as students? First, carry a reusable water bottle and say no to plastic bags.", "zh": "那我们学生能做什么？第一，随身带可重复使用的水瓶，拒绝塑料袋。"},
+      {"speaker": "M", "en": "Second, choose products with less packaging.", "zh": "第二，选择包装更少的产品。"},
+      {"speaker": "M", "en": "Third, join our Saturday clean-up at the river.", "zh": "第三，参加我们周六的河边清理活动。"},
+      {"speaker": "M", "en": "One person's action may seem small, but a thousand small actions can change a river, and enough rivers can change an ocean. Thank you.", "zh": "一个人的行动也许微不足道，但一千个小行动可以改变一条河，足够多的河可以改变一片海。谢谢。"}
+    ],
+    "questions": [
+      {"q": "What problem does the speaker mainly talk about?", "options": ["Air pollution in cities", "Plastic waste and its harm", "Noise from traffic", "A shortage of drinking water"], "answer": 1, "explain": "全文围绕 plastic 和 plastic waste 对河流、海洋与动物的危害展开。"},
+      {"q": "What happens to much plastic waste according to the talk?", "options": ["It breaks down quickly", "It is burned at school", "It ends up in rivers and the ocean", "It is turned into new bottles"], "answer": 2, "explain": "原文：Much of it ends up in rivers and finally reaches the ocean。"},
+      {"q": "What does the speaker suggest students do first?", "options": ["Use reusable bottles and refuse plastic bags", "Stop eating fish", "Buy more packaged products", "Clean the whole ocean alone"], "answer": 0, "explain": "First, carry a reusable water bottle and say no to plastic bags。B 项无中生有，D 项夸大为一个人清海。"}
+    ],
+    "tips": ["独白里的序数词是送分路标：First / Second / Third 后面常直接出题。", "hundreds of years 表“数百年”，不是几百年内就降解；mistake A for B = 把 A 误认为 B。"],
+    "vocabulary": [{"w": "break down", "zh": "分解；降解"}, {"w": "end up in", "zh": "最终进入"}, {"w": "reusable", "zh": "可重复使用的"}, {"w": "packaging", "zh": "包装"}]
+  },
+  {
+    "id": "l07", "title": "Reading for Kids", "titleZh": "志愿者招募", "type": "长对话", "scene": "社区志愿活动", "level": "适中", "accent": "美音", "minutes": 6, "words": 134,
+    "warmup": "志愿活动对话常问：做什么、有没有培训、几点集合、要带什么。",
+    "keywords": ["volunteer", "read stories", "training", "nine thirty", "student card"],
+    "lines": [
+      {"speaker": "W", "en": "Jason, are you free this Saturday? Our community center needs volunteers for the Reading for Kids programme.", "zh": "杰森，你这周六有空吗？我们社区中心需要“为孩子朗读”项目的志愿者。"},
+      {"speaker": "M", "en": "I'd love to help. What exactly will we do?", "zh": "我很愿意帮忙。我们具体做什么？"},
+      {"speaker": "W", "en": "We read stories to children aged six to eight, and then do a simple craft activity with them. Each volunteer works with three or four children.", "zh": "我们给六到八岁的孩子读故事，然后带他们做简单的手工。每位志愿者带三到四个孩子。"},
+      {"speaker": "M", "en": "I've never worked with young children before. Is there any training?", "zh": "我以前从没和小孩打过交道。有培训吗？"},
+      {"speaker": "W", "en": "Yes, there's a short online training course. It takes about forty minutes and teaches you how to keep children interested.", "zh": "有，有一个简短的线上培训课程，大约四十分钟，教你如何让孩子保持兴趣。"},
+      {"speaker": "M", "en": "That sounds helpful. What time does it start?", "zh": "听起来很有帮助。几点开始？"},
+      {"speaker": "W", "en": "From nine thirty to eleven thirty in the morning. We'll meet at the community center at nine fifteen.", "zh": "上午九点半到十一点半。我们九点一刻在社区中心集合。"},
+      {"speaker": "M", "en": "OK. Should I bring anything?", "zh": "好的。我需要带什么吗？"},
+      {"speaker": "W", "en": "Just a water bottle and your student card. We provide the books and craft materials.", "zh": "只需带水瓶和学生证。书和手工材料我们提供。"}
+    ],
+    "questions": [
+      {"q": "Who will the volunteers work with?", "options": ["Old people in a nursing home", "Children aged six to eight", "University students", "Foreign visitors"], "answer": 1, "explain": "原文：We read stories to children aged six to eight。"},
+      {"q": "What does the woman say about the training?", "options": ["It is unnecessary for volunteers", "It is a forty-minute online course", "It takes a whole day", "It is only for teachers"], "answer": 1, "explain": "原文：there's a short online training course. It takes about forty minutes。"},
+      {"q": "What should Jason bring?", "options": ["Books and craft materials", "Lunch for the children", "A water bottle and his student card", "A computer for the training"], "answer": 2, "explain": "原文：Just a water bottle and your student card. We provide the books and craft materials。"}
+    ],
+    "tips": ["培训时长 forty minutes 与活动时长 two hours（9:30–11:30）、集合时间 9:15 要区分。", "最后一问 often 考“带什么/谁提供什么”，注意 We provide..."],
+    "vocabulary": [{"w": "volunteer", "zh": "志愿者"}, {"w": "craft activity", "zh": "手工活动"}, {"w": "training course", "zh": "培训课程"}, {"w": "provide", "zh": "提供"}]
+  },
+  {
+    "id": "l08", "title": "Sleep Your Way to Better Memory", "titleZh": "睡眠与记忆", "type": "独白", "scene": "学习科学讲座", "level": "进阶", "accent": "美音", "minutes": 6, "words": 143,
+    "warmup": "熬夜复习真的更有效吗？睡眠时大脑在做什么？听三个建议并记下来。",
+    "keywords": ["stay up late", "long-term memory", "teenagers", "phone", "caffeine"],
+    "lines": [
+      {"speaker": "M", "en": "Many students believe that staying up late is the best way to prepare for an exam. However, research tells a different story.", "zh": "许多学生认为熬夜是备考的最好方式。然而，研究给出了不同的答案。"},
+      {"speaker": "M", "en": "While you sleep, your brain does not simply rest. It organizes what you learned during the day and moves important information into long-term memory.", "zh": "睡觉时，你的大脑并不是单纯休息。它会整理你白天学到的内容，并把重要信息转入长期记忆。"},
+      {"speaker": "M", "en": "That is why a good night's sleep after studying can help you remember more than another hour of reading.", "zh": "这就是为什么学习后睡个好觉，比再多读一小时更能帮你记住。"},
+      {"speaker": "M", "en": "Experts suggest that teenagers get eight to ten hours of sleep each night.", "zh": "专家建议青少年每晚睡八到十个小时。"},
+      {"speaker": "M", "en": "To sleep better, try to go to bed at the same time every day, put your phone away thirty minutes before bed, and avoid drinks with caffeine in the evening.", "zh": "为了睡得更好，试着每天同一时间上床，睡前三十分钟把手机收起来，晚上避免含咖啡因的饮料。"},
+      {"speaker": "M", "en": "Remember: sleeping well is not wasting time. It is part of learning.", "zh": "记住：睡好觉不是浪费时间，它是学习的一部分。"}
+    ],
+    "questions": [
+      {"q": "What do many students believe according to the speaker?", "options": ["Going to bed early is the best way to study", "Staying up late is the best way to prepare for an exam", "Sleep has nothing to do with memory", "Phones help students sleep better"], "answer": 1, "explain": "首句：Many students believe that staying up late is the best way to prepare for an exam。随后 However 转折才是作者观点。"},
+      {"q": "What does the brain do during sleep?", "options": ["It stops working completely", "It organizes information and moves important information into long-term memory", "It forgets everything learned during the day", "It produces caffeine for the next day"], "answer": 1, "explain": "原文：It organizes what you learned during the day and moves important information into long-term memory。"},
+      {"q": "What is one piece of advice for better sleep?", "options": ["Study until midnight every day", "Put your phone away thirty minutes before bed", "Drink coffee in the evening", "Go to bed at different times each day"], "answer": 1, "explain": "原文建议同一时间上床、睡前三十分钟收起手机、晚上避免咖啡因；只有 B 正确。"}
+    ],
+    "tips": ["独白开头常先给“错误看法”，再用 However 转折；题目问 many students believe 时，要选转折前的观点。", "数字区间 eight to ten hours 与 thirty minutes 都是细节题高频点。"],
+    "vocabulary": [{"w": "stay up late", "zh": "熬夜"}, {"w": "long-term memory", "zh": "长期记忆"}, {"w": "organize", "zh": "整理"}, {"w": "caffeine", "zh": "咖啡因"}]
+  }
+]

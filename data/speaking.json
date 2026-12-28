@@ -1,0 +1,86 @@
+[
+  {
+    "id": "sp01", "tag": "日常交流", "level": "基础", "targetWpm": 115,
+    "en": "Could you tell me how to get to the nearest library?",
+    "zh": "你能告诉我怎么去最近的图书馆吗？",
+    "focus": "礼貌问路语调：Could you 连读，句尾用升调",
+    "tips": ["Could you 中的 d 与 you 连读，听起来像 /kʊdʒu/，不要一个词一个词蹦。", "一般疑问句句尾升调；nearest 的 /ɪə/ 要饱满，library 重音在第一音节 LI-bra-ry。"]
+  },
+  {
+    "id": "sp02", "tag": "观点表达", "level": "基础", "targetWpm": 120,
+    "en": "I'd rather stay at home than go out in such heavy rain.",
+    "zh": "我宁愿待在家里，也不愿在这么大的雨里出门。",
+    "focus": "would rather... than... 对比重音；/ð/ 咬舌音",
+    "tips": ["I'd rather 和 than 要重读，形成“宁愿 A 不愿 B”的节奏；rather 的 /ð/ 舌尖轻触上齿。", "stay at home 连读成 stay-at-home；such heavy 的 ch 与 h 不要吞掉。"]
+  },
+  {
+    "id": "sp03", "tag": "读后续写金句", "level": "适中", "targetWpm": 125,
+    "en": "The more carefully you plan, the fewer mistakes you will make.",
+    "zh": "你计划得越仔细，犯的错误就会越少。",
+    "focus": "the + 比较级结构；th 音与弱读 you",
+    "tips": ["两个 The 都要读得轻而短，重音落在 more CAREFULLY 和 FEWer MIS-takes 上。", "carefully 的 /eə/ 与 th 音要清楚；you will 可弱读成 /jəl/，但别吞掉 will 的 /l/。"]
+  },
+  {
+    "id": "sp04", "tag": "强调与对比", "level": "适中", "targetWpm": 120,
+    "en": "What surprised me most was not the result, but the effort behind it.",
+    "zh": "最让我惊讶的不是结果，而是结果背后的努力。",
+    "focus": "not... but... 对比重音；what 主语从句节奏",
+    "tips": ["在 not 和 but 前稍作停顿，重读 RESULT 和 EFFort，对比才清楚。", "What surprised me most 是一个意群，不要在每个词后停顿；behind it 连读成 behind-it。"]
+  },
+  {
+    "id": "sp05", "tag": "语法跟读", "level": "适中", "targetWpm": 120,
+    "en": "She has been working on the project for nearly three months.",
+    "zh": "她已经在这个项目上工作将近三个月了。",
+    "focus": "现在完成进行时；has been 弱读与 for 弱读",
+    "tips": ["has been 弱读成 /həzbɪn/，重音放在 WORKing 和 THREE months 上。", "for 在句中弱读成 /fə/；project 重音在第一音节 PRO-ject（名词）。"]
+  },
+  {
+    "id": "sp06", "tag": "虚拟语气", "level": "进阶", "targetWpm": 120,
+    "en": "If I had known the truth earlier, I would have told you immediately.",
+    "zh": "如果我早点知道真相，我就会立刻告诉你了。",
+    "focus": "第三条件句；would have 连读与弱读",
+    "tips": ["had known 重读，earlier 后停顿；would have 连读成 /wʊdəv/，told 和 immediately 重读。", "immediately 有五个音节，重音在 ME-di-ate-ly 的第二个音节 /ˈmiː/，不要读成 i-ME-diate。"]
+  },
+  {
+    "id": "sp07", "tag": "日常表达", "level": "基础", "targetWpm": 115,
+    "en": "Reading aloud every morning helps me remember new words more easily.",
+    "zh": "每天早上朗读帮助我更容易地记住新单词。",
+    "focus": "动名词主语；aloud 与 remember 的 /r/、/l/ 区分",
+    "tips": ["Reading aloud 是一个整体主语，aloud 重读；helps 的 s 要发出来。", "remember 重音在 MEM，不要读成 reMEMber；new words 连读成 new-words。"]
+  },
+  {
+    "id": "sp08", "tag": "读后续写金句", "level": "适中", "targetWpm": 120,
+    "en": "The teacher spoke so gently that even the shyest student raised her hand.",
+    "zh": "老师说得如此温和，连最害羞的学生都举起了手。",
+    "focus": "so... that... 结果状语；gently 与 that 连读",
+    "tips": ["so GENTly that 中 gently 拉长一点，that 后稍停，强调结果。", "even the 连读成 even-the；shyest 的 /ʃ/ 与 /j/ 要分清，raised 的 /zd/ 不要漏。"]
+  },
+  {
+    "id": "sp09", "tag": "日常交流", "level": "基础", "targetWpm": 110,
+    "en": "Would you mind speaking a little more slowly?",
+    "zh": "你介意说得再慢一点吗？",
+    "focus": "/w/ 与 /v/ 区分；mind doing 礼貌请求",
+    "tips": ["Would 的 /w/ 双唇要圆，very 的 /v/ 上齿轻咬下唇；slowly 的 /sl/ 不要加音。", "mind 后接 speaking，句尾用升调；a little 弱读成 /ə ˈlɪtl/。"]
+  },
+  {
+    "id": "sp10", "tag": "倒装句", "level": "进阶", "targetWpm": 115,
+    "en": "Not until she opened the notebook did she realize how much she had changed.",
+    "zh": "直到翻开笔记本，她才意识到自己改变了多少。",
+    "focus": "Not until 部分倒装；意群停顿与重音",
+    "tips": ["Not until 重读，opened the notebook 后停顿；did she realize 轻读、连读成 /dɪdʃi ˈrɪəlaɪz/。", "how much 重读，changed 句尾降调，整句语气是“恍然发现”而不是疑问。"]
+  },
+  {
+    "id": "sp11", "tag": "强调句", "level": "进阶", "targetWpm": 115,
+    "en": "It is not how much you learn, but how often you return to it that makes memory last.",
+    "zh": "让记忆持久的，不是你学了多少，而是你多久回顾一次。",
+    "focus": "强调句框架；长句断句与对比重音",
+    "tips": ["在 learn 后停顿，not 和 but 重读；最后 that makes MEMory LAST 收束有力。", "how often 连读成 how-often；return to it 连读成 return-to-it，避免逐词停顿。"]
+  },
+  {
+    "id": "sp12", "tag": "应用文金句", "level": "适中", "targetWpm": 115,
+    "en": "I am looking forward to hearing from you at your earliest convenience.",
+    "zh": "期待您尽早回复。",
+    "focus": "look forward to doing；正式书信语调与连读",
+    "tips": ["looking forward 连读成 lookin-forward；to 弱读，hearing 重读。", "at your earliest convenience 是一个意群，重音在 EARliest 和 CONvenience，句尾降调、语气礼貌。"]
+  }
+]

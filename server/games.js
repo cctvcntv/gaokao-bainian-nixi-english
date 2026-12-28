@@ -1,0 +1,121 @@
+// 放松一下：单词益智游戏元数据、游戏词包、结算与每日 XP 上限、农场存档
+import { db, CORE_WORDS, CORE_MAP, WORD_MAP, PRIORITY_IDS } from './db.js';
+import {
+  getMemoryRows, serializeMemory, memoryR, bumpDaily, logActivity, startOfDay, endOfDay, todayStr, getDaily,
+  getWordCounts, dateStr,
+} from './engine.js';
+
+export const GAME_META = [
+  { id: 'tetris', title: '俄罗斯方块', subtitle: '单词消行', icon: 'blocks', tone: 'indigo', minutes: 5, skill: '词义辨认', desc: '经典 10×20 方块：旋转、消行、加速升级；每消行或每落 5 块触发一次词义选择，答对加分。', how: '← → 移动，↑ 旋转，↓ 加速，空格 直落，P 暂停；手机用下方按键。' },
+  { id: 'sokoban', title: '推箱子', subtitle: '词义配对', icon: 'package', tone: 'amber', minutes: 6, skill: '英汉配对', desc: '箱子写着中文释义，目标点写着英文单词；把每个箱子推到与它匹配的单词上，3 关递进。', how: '方向键 / WASD 移动，Z 撤销，R 重来；手机用方向按钮。推错位置不会过关，箱子可以互相挪动。' },
+  { id: 'raiden', title: '雷电2000', subtitle: '词弹突围', icon: 'rocket', tone: 'cyan', minutes: 6, skill: '快速辨认', desc: '纵版飞行射击：躲避弹幕、自动开火、四波敌机后迎战 Boss；每击落 6 架触发词汇空投，答对释放全屏清弹。', how: '方向键 / WASD 移动，自动开火，P 暂停；手机拖动屏幕移动。' },
+  { id: 'match3', title: '开心消消乐', subtitle: '词力连锁', icon: 'gem', tone: 'pink', minutes: 5, skill: '词义巩固', desc: '8×8 三消：交换相邻方块，三连及以上消除并触发连锁掉落；每 4 步一次词义配对，答对加步数、加分。', how: '点击一个方块，再点相邻方块交换；无法三连会自动换回。' },
+  { id: 'iq250', title: '智商贼高250', subtitle: '英文脑筋急转弯', icon: 'brain', tone: 'violet', minutes: 4, skill: '词义双关', desc: '10 道英文文字陷阱与逻辑题：考的不是生僻词，而是对一词多义、拼写与句子结构的敏感度。', how: '每题 15 秒，四选一；答完立即看中英解析，最后按正确率与速度给出“脑力评级”。' },
+  { id: 'watermelon', title: '合成大西瓜', subtitle: '单词合成', icon: 'circle', tone: 'green', minutes: 6, skill: '词形复现', desc: '把单词果实投进容器，两个同级相遇合成下一级单词，直到合成最大果实；超过警戒线即结束。', how: '← → 移动落点，空格 / 点击投放；手机点下方按钮投放。每合成 3 次触发一次词义配对。' },
+  { id: 'goose', title: '抓大鹅', subtitle: '词义抓捕', icon: 'bird', tone: 'orange', minutes: 4, skill: '限时辨认', desc: '60 秒内按中文提示，在鹅群中抓出叼着对应英文单词的大鹅；连续抓对叠加连击，抓错掉一颗心。', how: '点击大鹅；每 2.6 秒鹅群会换位。3 颗心用完或时间到即结算。' },
+  { id: 'farm', title: '我的农场', subtitle: '种词得果', icon: 'sprout', tone: 'lime', minutes: 5, skill: '持续复现', desc: '播种、浇水、等待成熟、收获金币；每种作物绑定一个单词，收获前通过词义检测可得额外金币，农场进度自动保存。', how: '点击空地选种子 → 等待成熟（可浇水加速）→ 收获并完成词义检测；金币可扩建土地。' },
+];
+export const GAME_MAP = new Map(GAME_META.map((g) => [g.id, g]));
+const DAILY_GAME_XP_CAP = 60;
+
+function shortZh(zh) {
+  const s = String(zh || '').split(/[；;，,（(]/)[0].trim();
+  return s.length > 14 ? `${s.slice(0, 14)}…` : s || '—';
+}
+
+/** 从“到期词 → 巩固中 → 未学精讲词 → 优先词库”取一组游戏词包 */
+export function getGameWordPack(uid, count = 12) {
+  const n = Math.max(6, Math.min(20, Math.round(Number(count) || 12)));
+  const now = Date.now();
+  const rows = getMemoryRows(uid);
+  const rowMap = new Map(rows.map((r) => [r.word_id, r]));
+  const picked = []; const seen = new Set();
+  const add = (id, source) => {
+    if (!id || picked.length >= n || seen.has(id)) return;
+    const data = CORE_MAP.get(id) || WORD_MAP.get(id);
+    if (!data || !data.w) return;
+    seen.add(id);
+    const row = rowMap.get(id);
+    picked.push({
+      id, w: data.w, phonetic: data.phonetic || '', pos: data.pos || '', zh: data.zh || '', zhShort: shortZh(data.zh),
+      core: data.core || '', scene: data.scene || '', palette: Array.isArray(data.palette) ? data.palette : [], caption: data.caption || '',
+      isCore: CORE_MAP.has(id), source,
+      memory: row ? serializeMemory(row, now) : null,
+    });
+  };
+  const due = rows.filter((r) => r.reps > 0 && r.due_at && new Date(r.due_at).getTime() <= now).sort((a, b) => new Date(a.due_at).getTime() - new Date(b.due_at).getTime());
+  for (const r of due) add(r.word_id, 'due');
+  const tracked = rows.filter((r) => r.reps > 0 && !due.includes(r)).sort((a, b) => memoryR(a, now) - memoryR(b, now));
+  for (const r of tracked) add(r.word_id, 'review');
+  for (const w of CORE_WORDS) if (!rowMap.has(w.id)) add(w.id, 'new');
+  for (const id of PRIORITY_IDS) add(id, 'bank');
+  if (picked.length < n) for (const id of WORD_MAP.keys()) add(id, 'bank');
+  return { words: picked.slice(0, n), generatedAt: new Date().toISOString() };
+}
+
+function todayGameXp(uid) {
+  const s = db.prepare('SELECT COALESCE(SUM(xp),0) s FROM game_sessions WHERE user_id=? AND created_at>=? AND created_at<=?').get(uid, new Date(startOfDay(todayStr())).toISOString(), new Date(endOfDay(todayStr())).toISOString());
+  return Number(s?.s) || 0;
+}
+
+export function recordGame(uid, body = {}) {
+  const gameId = String(body.gameId || '');
+  if (!GAME_MAP.has(gameId)) { const e = new Error('游戏不存在'); e.status = 404; throw e; }
+  const score = Math.max(0, Math.min(10000000, Math.round(Number(body.score) || 0)));
+  const correct = Math.max(0, Math.min(999, Math.round(Number(body.correct) || 0)));
+  const total = Math.max(correct, Math.min(999, Math.round(Number(body.total) || 0)));
+  const durationMs = Math.max(0, Math.min(3600000, Math.round(Number(body.durationMs) || 0)));
+  const words = Array.isArray(body.words)
+    ? [...new Set(body.words.map((x) => String(x || '').toLowerCase().trim().slice(0, 40)).filter(Boolean))].slice(0, 40)
+    : [];
+  const nowIso = new Date().toISOString();
+  const used = todayGameXp(uid);
+  const baseXp = Math.max(3, Math.min(24, 3 + correct * 2 + Math.min(5, Math.floor(score / 500))));
+  const xp = Math.max(0, Math.min(baseXp, DAILY_GAME_XP_CAP - used));
+  const info = db.prepare('INSERT INTO game_sessions(user_id,game_id,score,correct,total,words_json,duration_ms,xp,created_at) VALUES(?,?,?,?,?,?,?,?,?)')
+    .run(uid, gameId, score, correct, total, JSON.stringify(words), durationMs, xp, nowIso);
+  if (xp > 0) bumpDaily(uid, { xp, minutes: Math.max(1, Math.min(20, Math.round(durationMs / 60000))) });
+  logActivity(uid, { kind: 'game', ref: gameId, correct: total > 0 ? correct / total >= 0.6 : true, durationMs });
+  return {
+    id: Number(info.lastInsertRowid), gameId, score, correct, total, words, durationMs, xpEarned: xp,
+    todayGameXp: used + xp, dailyXpCap: DAILY_GAME_XP_CAP, dailyCapReached: used + xp >= DAILY_GAME_XP_CAP,
+  };
+}
+
+export function getGamesOverview(uid) {
+  const rows = db.prepare('SELECT game_id, COUNT(*) plays, MAX(score) best, SUM(correct) correct, SUM(total) total, SUM(xp) xp, MAX(created_at) last_at FROM game_sessions WHERE user_id=? GROUP BY game_id').all(uid);
+  const map = new Map(rows.map((r) => [r.game_id, r]));
+  const sessionWords = db.prepare('SELECT words_json FROM game_sessions WHERE user_id=? ORDER BY id DESC LIMIT 200').all(uid);
+  const uniqueWords = new Set();
+  for (const r of sessionWords) { try { for (const w of JSON.parse(r.words_json || '[]')) uniqueWords.add(w); } catch { /* ignore */ } }
+  const games = GAME_META.map((g) => {
+    const st = map.get(g.id);
+    return { ...g, plays: st?.plays || 0, best: st?.best ?? null, correct: st?.correct || 0, total: st?.total || 0, xp: st?.xp || 0, lastAt: st?.last_at || null };
+  });
+  const recent = db.prepare('SELECT id,game_id,score,correct,total,words_json,xp,created_at FROM game_sessions WHERE user_id=? ORDER BY id DESC LIMIT 8').all(uid).map((r) => ({
+    id: r.id, gameId: r.game_id, title: GAME_MAP.get(r.game_id)?.title || r.game_id, score: r.score, correct: r.correct, total: r.total, xp: r.xp, createdAt: r.created_at,
+    words: (() => { try { return JSON.parse(r.words_json || '[]'); } catch { return []; } })(),
+  }));
+  const used = todayGameXp(uid);
+  const daily = getDaily(uid);
+  return {
+    games,
+    totals: { plays: rows.reduce((a, r) => a + r.plays, 0), wordsUnique: uniqueWords.size, todayGameXp: used, dailyXpCap: DAILY_GAME_XP_CAP, todayXp: daily.xp || 0, tracked: getWordCounts(uid).tracked },
+    recent,
+  };
+}
+
+/* ---------------- 农场存档（每用户一份） ---------------- */
+export function getFarmState(uid) {
+  const row = db.prepare('SELECT state_json, updated_at FROM game_saves WHERE user_id=? AND game_id=?').get(uid, 'farm');
+  if (!row) return { state: null, updatedAt: null };
+  try { return { state: JSON.parse(row.state_json), updatedAt: row.updated_at }; } catch { return { state: null, updatedAt: row.updated_at }; }
+}
+export function putFarmState(uid, state) {
+  if (!state || typeof state !== 'object' || Array.isArray(state)) { const e = new Error('农场存档格式不正确'); e.status = 400; throw e; }
+  const raw = JSON.stringify(state);
+  if (raw.length > 24000) { const e = new Error('农场存档过大'); e.status = 400; throw e; }
+  const nowIso = new Date().toISOString();
+  db.prepare('INSERT INTO game_saves(user_id,game_id,state_json,updated_at) VALUES(?,?,?,?) ON CONFLICT(user_id,game_id) DO UPDATE SET state_json=excluded.state_json, updated_at=excluded.updated_at').run(uid, 'farm', raw, nowIso);
+  return { ok: true, updatedAt: nowIso };
+}
