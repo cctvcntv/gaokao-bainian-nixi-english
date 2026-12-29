@@ -196,6 +196,8 @@ const DDL = [
   `CREATE TABLE IF NOT EXISTS game_saves (user_id INTEGER NOT NULL, game_id TEXT NOT NULL, state_json TEXT, updated_at TEXT, PRIMARY KEY(user_id, game_id))`,
   `CREATE TABLE IF NOT EXISTS listening_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, item_id TEXT NOT NULL, score INTEGER DEFAULT 0, total INTEGER DEFAULT 0, duration_ms INTEGER DEFAULT 0, answers_json TEXT, created_at TEXT)`,
   `CREATE TABLE IF NOT EXISTS speaking_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, kind TEXT NOT NULL DEFAULT 'read', ref_id TEXT, accuracy REAL DEFAULT 0, wpm REAL DEFAULT 0, recognized TEXT DEFAULT '', engine TEXT DEFAULT '', duration_ms INTEGER DEFAULT 0, correct INTEGER DEFAULT 0, created_at TEXT)`,
+  `CREATE TABLE IF NOT EXISTS pet (user_id INTEGER PRIMARY KEY, name TEXT DEFAULT '小E', xp INTEGER DEFAULT 0, total_sessions INTEGER DEFAULT 0, total_minutes INTEGER DEFAULT 0, last_focus_date TEXT, updated_at TEXT)`,
+  `CREATE TABLE IF NOT EXISTS focus_sessions (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, minutes INTEGER NOT NULL, mode TEXT DEFAULT 'focus', tag TEXT DEFAULT '', date TEXT, created_at TEXT)`,
 ];
 for (const sql of DDL) db.exec(sql);
 // 轻量迁移：旧库在迭代中创建时可能缺少 priority 列
@@ -212,6 +214,7 @@ try {
 db.exec('CREATE INDEX IF NOT EXISTS idx_activity_user_date ON activity(user_id, date)');
 db.exec('CREATE INDEX IF NOT EXISTS idx_wordmem_user_due ON word_memory(user_id, due_at)');
 db.exec('CREATE INDEX IF NOT EXISTS idx_games_user_date ON game_sessions(user_id, created_at)');
+db.exec('CREATE INDEX IF NOT EXISTS idx_focus_user_date ON focus_sessions(user_id, date)');
 
 // 全局设置（注册码授权等，机器级生效）
 export function getSetting(key) {
@@ -230,9 +233,11 @@ export function initDefaultUser() {
 }
 
 export function resetUserData(uid) {
-  for (const t of ['word_memory', 'daily', 'activity', 'reading_attempts', 'sentence_attempts', 'grammar_progress', 'exam_attempts', 'plan_tasks', 'game_sessions', 'game_saves', 'listening_attempts', 'speaking_attempts']) {
+  for (const t of ['word_memory', 'daily', 'activity', 'reading_attempts', 'sentence_attempts', 'grammar_progress', 'exam_attempts', 'plan_tasks', 'game_sessions', 'game_saves', 'listening_attempts', 'speaking_attempts', 'focus_sessions']) {
     db.prepare(`DELETE FROM ${t} WHERE user_id=?`).run(uid);
   }
+  // 保留宠物名字，清零成长值与专注统计
+  db.prepare('UPDATE pet SET xp=0, total_sessions=0, total_minutes=0, last_focus_date=NULL, updated_at=NULL WHERE user_id=?').run(uid);
 }
 
 export { readJson };

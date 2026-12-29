@@ -125,6 +125,83 @@ app.get('/api/export', wrap(async (req, res) => {
   res.send(JSON.stringify(data, null, 2));
 }));
 
+/* ---------------- 番茄时钟与陪学宠物 ---------------- */
+const PET_TAGS = { vocab: '背单词', reading: '精读训练', listening: '听说训练', sentence: '句子工坊', grammar: '语法图谱', exam: '微模考', review: '复习巩固' };
+const PET_STAGES = [
+  { minXp: 0, id: 'sprout', name: '萌芽小E', emoji: '🌱', desc: '刚破壳的小E，专注一次就长大一点' },
+  { minXp: 100, id: 'bean', name: '元气团子', emoji: '🐣', desc: '圆滚滚的小E，会陪你一起背单词了' },
+  { minXp: 260, id: 'scholar', name: '学霸小E', emoji: '🎓', desc: '戴上眼镜的小E，长难句也能拆得明明白白' },
+  { minXp: 500, id: 'master', name: '清北学神', emoji: '👑', desc: '披上学士袍的完全体，冲刺理想大学！' },
+];
+const PET_LINES = {
+  study: ['今天也一起加油吧，我会在旁边陪你背单词～', '番茄钟一响，我就给你鼓掌！', '别怕长难句，我们先抓主干再拆修饰。', '你专注的时候，我也在认真长大哦。'],
+  happy: ['刚才的专注好棒！我的能量又满啦～', '嘿嘿，又长大了一点点！', '休息一下眼睛，再出发～', '今天的你，比昨天更稳了。'],
+};
+function petView(uid) {
+  db.prepare('INSERT OR IGNORE INTO pet(user_id) VALUES(?)').run(uid);
+  const row = db.prepare('SELECT * FROM pet WHERE user_id=?').get(uid);
+  const today = todayStr();
+  const agg = db.prepare("SELECT COUNT(*) c, COALESCE(SUM(minutes),0) m FROM focus_sessions WHERE user_id=? AND mode='focus' AND date=?").get(uid, today);
+  const todaySessions = Number(agg?.c || 0);
+  const todayMinutes = Number(agg?.m || 0);
+  const todayTagFocus = db.prepare("SELECT tag, COALESCE(SUM(minutes),0) m FROM focus_sessions WHERE user_id=? AND mode='focus' AND date=? AND tag<>'' GROUP BY tag ORDER BY m DESC").all(uid, today)
+    .filter((x) => PET_TAGS[x.tag]).map((x) => ({ tag: x.tag, name: PET_TAGS[x.tag], minutes: Number(x.m || 0) }));
+  const xp = Math.max(0, Number(row.xp || 0));
+  const idx = PET_STAGES.reduce((acc, s, i) => (xp >= s.minXp ? i : acc), 0);
+  const stage = PET_STAGES[idx]; const next = PET_STAGES[idx + 1] || null;
+  const nextXp = next ? next.minXp : stage.minXp + 240;
+  const progress = next ? Math.min(1, Math.max(0, (xp - stage.minXp) / (nextXp - stage.minXp))) : 1;
+  const mood = todaySessions > 0 ? 'happy' : 'study';
+  const lines = PET_LINES[mood];
+  const line = lines[(todaySessions + Math.floor(xp / 25)) % lines.length];
+  return {
+    name: row.name || '小E', xp, level: Math.floor(xp / 60) + 1,
+    stage: { ...stage, index: idx }, nextStage: next, nextXp, progress,
+    totalSessions: Number(row.total_sessions || 0), totalMinutes: Number(row.total_minutes || 0),
+    todaySessions, todayMinutes, todayTagFocus, mood, line,
+    stages: PET_STAGES.map((s, i) => ({ ...s, index: i })),
+    tags: Object.entries(PET_TAGS).map(([id, name]) => ({ id, name })),
+  };
+}
+app.get('/api/pet', wrap(async (req, res) => res.json(petView(req.uid))));
+app.put('/api/pet', wrap(async (req, res) => {
+  const name = String(req.body?.name ?? '').trim();
+  if (!name) return res.status(400).json({ error: '宠物名字不能为空' });
+  if (name.length > 10) return res.status(400).json({ error: '宠物名字最多 10 个字符' });
+  db.prepare('INSERT OR IGNORE INTO pet(user_id) VALUES(?)').run(req.uid);
+  db.prepare('UPDATE pet SET name=?, updated_at=? WHERE user_id=?').run(name, new Date().toISOString(), req.uid);
+  res.json(petView(req.uid));
+}));
+app.post('/api/pet/focus', wrap(async (req, res) => {
+  const rawMinutes = Number(req.body?.minutes);
+  const minutes = Math.min(180, Math.max(1, Math.round(Number.isFinite(rawMinutes) && rawMinutes > 0 ? rawMinutes : 25)));
+  const mode = ['focus', 'short', 'long'].includes(req.body?.mode) ? req.body.mode : 'focus';
+  const rawTag = String(req.body?.tag || '');
+  const tag = mode === 'focus' && PET_TAGS[rawTag] ? rawTag : '';
+  const tagName = tag ? PET_TAGS[tag] : '';
+  const before = petView(req.uid);
+  const now = new Date().toISOString(); const today = todayStr();
+  db.prepare('INSERT INTO focus_sessions(user_id,minutes,mode,tag,date,created_at) VALUES(?,?,?,?,?,?)').run(req.uid, minutes, mode, tag, today, now);
+  let gained = 0;
+  if (mode === 'focus') {
+    gained = minutes;
+    db.prepare('UPDATE pet SET xp=xp+?, total_sessions=total_sessions+1, total_minutes=total_minutes+?, last_focus_date=?, updated_at=? WHERE user_id=?').run(gained, gained, today, now, req.uid);
+  }
+  const after = petView(req.uid);
+  const levelUp = after.level > before.level;
+  const stageUp = after.stage.index > before.stage.index;
+  const tagPart = tagName ? ` · ${tagName}` : '';
+  let message;
+  if (mode === 'focus') {
+    if (stageUp) message = `🎉 ${after.name} 进化成「${after.stage.name}」啦！本次专注 ${minutes} 分钟${tagPart}，成长 +${gained}。`;
+    else if (levelUp) message = `🎉 ${after.name} 升到 Lv.${after.level}！本次专注 ${minutes} 分钟${tagPart}，成长 +${gained}。`;
+    else message = `本次专注 ${minutes} 分钟${tagPart}，${after.name} 成长 +${gained}，累计 ${after.xp} 成长值。`;
+  } else {
+    message = `休息 ${minutes} 分钟结束，喝口水、看看远处，下一轮专注更稳。`;
+  }
+  res.json({ pet: after, gained, levelUp, stageUp, tag, tagName, message });
+}));
+
 /* ---------------- 词典与词库 ---------------- */
 function guessAffixHint(w) {
   const prefix = [

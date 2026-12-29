@@ -111,6 +111,7 @@ export default function ListenSpeakPage() {
     setListBusy(true);
     try {
       const res = await apiPost(`/api/listening/items/${detail.id}/submit`, { answers: detail.questions.map((_: any, i: number) => answers[i] ?? -1), durationMs: 0 });
+      if (res.total && res.score / res.total >= 0.6) window.dispatchEvent(new CustomEvent('pet:cheer'));
       setListRes(res); setShowScript(true); stopListAudio();
       try { await refreshListening(); } catch { /* ignore */ }
       toast(`听力得分 ${res.score}/${res.total}，+${res.xpEarned} XP`, res.score === res.total ? 'success' : 'info');
@@ -159,6 +160,7 @@ export default function ListenSpeakPage() {
       ev = { ...ev, accuracy: acc, matched: ev.targetWords.map(() => true), missed: [] };
     }
     const result = { ...ev, accuracy: acc, wpm, recognized: text, engine, durationMs, targetWpm: readItem.targetWpm };
+    if (acc >= 85) window.dispatchEvent(new CustomEvent('pet:cheer'));
     setReadResult(result); setReadError(''); setReadBusy(true);
     try {
       const res = await apiPost('/api/speaking/read', { sentenceId: readItem.id, accuracy: acc, wpm, recognized: text, engine, durationMs });

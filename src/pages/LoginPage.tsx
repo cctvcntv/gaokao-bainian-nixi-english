@@ -4,6 +4,7 @@ import { User, Lock, ArrowRight, Loader2, Sparkles, Brain, BookOpen, PenLine } f
 import { apiGet, apiPost } from '../api';
 import { useAuth } from '../auth';
 import WordArt from '../components/WordArt';
+import { PetAvatar } from '../components/PetDock';
 
 type Tab = 'login' | 'register';
 
@@ -71,6 +72,10 @@ export default function LoginPage() {
               <span><BookOpen size={13} /> 6 篇精读</span>
               <span><PenLine size={13} /> 24 个句型</span>
             </div>
+            <div className="login-pet">
+              <PetAvatar stage={1} mood="happy" size={78} animate />
+              <div className="login-pet-bubble">Hi，我是陪学宠物<strong>小E</strong>～ 番茄钟一响，我就陪你一起把英语拿下！</div>
+            </div>
           </div>
         </div>
 
@@ -128,7 +133,7 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
-      <div className="login-foot">百日逆袭 · 高考英语 v1.0 · 本地运行 · 数据存储在本机 data/app.db</div>
+      <div className="login-foot">百日逆袭 · 高考英语 v1.3 · 本地运行 · 数据存储在本机 data/app.db</div>
     </div>
   );
 }

@@ -32,7 +32,7 @@ export default function PlanPage() {
         const all = days.flatMap((d: any) => d.tasks);
         return { ...p, days, todayTasks, summary: { ...p.summary, todayDone: todayTasks.filter((x: any) => x.done).length, weekDone: all.filter((x: any) => x.done).length, weekTotal: all.length } };
       });
-      if (updated.done) { toast('完成一项，离目标又近了一点', 'success'); refreshShell(); }
+      if (updated.done) { window.dispatchEvent(new CustomEvent('pet:cheer')); toast('完成一项，离目标又近了一点', 'success'); refreshShell(); }
     } catch (e: any) { toast(e.message); }
   };
 

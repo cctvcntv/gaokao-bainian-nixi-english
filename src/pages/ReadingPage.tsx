@@ -73,6 +73,7 @@ export default function ReadingPage() {
     setSubmitting(true);
     try {
       const res = await apiPost(`/api/readings/${id}/submit`, { answers: data.quiz.map((_: any, i: number) => answers[i] ?? -1), durationMs: elapsed * 1000 });
+      if (res.total && res.score / res.total >= 0.6) window.dispatchEvent(new CustomEvent('pet:cheer'));
       setResult(res);
       setData((d: any) => ({ ...d, bestScore: Math.max(d.bestScore ?? 0, res.score), attempts: [{ id: res.score, score: res.score, total: res.total, durationMs: elapsed * 1000, finishedAt: new Date().toISOString() }, ...d.attempts] }));
       refreshShell();

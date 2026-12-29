@@ -70,6 +70,7 @@ export default function StudyPage() {
     const responseMs = Date.now() - cardStartRef.current;
     try {
       const res = await apiPost(`/api/words/${encodeURIComponent(wordId)}/review`, { rating, responseMs });
+      if (rating >= 3) window.dispatchEvent(new CustomEvent('pet:cheer'));
       const isNew = !!current.isNew;
       setSession((s) => ({
         ...s, done: s.done + 1, newCount: s.newCount + (isNew ? 1 : 0), reviewCount: s.reviewCount + (isNew ? 0 : 1),

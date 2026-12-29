@@ -47,6 +47,7 @@ export default function ExamPage() {
     try {
       const durationMs = startedAt ? Date.now() - startedAt : paper.minutes * 60000;
       const res = await apiPost(`/api/exams/${paper.id}/submit`, { answers, durationMs });
+      if (res.total && res.score / res.total >= 0.6) window.dispatchEvent(new CustomEvent('pet:cheer'));
       setResult(res); setPhase('result'); refreshShell();
       if (auto) toast('时间到，已自动交卷', 'info');
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);

@@ -30,6 +30,7 @@ export default function GrammarDetailPage() {
     setBusy(true);
     try {
       const res = await apiPost(`/api/grammar/${id}/submit`, { answers: mod.quiz.map((_: any, i: number) => answers[i] ?? ''), durationMs: 0 });
+      if (res.total && res.score / res.total >= 0.6) window.dispatchEvent(new CustomEvent('pet:cheer'));
       setResult(res);
       setMod((m: any) => ({ ...m, progress: { ...(m.progress || {}), mastery: res.mastery, attempts: (m.progress?.attempts || 0) + 1, lastScore: res.score, lastTotal: res.total } }));
       if (res.score === res.total) toast('全对！这个模块可以打勾了', 'success'); else toast(`答对 ${res.score}/${res.total}，看解析把错因写下来`, 'info');

@@ -119,6 +119,7 @@ export default function SentencesPage() {
     setBusy(true);
     try {
       const res = await apiPost(`/api/sentences/${current.id}/attempt`, { mode, accuracy: acc, wpm, durationMs });
+      if (res.accuracy >= 85) window.dispatchEvent(new CustomEvent('pet:cheer'));
       setResult({ ...res, target: current.en, userText, durationMs, mode });
       if (res.accuracy >= 90) toast('几乎完美，表达很稳！', 'success');
       refreshShell();

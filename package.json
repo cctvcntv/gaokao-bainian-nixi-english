@@ -1,6 +1,6 @@
 {
   "name": "gaokao-100-english",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "description": "百日逆袭 · 高考英语：图景记词、FSRS 遗忘曲线、精读与句子主动输出",
@@ -13,8 +13,9 @@
     "test:auth": "node --no-warnings scripts/auth-test.mjs",
     "test:games": "node --no-warnings scripts/games-test.mjs",
     "test:listen": "node --no-warnings scripts/listen-test.mjs",
+    "test:pet": "node --no-warnings scripts/pet-test.mjs",
     "test:ai": "node --no-warnings scripts/ai-test.mjs",
-    "test": "node --no-warnings scripts/smoke.mjs && node --no-warnings scripts/auth-test.mjs && node --no-warnings scripts/games-test.mjs && node --no-warnings scripts/listen-test.mjs && node --no-warnings scripts/ai-test.mjs"
+    "test": "node --no-warnings scripts/smoke.mjs && node --no-warnings scripts/auth-test.mjs && node --no-warnings scripts/games-test.mjs && node --no-warnings scripts/listen-test.mjs && node --no-warnings scripts/pet-test.mjs && node --no-warnings scripts/ai-test.mjs"
   },
   "dependencies": {
     "express": "^4.21.2",
