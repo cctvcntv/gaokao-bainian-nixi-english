@@ -16,8 +16,9 @@ ok('登录', login.status === 200);
 await req('POST', '/api/reset', {});
 
 const overview0 = await req('GET', '/api/games');
-ok('游戏概览：8 款游戏 + 每日 XP 上限 60', overview0.status === 200 && overview0.data.games.length === 8 && overview0.data.totals.dailyXpCap === 60 && overview0.data.totals.plays === 0, overview0.data.games.map((g) => g.title).join(' / '));
-ok('8 款游戏 id 与名称齐全', ['tetris', 'sokoban', 'raiden', 'match3', 'iq250', 'watermelon', 'goose', 'farm'].every((id) => overview0.data.games.some((g) => g.id === id && g.title && g.desc && g.how)));
+ok('游戏概览：12 款游戏 + 每日 XP 上限 60', overview0.status === 200 && overview0.data.games.length === 12 && overview0.data.totals.dailyXpCap === 60 && overview0.data.totals.plays === 0, overview0.data.games.map((g) => g.title).join(' / '));
+ok('12 款游戏 id 与名称齐全', ['tetris', 'sokoban', 'raiden', 'match3', 'iq250', 'watermelon', 'goose', 'farm', 'jet', 'dash', 'clash', 'keep'].every((id) => overview0.data.games.some((g) => g.id === id && g.title && g.desc && g.how)));
+ok('游戏大厅同款 4 款（词海战机 / 单词疾跑 / 拼词拳王 / 单词堡垒）', ['jet', 'dash', 'clash', 'keep'].every((id) => { const g = overview0.data.games.find((x) => x.id === id); return g && ['听辨词形', '听写输出'].includes(g.skill) && g.subtitle && g.icon; }));
 
 const wp = await req('GET', '/api/games/wordpack?count=14');
 const words = wp.data.words || [];

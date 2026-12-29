@@ -12,10 +12,15 @@ import Iq250Game from '../games/Iq250Game';
 import WatermelonGame from '../games/WatermelonGame';
 import GooseGame from '../games/GooseGame';
 import FarmGame from '../games/FarmGame';
+import JetGame from '../games/JetGame';
+import DashGame from '../games/DashGame';
+import ClashGame from '../games/ClashGame';
+import KeepGame from '../games/KeepGame';
 
 const GAME_COMPONENTS: Record<string, any> = {
   tetris: TetrisGame, sokoban: SokobanGame, raiden: RaidenGame, match3: Match3Game,
   iq250: Iq250Game, watermelon: WatermelonGame, goose: GooseGame, farm: FarmGame,
+  jet: JetGame, dash: DashGame, clash: ClashGame, keep: KeepGame,
 };
 
 export default function GamePlayPage() {
@@ -134,7 +139,7 @@ export default function GamePlayPage() {
               <div>
                 <div className="gr-score-label">本局得分</div>
                 <div className="gr-score">{Math.round(result.score || 0)}</div>
-                <div className="small muted">词义配对 {result.correct}/{result.total}{result.total === 0 ? '（本局未触发词义题）' : ''} · 用时 {fmtClock(Math.round((result.durationMs || 0) / 1000))}</div>
+                <div className="small muted">答对 {result.correct}/{result.total}{result.total === 0 ? '（本局未触发检测题）' : ''} · 用时 {fmtClock(Math.round((result.durationMs || 0) / 1000))}</div>
               </div>
               <Ring value={result.total ? result.correct / result.total : 1} size={104} stroke={9} color="#ffb703" track="#eee7da">
                 <div><div className="ring-num" style={{ fontSize: 26 }}>{result.total ? `${Math.round((result.correct / result.total) * 100)}%` : '—'}</div><div className="ring-cap">词义正确率</div></div>

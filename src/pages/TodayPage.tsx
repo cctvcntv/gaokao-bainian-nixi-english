@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ResponsiveContainer, BarChart, Bar, XAxis, Tooltip, CartesianGrid, Cell } from 'recharts';
-import { ArrowRight, BookOpen, CheckCircle2, Clock3, Flame, RotateCcw, Sparkles, Target, Trophy, Zap, ChevronRight, Brain, PenLine, Library, Timer, Layers, Volume2, ArrowUpRight, Headphones } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Clock3, Flame, RotateCcw, Sparkles, Target, Trophy, Zap, ChevronRight, Brain, PenLine, Library, Timer, Layers, Volume2, ArrowUpRight, Headphones, Keyboard } from 'lucide-react';
 import { apiGet, greeting, todayLabel, speakText } from '../api';
 import { Loading, Ring, Bar as MiniBar, useToast } from '../components/ui';
 import WordArt from '../components/WordArt';
@@ -117,6 +117,10 @@ export default function TodayPage() {
         <button className="quick-action-card" onClick={() => nav('/listen')}>
           <span className="qa-icon" style={{ background: '#eef2ff', color: '#4f46e5' }}><Headphones size={19} /></span>
           <span><span className="qa-title">听说训练</span><span className="qa-sub">听力 · 跟读 · AI 语音陪练</span></span>
+        </button>
+        <button className="quick-action-card" onClick={() => nav('/spelling')}>
+          <span className="qa-icon" style={{ background: '#e8f1ff', color: '#2563eb' }}><Keyboard size={19} /></span>
+          <span><span className="qa-title">单词拼写</span><span className="qa-sub">听写 · 拼写 · 打字闯关</span></span>
         </button>
       </div>
 

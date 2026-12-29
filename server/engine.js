@@ -945,6 +945,7 @@ export function exportUserData(uid) {
     user: { username: user?.username, displayName: user?.display_name },
     prefs: getUserPrefs(uid),
     daily: db.prepare('SELECT * FROM daily WHERE user_id=? ORDER BY date').all(uid),
+    activity: db.prepare('SELECT * FROM activity WHERE user_id=? ORDER BY id').all(uid),
     wordMemory: getMemoryRows(uid),
     readingAttempts: db.prepare('SELECT * FROM reading_attempts WHERE user_id=? ORDER BY id').all(uid),
     sentenceAttempts: db.prepare('SELECT * FROM sentence_attempts WHERE user_id=? ORDER BY id').all(uid),

@@ -486,6 +486,17 @@ app.get('/api/speaking/items', wrap(async (req, res) => res.json(getSpeakingList
 app.post('/api/speaking/read', wrap(async (req, res) => res.json(submitSpeakingRead(req.uid, req.body || {}))));
 app.post('/api/speaking/roleplay/complete', wrap(async (req, res) => res.json(completeRoleplay(req.uid, { scenario: req.body?.scenario, durationMs: Number(req.body?.durationMs) || 0 }))));
 
+/* ---------------- 单词拼写：只记录练习活动，不改写遗忘曲线 ---------------- */
+app.post('/api/spelling/result', wrap(async (req, res) => {
+  const correct = Math.max(0, Math.min(999, Math.round(Number(req.body?.correct) || 0)));
+  const total = Math.max(correct, Math.min(999, Math.round(Number(req.body?.total) || 0)));
+  const durationMs = Math.max(0, Math.min(3600000, Math.round(Number(req.body?.durationMs) || 0)));
+  const words = Array.isArray(req.body?.words) ? [...new Set(req.body.words.map((x) => String(x || '').toLowerCase().trim().slice(0, 40)).filter(Boolean))].slice(0, 40) : [];
+  const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+  logActivity(req.uid, { kind: 'spelling', ref: 'drill', correct: total > 0 && accuracy >= 60, durationMs });
+  res.json({ ok: true, correct, total, accuracy, words });
+}));
+
 /* ---------------- 放松一下：单词益智游戏 ---------------- */
 app.get('/api/games/meta', (req, res) => res.json({ games: GAME_META }));
 app.get('/api/games/wordpack', wrap(async (req, res) => { res.json(getGameWordPack(req.uid, Number(req.query.count) || 12)); }));

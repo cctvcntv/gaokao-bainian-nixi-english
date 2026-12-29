@@ -3,13 +3,14 @@ import { Routes, Route, NavLink, useLocation, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './auth';
 import LoginPage from './pages/LoginPage';
 import {
-  Home, BookOpen, Brain, CalendarCheck, Flag, Library, PenLine, Layers, Timer, BarChart3, Settings, Flame, GraduationCap, User, Eye, Compass, Sparkles, Gamepad2, Headphones,
+  Home, BookOpen, Brain, CalendarCheck, Flag, Library, PenLine, Layers, Timer, BarChart3, Settings, Flame, GraduationCap, User, Eye, Compass, Sparkles, Gamepad2, Headphones, Keyboard,
 } from 'lucide-react';
 import { apiGet } from './api';
 import { ToastProvider } from './components/ui';
 import LicenseRequiredModal from './components/LicenseRequiredModal';
 import PetDock from './components/PetDock';
 import ListenSpeakPage from './pages/ListenSpeakPage';
+import SpellingPage from './pages/SpellingPage';
 import TutorPage from './pages/TutorPage';
 import RelaxPage from './pages/RelaxPage';
 import GamePlayPage from './pages/GamePlayPage';
@@ -38,6 +39,7 @@ const NAV_LEARN = [
   { to: '/campaign', label: '百日作战', icon: Flag },
 ];
 const NAV_INPUT = [
+  { to: '/spelling', label: '单词拼写', icon: Keyboard },
   { to: '/reading', label: '精读训练', icon: BookOpen },
   { to: '/listen', label: '听说训练', icon: Headphones },
   { to: '/sentences', label: '句子工坊', icon: PenLine },
@@ -178,6 +180,7 @@ function Gated() {
         <Route path="/words" element={<WordsPage />} />
         <Route path="/words/:id" element={<WordDetailPage />} />
         <Route path="/study" element={<StudyPage />} />
+        <Route path="/spelling" element={<SpellingPage />} />
         <Route path="/memory" element={<MemoryPage />} />
         <Route path="/plan" element={<PlanPage />} />
         <Route path="/campaign" element={<CampaignPage />} />

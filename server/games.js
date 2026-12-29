@@ -14,6 +14,10 @@ export const GAME_META = [
   { id: 'watermelon', title: '合成大西瓜', subtitle: '单词合成', icon: 'circle', tone: 'green', minutes: 6, skill: '词形复现', desc: '把单词果实投进容器，两个同级相遇合成下一级单词，直到合成最大果实；超过警戒线即结束。', how: '← → 移动落点，空格 / 点击投放；手机点下方按钮投放。每合成 3 次触发一次词义配对。' },
   { id: 'goose', title: '抓大鹅', subtitle: '词义抓捕', icon: 'bird', tone: 'orange', minutes: 4, skill: '限时辨认', desc: '60 秒内按中文提示，在鹅群中抓出叼着对应英文单词的大鹅；连续抓对叠加连击，抓错掉一颗心。', how: '点击大鹅；每 2.6 秒鹅群会换位。3 颗心用完或时间到即结算。' },
   { id: 'farm', title: '我的农场', subtitle: '种词得果', icon: 'sprout', tone: 'lime', minutes: 5, skill: '持续复现', desc: '播种、浇水、等待成熟、收获金币；每种作物绑定一个单词，收获前通过词义检测可得额外金币，农场进度自动保存。', how: '点击空地选种子 → 等待成熟（可浇水加速）→ 收获并完成词义检测；金币可扩建土地。' },
+  { id: 'jet', title: '词海战机', subtitle: '听音击落', icon: 'plane', tone: 'cyan', minutes: 4, skill: '听辨词形', desc: '太空纵版射击：听到目标单词后，击落写着对应英文的敌机；字母拼写模式则按顺序击落字母敌机，拼出完整单词。', how: '点击敌机，或按 1–4 选择；← → / A D 或鼠标移动战机；每局 3 颗护盾，答错扣 1 颗。' },
+  { id: 'dash', title: '单词疾跑', subtitle: '换道冲门', icon: 'zap', tone: 'green', minutes: 4, skill: '听辨词形', desc: '公路竞速：听到目标单词后，驾驶赛车冲进写着对应英文的单词门；字母拼写模式则依次穿过写着正确字母的门。', how: '← → / A D 切换车道，也可点击车道；每局 3 格护盾，撞错门扣 1 格。' },
+  { id: 'clash', title: '拼词拳王', subtitle: '听音格挡再拼写', icon: 'swords', tone: 'orange', minutes: 5, skill: '听写输出', desc: '拳击擂台：对手出拳时先听发音选出正确单词完成格挡，再拼写出完整单词打出反击；挑战赛限时扣体力，练习赛不限时不扣体力。', how: '听音三选一格挡（点击或按 1–3）→ 输入完整拼写（支持键盘与屏幕键盘）→ 命中对手。' },
+  { id: 'keep', title: '单词堡垒', subtitle: '守城听音再拼写', icon: 'shield', tone: 'violet', minutes: 5, skill: '听写输出', desc: '城堡守卫战：三只小怪举着单词牌逼近城门，听发音击退写着正确单词的那只，再拼写出来触发炮塔轰击；守城挑战有 5 颗爱心，守城练习不限时不扣爱心。', how: '听音后点击或按 1–3 选择小怪 → 按顺序输入单词拼写（拼完自动判定）→ 答错扣爱心并换下一波。' },
 ];
 export const GAME_MAP = new Map(GAME_META.map((g) => [g.id, g]));
 const DAILY_GAME_XP_CAP = 60;

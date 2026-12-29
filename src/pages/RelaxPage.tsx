@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Gamepad2, Play, Clock3, Trophy, Sparkles, ArrowRight, Brain, Package, Rocket, Gem, LayoutGrid, Circle, Bird, Sprout, Info, Gamepad, History,
+  Gamepad2, Play, Clock3, Trophy, Sparkles, ArrowRight, Brain, Package, Rocket, Gem, LayoutGrid, Circle, Bird, Sprout, Info, Gamepad, History, Plane, Zap, Swords, Shield,
 } from 'lucide-react';
 import { apiGet } from '../api';
 import { Loading, PageHead, Badge, Bar } from '../components/ui';
 
-const ICONS: Record<string, any> = { blocks: LayoutGrid, package: Package, rocket: Rocket, gem: Gem, brain: Brain, circle: Circle, bird: Bird, sprout: Sprout };
+const ICONS: Record<string, any> = { blocks: LayoutGrid, package: Package, rocket: Rocket, gem: Gem, brain: Brain, circle: Circle, bird: Bird, sprout: Sprout, plane: Plane, zap: Zap, swords: Swords, shield: Shield };
 
 export default function RelaxPage() {
   const nav = useNavigate();
@@ -24,7 +24,7 @@ export default function RelaxPage() {
     <div className="relax-page">
       <PageHead
         title="放松一下"
-        sub="8 款完整可玩的单词益智游戏：每局 3–6 分钟，词包自动取自你当前最该复习 / 最该学的词。玩是入口，认词才是目的。"
+        sub="12 款完整可玩的单词益智游戏：经典益智 + 游戏大厅同款（词海战机 / 单词疾跑 / 拼词拳王 / 单词堡垒），每局 3–6 分钟，词包自动取自你当前最该复习 / 最该学的词。"
         actions={<button className="btn btn-primary" onClick={() => nav('/study?mode=mixed')}><Sparkles size={15} /> 学累了？先玩一局</button>}
       />
 
@@ -33,7 +33,7 @@ export default function RelaxPage() {
         <div className="relax-hero-left">
           <Badge tone="coral"><Gamepad2 size={12} /> 单词游乐场</Badge>
           <div className="relax-title">学累了，就换个方式<br />让单词再出现一次。</div>
-          <div className="relax-desc">俄罗斯方块、推箱子、雷电 2000、消消乐、英文脑筋急转弯、合成大西瓜、抓大鹅、我的农场——不用背整页词表，在消除、战斗、合成、种田里反复辨认词形与词义。</div>
+          <div className="relax-desc">俄罗斯方块、推箱子、雷电 2000、消消乐、英文脑筋急转弯、合成大西瓜、抓大鹅、我的农场，再加词海战机、单词疾跑、拼词拳王、单词堡垒——听音、拼写、格挡、守城，在游戏大厅同款玩法里反复辨认词形与词义。</div>
           <div className="hero-pills">
             <span className="hero-pill"><Sparkles size={13} /> 词包来自到期词 / 新词</span>
             <span className="hero-pill"><Clock3 size={13} /> 每局 3–6 分钟</span>
