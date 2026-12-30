@@ -16,6 +16,7 @@ interface RoundInfo { word: GameWord; options: { text: string; correct: boolean 
 
 const ROUNDS_LISTEN = 10;
 const ROUNDS_SPELL = 6;
+const BOSS_HP = 3;
 
 export default function JetGame({ pack, onFinish }: GameProps) {
   const [mode, setMode] = useState<GMode | null>(null);
@@ -26,6 +27,7 @@ export default function JetGame({ pack, onFinish }: GameProps) {
   const [spellProgress, setSpellProgress] = useState<{ typed: string; length: number; wrong: boolean } | null>(null);
   const [banner, setBanner] = useState('');
   const [result, setResult] = useState<any>(null);
+  const [boss, setBoss] = useState<{ hp: number; maxHp: number } | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const modeRef = useRef<GMode | null>(null);
@@ -40,6 +42,7 @@ export default function JetGame({ pack, onFinish }: GameProps) {
   const playerRef = useRef({ x: W / 2, targetX: W / 2, keys: new Set<string>() });
   const stateRef = useRef({ score: 0, combo: 0, hearts: MAX_HEARTS, correct: 0, total: 0, round: 0, totalRounds: 0 });
   const lockRef = useRef(false);
+  const bossRef = useRef({ active: false, hp: 0, maxHp: BOSS_HP });
   const touchedRef = useRef<string[]>([]);
   const timersRef = useRef<number[]>([]);
   const runKeyRef = useRef(0);
@@ -95,6 +98,10 @@ export default function JetGame({ pack, onFinish }: GameProps) {
   const startRound = useCallback((idx: number) => {
     const list = queueRef.current;
     if (idx >= list.length) { finishGame(); return; }
+    if (modeRef.current === 'listen' && idx >= ROUNDS_LISTEN && !bossRef.current.active) {
+      bossRef.current = { active: true, hp: BOSS_HP, maxHp: BOSS_HP };
+      setBoss({ hp: BOSS_HP, maxHp: BOSS_HP });
+    }
     idxRef.current = idx;
     const word = list[idx];
     roundRef.current = { word, options: [], typed: 0, hadError: false };
@@ -124,7 +131,10 @@ export default function JetGame({ pack, onFinish }: GameProps) {
     timersRef.current.forEach((t) => window.clearTimeout(t)); timersRef.current = [];
     modeRef.current = m; runKeyRef.current += 1; runKeyRef.current = Date.now();
     const totalRounds = m === 'listen' ? ROUNDS_LISTEN : ROUNDS_SPELL;
-    queueRef.current = shuffle(pack).slice(0, totalRounds);
+    const regular = shuffle(pack).slice(0, totalRounds);
+    queueRef.current = m === 'listen' ? [...regular, ...shuffle(pack).slice(0, BOSS_HP)] : regular;
+    bossRef.current = { active: false, hp: 0, maxHp: BOSS_HP };
+    setBoss(null);
     stateRef.current = { score: 0, combo: 0, hearts: MAX_HEARTS, correct: 0, total: 0, round: 0, totalRounds };
     enemiesRef.current = []; particlesRef.current = []; lasersRef.current = []; touchedRef.current = [];
     playerRef.current.x = W / 2; playerRef.current.targetX = W / 2;
@@ -158,8 +168,27 @@ export default function JetGame({ pack, onFinish }: GameProps) {
       if (modeRef.current === 'listen') {
         lockRef.current = true;
         if (!info.hadError) s.correct += 1;
-        syncHud(); flashBanner(`击落正确 +${bonus}${streakBonus ? ' · 5连击奖励' : ''}`, 750);
-        later(() => startRound(idxRef.current + 1), 520);
+        if (bossRef.current.active) {
+          const b = bossRef.current;
+          b.hp = Math.max(0, b.hp - 1);
+          if (b.hp <= 0) {
+            s.score += 300;
+            bossRef.current = { active: false, hp: 0, maxHp: BOSS_HP };
+            setBoss(null); syncHud();
+            audio.sfx('win');
+            flashBanner(`击毁词海母舰 +300${streakBonus ? ' · 5连击奖励' : ''}`, 1100);
+            later(() => finishGame(), 920);
+          } else {
+            s.score += 80;
+            setBoss({ hp: b.hp, maxHp: b.maxHp }); syncHud();
+            audio.sfx('hit', { vol: 0.8 });
+            flashBanner(`命中母舰 +${bonus + 80} · 剩余装甲 ${b.hp}/${b.maxHp}`, 850);
+            later(() => startRound(idxRef.current + 1), 560);
+          }
+        } else {
+          syncHud(); flashBanner(`击落正确 +${bonus}${streakBonus ? ' · 5连击奖励' : ''}`, 750);
+          later(() => startRound(idxRef.current + 1), 520);
+        }
       } else {
         const word = info.word; const ls = lettersOf(word.w);
         info.typed += 1;
@@ -294,6 +323,13 @@ export default function JetGame({ pack, onFinish }: GameProps) {
       return true;
     });
     ctx.globalAlpha = 1;
+
+    // 母舰阶段：顶部红色警戒光晕
+    if (bossRef.current.active) {
+      const warn = ctx.createLinearGradient(0, 0, 0, 120);
+      warn.addColorStop(0, 'rgba(239,68,68,.32)'); warn.addColorStop(1, 'rgba(239,68,68,0)');
+      ctx.fillStyle = warn; ctx.fillRect(0, 0, W, 120);
+    }
   }, phase === 'playing');
 
   /* 键盘事件 */
@@ -341,7 +377,7 @@ export default function JetGame({ pack, onFinish }: GameProps) {
             stats={[
               { label: '得分', value: hud.score },
               { label: '连击', value: `x${hud.combo}`, hot: hud.combo > 1 },
-              { label: '进度', value: `${Math.min(hud.round, hud.totalRounds)}/${hud.totalRounds}` },
+              boss ? { label: '母舰装甲', value: `${boss.hp}/${boss.maxHp}`, hot: true } : { label: '进度', value: `${Math.min(hud.round, hud.totalRounds)}/${hud.totalRounds}` },
               { label: '耗时', value: fmtClock(sec) },
             ]}
             right={<span className="wg-hearts" aria-label={`剩余护盾 ${hud.hearts}`}>{Array.from({ length: MAX_HEARTS }).map((_, i) => <Heart key={i} size={16} className={i < hud.hearts ? 'on' : 'off'} fill={i < hud.hearts ? '#fb7185' : 'none'} />)}</span>}
@@ -351,7 +387,9 @@ export default function JetGame({ pack, onFinish }: GameProps) {
         <div className="wg-target">
           <button className="wg-speak-btn" onClick={() => speakWord(prompt?.w || '')} title="再听一次（空格）"><Volume2 size={16} /></button>
           {mode === 'listen' ? (
-            <div className="wg-target-text">听发音，击落正确的单词 <span>（点击敌机 / 按 1–4）</span></div>
+            <div className="wg-target-text">
+              {boss ? '母舰来袭！听发音，击落正确单词削弱装甲' : '听发音，击落正确的单词'} <span>（点击敌机 / 按 1–4）</span>
+            </div>
           ) : (
             <div className="wg-target-text">
               <span className="wg-target-zh">{prompt?.zh}</span>
@@ -359,6 +397,13 @@ export default function JetGame({ pack, onFinish }: GameProps) {
             </div>
           )}
         </div>
+        {boss && (
+          <div className="wg-boss-bar" role="status" aria-label={`母舰装甲 ${boss.hp}/${boss.maxHp}`}>
+            <span className="wbb-name">👾 词海母舰</span>
+            <span className="wbb-hp">{Array.from({ length: boss.maxHp }).map((_, i) => <i key={i} className={i < boss.hp ? 'on' : 'off'} />)}</span>
+            <small>答对削弱装甲 · 击毁 +300 分</small>
+          </div>
+        )}
         {banner && <div className="wg-banner">{banner}</div>}
         {result && <div className="wg-over-line">本局结束 · 得分 {result.score} · 正在上报成绩…</div>}
       </div>

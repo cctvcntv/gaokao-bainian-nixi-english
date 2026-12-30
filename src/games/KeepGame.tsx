@@ -21,7 +21,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
   const [word, setWord] = useState<GameWord | null>(null);
   const [enemies, setEnemies] = useState<Enemy[]>([]);
   const [stage, setStage] = useState<Stage>('pick');
-  const [hud, setHud] = useState({ score: 0, combo: 0, hearts: MAX_HEARTS, correct: 0, total: 0 });
+  const [hud, setHud] = useState({ score: 0, combo: 0, hearts: MAX_HEARTS, correct: 0, total: 0, lv: 1 });
   const [banner, setBanner] = useState('');
   const [boom, setBoom] = useState(false);
   const [castleHit, setCastleHit] = useState(false);
@@ -29,7 +29,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
   const [marchKey, setMarchKey] = useState(0);
 
   const queueRef = useRef<GameWord[]>([]);
-  const stateRef = useRef({ score: 0, combo: 0, hearts: MAX_HEARTS, correct: 0, total: 0, wave: 0 });
+  const stateRef = useRef({ score: 0, combo: 0, hearts: MAX_HEARTS, correct: 0, total: 0, wave: 0, lv: 1 });
   const modeRef = useRef<GMode>('defend');
   const stageRef = useRef<Stage>('pick');
   const waveResolvedRef = useRef(false);
@@ -65,7 +65,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
     if (bannerTimer.current) window.clearTimeout(bannerTimer.current);
     bannerTimer.current = window.setTimeout(() => { if (aliveRef.current) setBanner(''); }, ms);
   };
-  const syncHud = () => { const s = stateRef.current; setHud({ score: s.score, combo: s.combo, hearts: s.hearts, correct: s.correct, total: s.total }); };
+  const syncHud = () => { const s = stateRef.current; setHud({ score: s.score, combo: s.combo, hearts: s.hearts, correct: s.correct, total: s.total, lv: s.lv }); };
   const setStageSafe = (s: Stage) => { stageRef.current = s; setStage(s); };
 
   const finishGame = useCallback((reason: 'win' | 'lose' | 'done') => {
@@ -124,7 +124,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
     timersRef.current.forEach((t) => window.clearTimeout(t)); timersRef.current = [];
     modeRef.current = m;
     queueRef.current = shuffle(pack).slice(0, TOTAL_WAVES[m]);
-    stateRef.current = { score: 0, combo: 0, hearts: MAX_HEARTS, correct: 0, total: 0, wave: 0 };
+    stateRef.current = { score: 0, combo: 0, hearts: MAX_HEARTS, correct: 0, total: 0, wave: 0, lv: 1 };
     touchedRef.current = []; finishedRef.current = false; waveResolvedRef.current = false;
     stageRef.current = 'pick'; startRef.current = Date.now();
     setMode(m); setBanner(''); setBoom(false); setCastleHit(false); setSec(0); setWave(0); setWord(null); setEnemies([]); setStage('pick');
@@ -173,12 +173,18 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
     spellDoneRef.current = true;
     const s = stateRef.current;
     s.total += 1; s.correct += 1; s.combo += 1;
-    const gain = 100 + Math.min(120, (s.combo - 1) * 15);
+    const nextLv = Math.min(3, 1 + Math.floor(s.correct / 3));
+    const lvUp = nextLv > s.lv;
+    if (lvUp) s.lv = nextLv;
+    const gain = Math.round((100 + Math.min(120, (s.combo - 1) * 15)) * (1 + 0.2 * (s.lv - 1)));
     s.score += gain;
+    const healed = modeRef.current === 'defend' && s.combo > 0 && s.combo % 5 === 0 && s.hearts < MAX_HEARTS;
+    if (healed) s.hearts += 1;
     syncHud();
     setBoom(true);
     audio.sfx('boom'); later(() => audio.sfx(s.combo > 1 ? 'combo' : 'coin', { combo: s.combo }), 120);
-    flashBanner(`炮塔轰击 +${gain}`, 1000);
+    if (lvUp) audio.sfx('shield');
+    flashBanner(`炮塔 Lv${s.lv} 轰击 +${gain}${lvUp ? ` · 升级 Lv${s.lv}（反击 +20%）` : ''}${healed ? ' · 5连击修复城墙 +1 爱心' : ''}`, 1100);
     setStageSafe('done');
     later(() => {
       if (s.wave >= queueRef.current.length) { finishGame('done'); return; }
@@ -218,7 +224,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
     <div className="wg-stage wg-keep">
       <div className="keep-wrap">
         <WgHud
-          left={<span className="wg-hud-brand">🏰 单词堡垒 · {isDefend ? '守城挑战' : '守城练习'}</span>}
+          left={<span className="wg-hud-brand">🏰 单词堡垒 · {isDefend ? '守城挑战' : '守城练习'} · 炮塔 Lv{hud.lv}</span>}
           stats={[
             { label: '得分', value: hud.score },
             { label: '连击', value: `x${hud.combo}`, hot: hud.combo > 1 },
@@ -261,6 +267,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
             <div className="kc-flag">⚑</div>
             <div className="kc-body">🏰</div>
             <div className="kc-cannon">{(stage === 'spell' || boom) ? '🧨' : '🛡️'}</div>
+            <div className={`kc-level lv${hud.lv}`}>炮塔 Lv{hud.lv}</div>
             <div className="kc-label">你的堡垒</div>
           </div>
         </div>
