@@ -9,6 +9,7 @@ const CROPS = [
   { id: 'carrot', name: '胡萝卜', glyph: '萝', cost: 4, growMs: 18000, reward: 14, color: '#f97316' },
   { id: 'berry', name: '草莓', glyph: '莓', cost: 6, growMs: 25000, reward: 22, color: '#f43f5e' },
   { id: 'sunflower', name: '向日葵', glyph: '葵', cost: 9, growMs: 34000, reward: 34, color: '#e0a12e' },
+  { id: 'corn', name: '玉米', glyph: '玉', cost: 13, growMs: 46000, reward: 48, color: '#f59e0b' },
 ] as const;
 type CropId = typeof CROPS[number]['id'];
 interface Plot { crop: CropId | null; plantedAt: number; readyAt: number; watered: boolean }

@@ -51,6 +51,7 @@ export default function RelaxPage() {
     const bestMax = Math.max(0, ...games.map((g: any) => Number(g.best) || 0));
     const accBest = Math.max(0, ...games.map((g: any) => (g.total > 0 ? g.correct / g.total : 0)));
     const allToday = challenges.every((c) => c.done >= c.goal);
+    const bestOf = (id: string) => Number(games.find((g: any) => g.id === id)?.best) || 0;
     return [
       { id: 'first', emoji: '🌟', name: '初来乍到', desc: '完成第一局游戏', ok: (totals.plays || 0) >= 1 },
       { id: 'collector', emoji: '🎠', name: '游乐场常客', desc: '玩过 6 款不同游戏', ok: played >= 6 },
@@ -58,6 +59,10 @@ export default function RelaxPage() {
       { id: 'score', emoji: '💯', name: '千分达人', desc: '任意游戏单局达到 1000 分', ok: bestMax >= 1000 },
       { id: 'aim', emoji: '🎯', name: '神射手', desc: '任意游戏最佳正确率 ≥ 80%', ok: accBest >= 0.8 && played > 0 },
       { id: 'daily', emoji: '📅', name: '今日全勤', desc: '完成全部今日挑战', ok: allToday && (totals.todayPlays || 0) > 0 },
+      { id: 'jet', emoji: '🛸', name: '母舰猎手', desc: '词海战机单局最佳 ≥ 1800 分', ok: bestOf('jet') >= 1800 },
+      { id: 'keep', emoji: '🏰', name: '炮塔大师', desc: '单词堡垒单局最佳 ≥ 1200 分', ok: bestOf('keep') >= 1200 },
+      { id: 'dash', emoji: '🏎️', name: '疾跑车神', desc: '单词疾跑单局最佳 ≥ 1200 分', ok: bestOf('dash') >= 1200 },
+      { id: 'clash', emoji: '🥊', name: '拳王克星', desc: '拼词拳王单局最佳 ≥ 900 分', ok: bestOf('clash') >= 900 },
     ];
   }, [games, totals, challenges]);
   const badgeCount = badges.filter((b) => b.ok).length;

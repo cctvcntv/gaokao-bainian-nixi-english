@@ -248,6 +248,9 @@
   .md-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .md-opt { padding: 10px 11px; font-size: 14px; }
 }
+.seed-grid { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }
+@media (max-width: 680px) { .seed-grid { grid-template-columns: repeat(2, 1fr); } }
+
 /* ---------------- v2.1 结算庆祝动画 ---------------- */
 .gr-celebrate { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
 .gr-cf { position: absolute; top: -16px; width: 8px; height: 14px; border-radius: 2px; opacity: .9; animation: grConfetti 2.6s linear infinite; }

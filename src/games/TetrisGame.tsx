@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play, RotateCcw, ChevronLeft, ChevronRight, ChevronDown, ChevronsDown, RotateCw, Volume2 } from 'lucide-react';
+import { Pause, Play, RotateCcw, ChevronLeft, ChevronRight, ChevronDown, ChevronsDown, RotateCw, Volume2, Layers } from 'lucide-react';
 import { WordQuizModal, type GameProps, type GameWord, formatNum } from './shared';
 import { audio } from '../audio';
 
@@ -24,7 +24,7 @@ function rotate(m: number[][]): number[][] {
 function emptyBoard() { return Array.from({ length: ROWS }, () => Array(COLS).fill(-1)); }
 function fresh() {
   return {
-    board: emptyBoard(), cur: null as any, next: null as any, score: 0, lines: 0, level: 1, pieces: 0,
+    board: emptyBoard(), cur: null as any, next: null as any, hold: null as any, holdUsed: false, score: 0, lines: 0, level: 1, pieces: 0,
     over: false, paused: false, acc: 0, last: 0, sinceQuiz: 0, clearedFlag: false,
     quizCorrect: 0, quizTotal: 0, seen: [] as string[],
   };
@@ -39,7 +39,7 @@ export default function TetrisGame({ pack, onFinish }: GameProps) {
   const packRef = useRef(pack); packRef.current = pack;
   const onFinishRef = useRef(onFinish); onFinishRef.current = onFinish;
   const [challenge, setChallenge] = useState<GameWord | null>(null);
-  const [hud, setHud] = useState<any>({ score: 0, lines: 0, level: 1, next: null, nextColor: 0, paused: false, over: false, correct: 0, total: 0, seen: 0 });
+  const [hud, setHud] = useState<any>({ score: 0, lines: 0, level: 1, next: null, nextColor: 0, hold: null, holdColor: 0, paused: false, over: false, correct: 0, total: 0, seen: 0 });
 
   useEffect(() => {
     const canvas = canvasRef.current; if (!canvas) return;
@@ -49,7 +49,7 @@ export default function TetrisGame({ pack, onFinish }: GameProps) {
     const start = Date.now(); let raf = 0; let wordIdx = Math.floor(Math.random() * Math.max(1, packRef.current.length));
     let alive = true;
 
-    const sync = () => setHud({ score: g.score, lines: g.lines, level: g.level, next: g.next?.shape || null, nextColor: g.next?.color || 0, paused: g.paused, over: g.over, correct: g.quizCorrect, total: g.quizTotal, seen: g.seen.length });
+    const sync = () => setHud({ score: g.score, lines: g.lines, level: g.level, next: g.next?.shape || null, nextColor: g.next?.color || 0, hold: g.hold?.shape || null, holdColor: g.hold?.color || 0, paused: g.paused, over: g.over, correct: g.quizCorrect, total: g.quizTotal, seen: g.seen.length });
     const rr = (x: number, y: number, w: number, h: number, r: number) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
     const collide = (shape: number[][], x: number, y: number) => {
       for (let j = 0; j < shape.length; j += 1) for (let i = 0; i < shape[j].length; i += 1) {
@@ -60,7 +60,8 @@ export default function TetrisGame({ pack, onFinish }: GameProps) {
       }
       return false;
     };
-    const newPiece = () => { const t = Math.floor(Math.random() * SHAPES.length); return { shape: SHAPES[t].map((r) => [...r]), color: t, x: Math.floor((COLS - SHAPES[t][0].length) / 2), y: 0 }; };
+    const pieceFrom = (color: number) => ({ shape: SHAPES[color].map((r) => [...r]), color, x: Math.floor((COLS - SHAPES[color][0].length) / 2), y: 0 });
+    const newPiece = () => pieceFrom(Math.floor(Math.random() * SHAPES.length));
     const drawCell = (x: number, y: number, colorIdx: number, alpha = 1, ghost = false) => {
       const px = x * CELL; const py = y * CELL;
       ctx.save(); ctx.globalAlpha = alpha;
@@ -108,9 +109,25 @@ export default function TetrisGame({ pack, onFinish }: GameProps) {
       challengeRef.current = true; g.paused = true; sync(); draw(); setChallenge(w);
     };
     const spawn = () => {
-      g.cur = g.next || newPiece(); g.next = newPiece();
+      g.cur = g.next || newPiece(); g.next = newPiece(); g.holdUsed = false;
       if (collide(g.cur.shape, g.cur.x, g.cur.y)) { endGame(); return; }
       sync();
+    };
+    const holdPiece = () => {
+      if (!g.cur || g.over || g.paused || challengeRef.current || g.holdUsed) return;
+      if (!g.hold) {
+        g.hold = { shape: g.cur.shape.map((r: number[]) => [...r]), color: g.cur.color };
+        g.cur = g.next || newPiece();
+        g.next = newPiece();
+      } else {
+        const held = g.hold;
+        g.hold = { shape: g.cur.shape.map((r: number[]) => [...r]), color: g.cur.color };
+        g.cur = pieceFrom(held.color);
+      }
+      g.holdUsed = true;
+      if (collide(g.cur.shape, g.cur.x, g.cur.y)) { endGame(); return; }
+      audio.sfx('flip', { vol: 0.6 });
+      sync(); draw();
     };
     const lock = () => {
       const { shape, x, y, color } = g.cur;
@@ -151,7 +168,7 @@ export default function TetrisGame({ pack, onFinish }: GameProps) {
       setChallenge(null); (start as any); audio.sfx('click'); spawn(); sync(); draw();
     };
     spawn(); sync(); draw();
-    actionsRef.current = { left: () => move(-1), right: () => move(1), down: softDrop, rotate: rot, hardDrop, togglePause, restart, sync };
+    actionsRef.current = { left: () => move(-1), right: () => move(1), down: softDrop, rotate: rot, hardDrop, hold: holdPiece, togglePause, restart, sync };
 
     let prev = 0;
     const loop = (t: number) => {
@@ -180,6 +197,7 @@ export default function TetrisGame({ pack, onFinish }: GameProps) {
       else if (k === 'ArrowDown') { g.acc = 0; softDrop(); }
       else if (k === 'ArrowUp') { if (!e.repeat) rot(); }
       else if (k === ' ') { if (!e.repeat) hardDrop(); }
+      else if (k === 'c' || k === 'C' || k === 'Shift') { if (!e.repeat) holdPiece(); }
       else if (k === 'p' || k === 'P') togglePause();
       else if (k === 'r' || k === 'R') restart();
     };
@@ -218,6 +236,12 @@ export default function TetrisGame({ pack, onFinish }: GameProps) {
             </div>
           </div>
           <div className="game-hud-card">
+            <span><Layers size={12} style={{ verticalAlign: -1 }} /> 暂存 (C / Shift)</span>
+            <div className="tetris-next">
+              {hud.hold ? hud.hold.map((row: number[], j: number) => row.map((v: number, i: number) => <i key={`${j}-${i}`} className={v ? 'on' : ''} style={{ background: v ? COLORS[hud.holdColor] : 'transparent' }} />)) : <small className="tiny muted">每块落地前可暂存一次</small>}
+            </div>
+          </div>
+          <div className="game-hud-card">
             <span>本局词义</span>
             <b style={{ fontSize: 21 }}>{hud.correct}/{hud.total}</b>
             <div className="tiny muted">遇到 {hud.seen} / {pack.length} 个词</div>
@@ -225,8 +249,9 @@ export default function TetrisGame({ pack, onFinish }: GameProps) {
           <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
             <button className="btn btn-soft btn-sm" onClick={() => act('togglePause')}><Pause size={14} /> {hud.paused ? '继续' : '暂停'}</button>
             <button className="btn btn-ghost btn-sm" onClick={() => act('restart')}><RotateCcw size={14} /> 重开</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => act('hold')}><Layers size={14} /> 暂存 (C)</button>
           </div>
-          <div className="tetris-tip tiny muted">每消行或每落 5 块触发词义题；答对 +150 分并随等级加成，答错只展示正确释义，不扣分。</div>
+          <div className="tetris-tip tiny muted">每消行或每落 5 块触发词义题；答对 +150 分并随等级加成，答错只展示正确释义，不扣分。键盘 C / Shift 可暂存方块（每块落地前一次）。</div>
         </div>
       </div>
       <div className="game-mobile-controls tetris-controls">
