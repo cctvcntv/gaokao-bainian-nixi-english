@@ -102,9 +102,15 @@ export function getGamesOverview(uid) {
   }));
   const used = todayGameXp(uid);
   const daily = getDaily(uid);
+  const today = todayStr();
+  const trow = db.prepare('SELECT COUNT(*) plays, COALESCE(SUM(correct),0) correct, COUNT(DISTINCT game_id) games FROM game_sessions WHERE user_id=? AND created_at>=? AND created_at<=?')
+    .get(uid, new Date(startOfDay(today)).toISOString(), new Date(endOfDay(today)).toISOString());
   return {
     games,
-    totals: { plays: rows.reduce((a, r) => a + r.plays, 0), wordsUnique: uniqueWords.size, todayGameXp: used, dailyXpCap: DAILY_GAME_XP_CAP, todayXp: daily.xp || 0, tracked: getWordCounts(uid).tracked },
+    totals: {
+      plays: rows.reduce((a, r) => a + r.plays, 0), wordsUnique: uniqueWords.size, todayGameXp: used, dailyXpCap: DAILY_GAME_XP_CAP, todayXp: daily.xp || 0, tracked: getWordCounts(uid).tracked,
+      todayPlays: Number(trow?.plays || 0), todayCorrect: Number(trow?.correct || 0), todayGames: Number(trow?.games || 0),
+    },
     recent,
   };
 }

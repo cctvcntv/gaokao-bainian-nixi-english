@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, Heart, Flame, Swords, Shield, Info } from 'lucide-react';
 import type { GameProps, GameWord } from './shared';
-import { ModePicker, SpellBox, WgHud, playTone, speakWord } from './wordGameKit';
-import { wordOptions } from './wordGameKit';
+import { audio } from '../audio';
+import { ModePicker, SpellBox, WgHud, speakWord, wordOptions } from './wordGameKit';
 import { fmtClock, shuffle } from '../api';
 
 type GMode = 'challenge' | 'practice';
@@ -99,7 +99,7 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
     startRef.current = Date.now();
     setMode(m); setBanner(''); setHit(''); setPicked(null); setSec(0); setRound(0); setWord(null); setOptions([]); setStage('block');
     setPhase('playing'); setRunKey((k) => k + 1); syncHud();
-    playTone(660, 0.09, 'triangle', 0.05);
+    audio.sfx('start');
     later(() => startRound(0), 120);
   };
 
@@ -118,11 +118,11 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
     setPicked(i);
     const s = stateRef.current;
     if (opts[i].correct) {
-      playTone(880, 0.08, 'sine', 0.06);
+      audio.sfx('shield'); audio.sfx('correct');
       flashBanner('格挡成功！接下来把单词拼出来反击', 1100);
       setStageSafe('spell');
     } else {
-      playTone(160, 0.16, 'square', 0.06);
+      audio.sfx('wrong'); audio.sfx('punch', { vol: 0.7 });
       if (!roundResolvedRef.current) { roundResolvedRef.current = true; s.total += 1; }
       s.combo = 0;
       setHit('player'); later(() => setHit(''), 420);
@@ -137,6 +137,7 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
   const onSpellWrong = () => {
     const s = stateRef.current;
     s.combo = 0;
+    audio.sfx('wrong', { vol: 0.8 });
     setHit('player'); later(() => setHit(''), 320);
     const dead = loseStamina(1);
     if (dead) return;
@@ -153,7 +154,7 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
     s.score += gain; s.oppHp = Math.max(0, s.oppHp - 1);
     syncHud();
     setHit('opp'); later(() => setHit(''), 480);
-    playTone(920, 0.09, 'sine', 0.06); later(() => playTone(1320, 0.12, 'sine', 0.05), 70);
+    audio.sfx('punch'); later(() => audio.sfx(s.combo > 1 ? 'combo' : 'correct', { combo: s.combo }), 80);
     flashBanner(`反击命中 +${gain}`, 850);
     setStageSafe('done');
     if (s.oppHp <= 0) { later(() => finishGame('win'), 760); return; }

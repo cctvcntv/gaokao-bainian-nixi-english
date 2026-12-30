@@ -133,7 +133,7 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
-      <div className="login-foot">百日逆袭 · 高考英语 v1.4 · 本地运行 · 数据存储在本机 data/app.db</div>
+      <div className="login-foot">百日逆袭 · 高考英语 v1.5 · 本地运行 · 数据存储在本机 data/app.db</div>
     </div>
   );
 }

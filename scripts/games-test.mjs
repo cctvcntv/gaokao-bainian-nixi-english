@@ -48,6 +48,7 @@ ok('游戏不改写遗忘曲线（w0 仍未学）', detail0.status === 200 && de
 const ov1 = await req('GET', '/api/games');
 const tetris = ov1.data.games.find((g) => g.id === 'tetris');
 ok('游戏统计回写（最佳成绩 / 次数 / 遇见词数）', ov1.data.totals.plays >= 3 && tetris.best === 1200 && tetris.plays === 1 && ov1.data.totals.wordsUnique >= 3, `plays=${ov1.data.totals.plays} words=${ov1.data.totals.wordsUnique}`);
+ok('今日挑战统计回写（今日局数 / 答对数 / 不同游戏数）', ov1.data.totals.todayPlays >= 3 && ov1.data.totals.todayCorrect >= 10 && ov1.data.totals.todayGames >= 3, `plays=${ov1.data.totals.todayPlays} correct=${ov1.data.totals.todayCorrect} games=${ov1.data.totals.todayGames}`);
 
 // 农场存档
 const farm0 = await req('GET', '/api/games/farm');

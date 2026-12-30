@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, CheckCircle2, XCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { speakText, shuffle } from '../api';
+import { audio } from '../audio';
 
 export interface GameWord {
   id: string; w: string; phonetic?: string; pos?: string; zh: string; zhShort: string;
@@ -82,6 +83,7 @@ export function WordQuizModal({ word, pack, title = '词义空投', hint = '选�
   const choose = (idx: number) => {
     if (picked !== null || doneRef.current) return;
     setPicked(idx);
+    audio.sfx(!!latest.current.options[idx]?.correct ? 'correct' : 'wrong');
     speakText(latest.current.word?.w || '');
     timerRef.current = setTimeout(() => finish(idx), 1500);
   };

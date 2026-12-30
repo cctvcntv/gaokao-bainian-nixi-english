@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, Heart } from 'lucide-react';
 import type { GameProps, GameWord } from './shared';
+import { audio } from '../audio';
 import { ModePicker, WgHud, lettersOf, letterOptions, playTone, speakWord, useElapsed, useRaf, wordOptions } from './wordGameKit';
 import { fmtClock, shuffle } from '../api';
 
@@ -113,7 +114,7 @@ export default function DashGame({ pack, onFinish }: GameProps) {
     setMode(m); setResult(null); setBanner(''); setSpellProgress(null);
     setPhase('playing'); setRunKey((k) => k + 1);
     window.setTimeout(() => { if (aliveRef.current) startRound(0); }, 120);
-    playTone(660, 0.09, 'triangle', 0.05);
+    audio.sfx('start');
   };
 
   /** 结算当前这一排门：以玩家所在车道为准 */
@@ -129,7 +130,7 @@ export default function DashGame({ pack, onFinish }: GameProps) {
       gate.flash = 'ok';
       s.combo += 1; const bonus = 100 + Math.min(100, (s.combo - 1) * 10); s.score += bonus;
       boom(gate.x, gate.y, '#4ade80', 18);
-      playTone(880, 0.08, 'sine', 0.06); playTone(1240, 0.1, 'sine', 0.05);
+      audio.sfx('correct'); audio.sfx(s.combo > 1 ? 'combo' : 'coin', { combo: s.combo });
       if (modeRef.current === 'listen') {
         if (!info.hadError) s.correct += 1;
         syncHud(); flashBanner(`冲门成功 +${bonus}`, 750);
@@ -155,7 +156,7 @@ export default function DashGame({ pack, onFinish }: GameProps) {
       info.hadError = true;
       s.combo = 0; s.hearts = Math.max(0, s.hearts - 1);
       boom(LANES[lane], 330, '#ff6b6b', 14);
-      playTone(170, 0.16, 'square', 0.06);
+      audio.sfx('wrong'); audio.sfx('hit', { vol: 0.6 });
       syncHud();
       if (s.hearts <= 0) { lockRef.current = true; flashBanner('护盾耗尽', 800); later(() => finishGame(), 600); return; }
       if (modeRef.current === 'listen') {

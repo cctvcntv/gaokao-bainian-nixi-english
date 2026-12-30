@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { shuffle, speakText } from '../api';
+import { audio } from '../audio';
 import type { GameWord } from './shared';
 
-/** 轻量 WebAudio 音效（浏览器禁止自动播放时静默降级） */
+/** 轻量 WebAudio 音效（浏览器禁止自动播放或用户静音时静默降级） */
 export function playTone(freq: number, dur = 0.09, type: OscillatorType = 'sine', gain = 0.06) {
+  if (!audio.getState().sfx) return;
   try {
     const AC: any = window.AudioContext || (window as any).webkitAudioContext;
     if (!AC) return;

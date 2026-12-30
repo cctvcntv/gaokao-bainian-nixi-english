@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, Heart } from 'lucide-react';
 import type { GameProps, GameWord } from './shared';
-import { ModePicker, WgHud, lettersOf, letterOptions, playTone, speakWord, useElapsed, useRaf, wordOptions } from './wordGameKit';
+import { audio } from '../audio';
+import { ModePicker, WgHud, lettersOf, letterOptions, speakWord, useElapsed, useRaf, wordOptions } from './wordGameKit';
 import { fmtClock, shuffle } from '../api';
 
 type GMode = 'listen' | 'spell';
@@ -130,7 +131,7 @@ export default function JetGame({ pack, onFinish }: GameProps) {
     lockRef.current = false; setBanner(''); setSpellProgress(null);
     setMode(m); setResult(null); setPhase('playing'); setRunKey((k) => k + 1);
     window.setTimeout(() => { if (aliveRef.current) startRound(0); }, 120);
-    playTone(660, 0.09, 'triangle', 0.05);
+    audio.sfx('start');
   };
 
   /* ---------------- 射击判定 ---------------- */
@@ -151,7 +152,8 @@ export default function JetGame({ pack, onFinish }: GameProps) {
       s.combo += 1;
       const bonus = 100 + Math.min(100, (s.combo - 1) * 10);
       s.score += bonus;
-      playTone(880, 0.09, 'sine', 0.06); playTone(1240, 0.1, 'sine', 0.05);
+      audio.sfx('laser'); audio.sfx(s.combo > 1 ? 'combo' : 'correct', { combo: s.combo });
+      audio.sfx('explode', { vol: 0.6 });
       if (modeRef.current === 'listen') {
         lockRef.current = true;
         if (!info.hadError) s.correct += 1;
@@ -177,7 +179,7 @@ export default function JetGame({ pack, onFinish }: GameProps) {
       info.hadError = true;
       s.combo = 0; s.hearts = Math.max(0, s.hearts - 1);
       spawnParticles(enemy.x, enemy.y, '#ff6b6b', 14);
-      playTone(170, 0.16, 'square', 0.06);
+      audio.sfx('wrong'); audio.sfx('hit', { vol: 0.6 });
       syncHud();
       if (s.hearts <= 0) {
         lockRef.current = true; flashBanner('护盾耗尽', 800);

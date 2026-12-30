@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, Heart, Shield, Info, Bomb } from 'lucide-react';
 import type { GameProps, GameWord } from './shared';
-import { ModePicker, SpellBox, WgHud, playTone, speakWord, wordOptions } from './wordGameKit';
+import { audio } from '../audio';
+import { ModePicker, SpellBox, WgHud, speakWord, wordOptions } from './wordGameKit';
 import { fmtClock, shuffle } from '../api';
 
 type GMode = 'defend' | 'idle';
@@ -106,7 +107,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
         waveResolvedRef.current = true;
         s.total += 1; s.combo = 0;
         setCastleHit(true);
-        playTone(140, 0.2, 'sawtooth', 0.06);
+        audio.sfx('wrong'); audio.sfx('hit', { vol: 0.7 });
         const dead = loseHeart();
         flashBanner(`城门被撞！正确单词是「${w.w}」`, 1200);
         if (dead) return;
@@ -125,7 +126,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
     stageRef.current = 'pick'; startRef.current = Date.now();
     setMode(m); setBanner(''); setBoom(false); setCastleHit(false); setSec(0); setWave(0); setWord(null); setEnemies([]); setStage('pick');
     setPhase('playing'); setRunKey((k) => k + 1); syncHud();
-    playTone(660, 0.09, 'triangle', 0.05);
+    audio.sfx('start');
     later(() => startWave(0), 140);
   };
 
@@ -136,12 +137,12 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
     waveResolvedRef.current = true;
     setEnemies((prev) => prev.map((e, idx) => ({ ...e, picked: idx === i })));
     if (target.correct) {
-      playTone(880, 0.08, 'sine', 0.06);
+      audio.sfx('correct');
       flashBanner('听音命中！再拼出单词发射炮塔', 1000);
       setStageSafe('spell');
     } else {
       s.total += 1; s.combo = 0;
-      playTone(160, 0.16, 'square', 0.06);
+      audio.sfx('wrong');
       const dead = loseHeart();
       flashBanner(`认错了！正确是「${w.w}」`, 1100);
       if (dead) return;
@@ -168,7 +169,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
     s.score += gain;
     syncHud();
     setBoom(true);
-    playTone(520, 0.08, 'sawtooth', 0.05); later(() => playTone(920, 0.14, 'sine', 0.07), 90);
+    audio.sfx('boom'); later(() => audio.sfx(s.combo > 1 ? 'combo' : 'coin', { combo: s.combo }), 120);
     flashBanner(`炮塔轰击 +${gain}`, 1000);
     setStageSafe('done');
     later(() => {
