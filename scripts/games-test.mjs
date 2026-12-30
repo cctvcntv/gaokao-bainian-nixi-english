@@ -60,6 +60,15 @@ ok('同一错词累计次数并按次数降序', m2?.count === 2 && m0?.count ==
 const exporters = await req('GET', '/api/export');
 ok('导出数据包含游戏错词本', Array.isArray(exporters.data.gameMistakes) && exporters.data.gameMistakes.some((x) => x.word_id === w2 && x.count === 2));
 
+// 错词特训（drill / review）
+const drill = await req('GET', '/api/games/mistakes/drill?count=10');
+ok('错词特训：错词按次数排序并带干扰词池', drill.status === 200 && drill.data.words?.length >= 2 && drill.data.words[0].id === w2 && drill.data.words[0].count === 2 && !!drill.data.words[0].zh && !!drill.data.words[0].phonetic && drill.data.pool?.length >= 6 && drill.data.pool.some((x) => x.id === w2), `words=${(drill.data.words || []).map((x) => `${x.id}(${x.count})`).join(',')} pool=${drill.data.pool?.length}`);
+const rev1 = await req('POST', '/api/games/mistakes/review', { right: [w2, w1], wrong: [words[3].id, 'not-a-word', w2], durationMs: 45000 });
+const rev2 = await req('POST', '/api/games/mistakes/review', { right: [w0], wrong: [], durationMs: 12000 });
+ok('错词特训结算：答对减少/消除、答错累加、非法词忽略', rev1.status === 200 && rev1.data.reduced === 1 && rev1.data.mastered === 0 && rev1.data.reinforced === 1 && rev1.data.remaining === 3 && rev2.status === 200 && rev2.data.mastered === 1 && rev2.data.remaining === 2, `r1=${JSON.stringify({ reduced: rev1.data.reduced, reinforced: rev1.data.reinforced, remaining: rev1.data.remaining })} r2=${JSON.stringify({ mastered: rev2.data.mastered, remaining: rev2.data.remaining })}`);
+const ovR = await req('GET', '/api/games');
+ok('错词特训结果回写错词本', !ovR.data.mistakes.some((x) => x.id === w0) && ovR.data.mistakes.find((x) => x.id === w2)?.count === 1 && ovR.data.mistakes.some((x) => x.id === words[3].id), ovR.data.mistakes.map((x) => `${x.id}(${x.count})`).join(','));
+
 // 本周同机榜
 ok('本周同机榜结构与当前用户标记', Array.isArray(ovM.data.weeklyBoard) && ovM.data.weeklyBoard.length >= 1 && ovM.data.weeklyBoard[0].name && ovM.data.weeklyBoard[0].isMe === true && ovM.data.myWeek?.rank === 1 && ovM.data.weeklyBoard[0].scoreSum >= 1600, JSON.stringify(ovM.data.weeklyBoard[0]));
 

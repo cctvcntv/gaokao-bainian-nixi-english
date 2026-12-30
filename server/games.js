@@ -148,6 +148,54 @@ export function clearGameMistakes(uid) {
   return { ok: true };
 }
 
+function mistakeWordRow(row) {
+  const data = CORE_MAP.get(row.word_id) || WORD_MAP.get(row.word_id);
+  if (!data) return null;
+  return { id: row.word_id, w: data.w, phonetic: data.phonetic || '', pos: data.pos || '', zh: data.zh || '', zhShort: shortZh(data.zh), count: Number(row.count) || 0, lastAt: row.last_at || null };
+}
+
+/** 错词特训：返回错词题目（按错误次数降序）+ 干扰项词池 */
+export function getMistakeDrill(uid, count = 10) {
+  const n = Math.max(1, Math.min(15, Math.round(Number(count) || 10)));
+  const rows = db.prepare('SELECT word_id, count, last_at FROM game_mistakes WHERE user_id=? ORDER BY count DESC, last_at DESC LIMIT ?').all(uid, n);
+  const words = rows.map(mistakeWordRow).filter(Boolean);
+  const pool = [...words];
+  if (pool.length < 6) {
+    for (const w of getGameWordPack(uid, 10).words) {
+      if (pool.length >= 8) break;
+      if (!pool.some((x) => x.id === w.id)) pool.push(w);
+    }
+  }
+  return { words, pool, mistakeCount: words.length, generatedAt: new Date().toISOString() };
+}
+
+/** 错词特训结算：答对减少错误次数（减到 0 移出错词本），答错累加错误次数 */
+export function reviewMistakes(uid, body = {}) {
+  const clean = (arr) => (Array.isArray(arr)
+    ? [...new Set(arr.map((x) => String(x || '').toLowerCase().trim()).filter((id) => id && (CORE_MAP.has(id) || WORD_MAP.has(id))))].slice(0, 30)
+    : []);
+  const right = clean(body.right);
+  const wrong = clean(body.wrong).filter((id) => !right.includes(id));
+  const nowIso = new Date().toISOString();
+  let mastered = 0; let reduced = 0;
+  for (const wid of right) {
+    const row = db.prepare('SELECT count FROM game_mistakes WHERE user_id=? AND word_id=?').get(uid, wid);
+    if (!row) continue;
+    const next = Math.max(0, Number(row.count || 0) - 1);
+    if (next <= 0) { db.prepare('DELETE FROM game_mistakes WHERE user_id=? AND word_id=?').run(uid, wid); mastered += 1; }
+    else { db.prepare('UPDATE game_mistakes SET count=?, last_at=? WHERE user_id=? AND word_id=?').run(next, nowIso, uid, wid); reduced += 1; }
+  }
+  for (const wid of wrong) {
+    db.prepare('INSERT INTO game_mistakes(user_id,word_id,count,last_at) VALUES(?,?,1,?) ON CONFLICT(user_id,word_id) DO UPDATE SET count=count+1, last_at=excluded.last_at').run(uid, wid, nowIso);
+  }
+  const durationMs = Math.max(0, Math.min(1800000, Math.round(Number(body.durationMs) || 0)));
+  if (right.length || wrong.length) {
+    logActivity(uid, { kind: 'game', ref: 'mistake-drill', correct: right.length >= wrong.length, durationMs });
+  }
+  const left = Number(db.prepare('SELECT COUNT(*) c FROM game_mistakes WHERE user_id=?').get(uid)?.c || 0);
+  return { ok: true, mastered, reduced, reinforced: wrong.length, remaining: left, reviewedAt: nowIso };
+}
+
 /* ---------------- 农场存档（每用户一份） ---------------- */
 export function getFarmState(uid) {
   const row = db.prepare('SELECT state_json, updated_at FROM game_saves WHERE user_id=? AND game_id=?').get(uid, 'farm');

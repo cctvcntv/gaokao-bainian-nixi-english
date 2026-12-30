@@ -14,6 +14,7 @@ import SpellingPage from './pages/SpellingPage';
 import TutorPage from './pages/TutorPage';
 import RelaxPage from './pages/RelaxPage';
 import GamePlayPage from './pages/GamePlayPage';
+import MistakeDrillPage from './pages/MistakeDrillPage';
 import TodayPage from './pages/TodayPage';
 import WordsPage from './pages/WordsPage';
 import WordDetailPage from './pages/WordDetailPage';
@@ -195,6 +196,7 @@ function Gated() {
         <Route path="/tutor" element={<TutorPage />} />
         <Route path="/relax" element={<RelaxPage />} />
         <Route path="/relax/:gameId" element={<GamePlayPage />} />
+        <Route path="/mistake-drill" element={<MistakeDrillPage />} />
         <Route path="/report" element={<ReportPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/login" element={<Navigate to="/" replace />} />

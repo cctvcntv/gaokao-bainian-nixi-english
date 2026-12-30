@@ -231,10 +231,16 @@ export default function RelaxPage() {
         <div className="card relax-mistakes">
           <div className="card-title between">
             <span className="row" style={{ gap: 7, alignItems: 'center' }}><BookMarked size={17} /> 游戏错词本 <span className="small muted" style={{ fontWeight: 400 }}>· 各游戏答错的词会自动收集</span></span>
-            {mistakes.length > 0 && (
-              <button className="btn btn-ghost btn-sm" onClick={clearMistakes} disabled={clearing}><Trash2 size={13} /> {clearing ? '清空中…' : '清空'}</button>
-            )}
+            <span className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+              {mistakes.length > 0 && (
+                <button className="btn btn-primary btn-sm" onClick={() => { audio.unlock(); audio.sfx('click'); nav('/mistake-drill'); }}><Sparkles size={13} /> 错词特训</button>
+              )}
+              {mistakes.length > 0 && (
+                <button className="btn btn-ghost btn-sm" onClick={clearMistakes} disabled={clearing}><Trash2 size={13} /> {clearing ? '清空中…' : '清空'}</button>
+              )}
+            </span>
           </div>
+          {mistakes.length > 0 && <div className="tiny muted mt-1">答错的词可点「错词特训」集中复看：答对减少错误次数并逐步移出错词本。</div>}
           {mistakes.length === 0 ? (
             <div className="small muted mt-2">还没有错词。玩游戏时听错、认错或拼错的单词会记到这里，按错误次数排序，方便集中复看与朗读。</div>
           ) : (
