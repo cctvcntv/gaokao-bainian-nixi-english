@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Undo2, RotateCcw, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Trophy, Footprints } from 'lucide-react';
 import { WordQuizModal, type GameProps, type GameWord } from './shared';
+import { audio } from '../audio';
 
 const LEVELS = [
   { name: '热身 · 2 对', tip: '把中文箱子推到匹配的英文点上', rows: ['#######', '#..T..#', '#.....#', '#.B@B.#', '#.....#', '#..T..#', '#######'] },
@@ -66,6 +67,7 @@ export default function SokobanGame({ pack, onFinish }: GameProps) {
     pendingAdvance.current = true;
     const quizWord = lv.targets[Math.floor(Math.random() * lv.targets.length)]?.word || packRef.current[0];
     setFlash('全部配对成功！');
+    audio.sfx('correct');
     setChallenge(quizWord || null);
   };
 
@@ -81,6 +83,9 @@ export default function SokobanGame({ pack, onFinish }: GameProps) {
       if (lv.walls.has(key(bx, by)) || bx < 0 || by < 0 || bx >= lv.w || by >= lv.h) return;
       if (cur.boxes.some((b: any, i: number) => i !== bi && b.x === bx && b.y === by)) return;
       boxes = cur.boxes.map((b: any, i: number) => (i === bi ? { ...b, x: bx, y: by } : b));
+      audio.sfx('flip', { vol: 0.7 });
+    } else {
+      audio.sfx('tick', { vol: 0.45 });
     }
     const prev = { player: { ...cur.player }, boxes: cur.boxes.map((b: any) => ({ ...b })) };
     const nh = [...histRef.current.slice(-80), prev]; histRef.current = nh; setHistory(nh);
@@ -97,10 +102,10 @@ export default function SokobanGame({ pack, onFinish }: GameProps) {
     const prev = h[h.length - 1];
     histRef.current = h.slice(0, -1); setHistory(histRef.current.slice());
     const next = { player: { ...prev.player }, boxes: prev.boxes.map((b: any) => ({ ...b })) };
-    stRef.current = next; setSt(next); movesRef.current += 1; setMoves(movesRef.current); setFlash('');
+    stRef.current = next; setSt(next); movesRef.current += 1; setMoves(movesRef.current); setFlash(''); audio.sfx('click', { vol: 0.5 });
   };
 
-  const resetLevel = () => { if (challenge) return; loadLevel(levelRef.current); };
+  const resetLevel = () => { if (challenge) return; loadLevel(levelRef.current); audio.sfx('click'); };
 
   const actionsRef = useRef<any>({});
   actionsRef.current = { move, undo, resetLevel };

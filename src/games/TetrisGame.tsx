@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, ChevronLeft, ChevronRight, ChevronDown, ChevronsDown, RotateCw, Volume2 } from 'lucide-react';
 import { WordQuizModal, type GameProps, type GameWord, formatNum } from './shared';
+import { audio } from '../audio';
 
 const COLS = 10; const ROWS = 20; const CELL = 30;
 const SHAPES: number[][][] = [
@@ -94,7 +95,7 @@ export default function TetrisGame({ pack, onFinish }: GameProps) {
       }
     };
     const endGame = () => {
-      if (finishSent.current) return; finishSent.current = true; g.over = true; g.paused = true; sync(); draw();
+      if (finishSent.current) return; finishSent.current = true; g.over = true; g.paused = true; audio.sfx('lose'); sync(); draw();
       setTimeout(() => onFinishRef.current({ score: Math.round(g.score), correct: g.quizCorrect, total: g.quizTotal, words: [...g.seen], durationMs: Date.now() - start }), 450);
     };
     const pickWord = () => {
@@ -121,32 +122,33 @@ export default function TetrisGame({ pack, onFinish }: GameProps) {
       if (cleared > 0) {
         g.lines += cleared; g.level = Math.floor(g.lines / 10) + 1;
         g.score += [0, 100, 300, 500, 800][Math.min(4, cleared)] * g.level;
+        audio.sfx(cleared >= 2 ? 'combo' : 'coin', { combo: cleared });
       }
       g.pieces += 1; g.sinceQuiz += 1; g.cur = null;
       spawn();
       if (g.over) return;
       if (cleared > 0 || g.sinceQuiz >= 5) { g.sinceQuiz = 0; triggerQuiz(); }
     };
-    const move = (dx: number) => { if (!g.cur || g.over || g.paused) return; if (!collide(g.cur.shape, g.cur.x + dx, g.cur.y)) { g.cur.x += dx; draw(); } };
+    const move = (dx: number) => { if (!g.cur || g.over || g.paused) return; if (!collide(g.cur.shape, g.cur.x + dx, g.cur.y)) { g.cur.x += dx; audio.sfx('tick', { vol: 0.3 }); draw(); } };
     const softDrop = () => {
       if (!g.cur || g.over || g.paused) return;
-      if (!collide(g.cur.shape, g.cur.x, g.cur.y + 1)) { g.cur.y += 1; g.score += 1; } else lock();
+      if (!collide(g.cur.shape, g.cur.x, g.cur.y + 1)) { g.cur.y += 1; g.score += 1; audio.sfx('tick', { vol: 0.25 }); } else lock();
       sync(); draw();
     };
     const rot = () => {
       if (!g.cur || g.over || g.paused) return;
       const ns = rotate(g.cur.shape);
-      for (const k of [0, -1, 1, -2, 2]) { if (!collide(ns, g.cur.x + k, g.cur.y)) { g.cur.shape = ns; g.cur.x += k; draw(); return; } }
+      for (const k of [0, -1, 1, -2, 2]) { if (!collide(ns, g.cur.x + k, g.cur.y)) { g.cur.shape = ns; g.cur.x += k; audio.sfx('flip', { vol: 0.5 }); draw(); return; } }
     };
     const hardDrop = () => {
       if (!g.cur || g.over || g.paused) return;
       let d = 0; while (!collide(g.cur.shape, g.cur.x, g.cur.y + 1)) { g.cur.y += 1; d += 1; }
-      g.score += d * 2; lock(); sync(); draw();
+      g.score += d * 2; audio.sfx('explode', { vol: 0.3 }); lock(); sync(); draw();
     };
     const togglePause = () => { if (g.over || challengeRef.current) return; g.paused = !g.paused; sync(); draw(); };
     const restart = () => {
       const n = fresh(); Object.assign(g, n); g.last = 0; g.acc = 0; g.cur = null; g.next = null; challengeRef.current = false; finishSent.current = false;
-      setChallenge(null); (start as any); spawn(); sync(); draw();
+      setChallenge(null); (start as any); audio.sfx('click'); spawn(); sync(); draw();
     };
     spawn(); sync(); draw();
     actionsRef.current = { left: () => move(-1), right: () => move(1), down: softDrop, rotate: rot, hardDrop, togglePause, restart, sync };

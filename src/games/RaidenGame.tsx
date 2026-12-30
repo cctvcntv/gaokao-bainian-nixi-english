@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, Heart, Crosshair, Shield, Sparkles } from 'lucide-react';
 import { WordQuizModal, type GameProps, type GameWord, formatNum } from './shared';
+import { audio } from '../audio';
 
 const W = 420; const H = 620;
 
@@ -25,7 +26,7 @@ export default function RaidenGame({ pack, onFinish }: GameProps) {
 
     const spawnWord = () => { const p = packRef.current; const w = p[wordCursor % p.length]; wordCursor += 1; return w; };
     const fresh = () => ({
-      player: { x: W / 2, y: H - 74, hp: 3, maxHp: 3, inv: 1.2, fireCd: 0 }, bullets: [] as any[], eBullets: [] as any[], enemies: [] as any[], parts: [] as any[], boss: null as any,
+      player: { x: W / 2, y: H - 74, hp: 3, maxHp: 3, inv: 1.2, fireCd: 0 }, bullets: [] as any[], eBullets: [] as any[], enemies: [] as any[], drops: [] as any[], parts: [] as any[], boss: null as any,
       wave: 1, kills: 0, score: 0, spawnLeft: 0, spawnTimer: 0, waveGap: 1.2, bossPending: false, bossWarn: 0,
       elapsed: 0, over: false, paused: false, flash: 0, banner: '第 1 波', bannerT: 1.6,
       quizCorrect: 0, quizTotal: 0, seen: new Set<string>(),
@@ -39,7 +40,7 @@ export default function RaidenGame({ pack, onFinish }: GameProps) {
     const reset = () => {
       g = fresh(); for (const k of Object.keys(keys)) keys[k] = false;
       pointer.x = W / 2; pointer.y = H - 80; pointer.active = false; challengeRef.current = false; finishSent.current = false;
-      start = Date.now(); wordCursor = 0; setChallenge(null); beginWave(1); sync(true);
+      start = Date.now(); wordCursor = 0; setChallenge(null); audio.sfx('click'); beginWave(1); sync(true);
     };
     const beginWave = (n: number) => {
       g.wave = n; g.spawnLeft = 5 + n * 2; g.spawnTimer = 0.4; g.waveGap = 0; g.banner = `第 ${n} 波`; g.bannerT = 1.5;
@@ -58,6 +59,7 @@ export default function RaidenGame({ pack, onFinish }: GameProps) {
     };
     const spawnBoss = () => {
       g.boss = { x: W / 2, y: 126, hp: 42, maxHp: 42, t: 0, shootCd: 1.2, fanCd: 2.4, hit: 0 };
+      audio.sfx('start');
       g.banner = 'BOSS · 词盾母舰'; g.bannerT = 2.2; sync(true);
     };
     const finish = (won: boolean) => {
@@ -76,8 +78,8 @@ export default function RaidenGame({ pack, onFinish }: GameProps) {
       if (correct) {
         g.quizCorrect += 1; g.score += 320; g.eBullets = [];
         if (g.boss) {
-          g.boss.hp -= 6; g.boss.hit = 0.15;
-          if (g.boss.hp <= 0) { boom(g.boss.x, g.boss.y, '#ffcf7a', 42); boom(g.boss.x, g.boss.y, '#ff5b36', 28); g.score += 1200; g.boss = null; finish(true); }
+          g.boss.hp -= 6; g.boss.hit = 0.15; audio.sfx('hit', { vol: 0.6 });
+          if (g.boss.hp <= 0) { boom(g.boss.x, g.boss.y, '#ffcf7a', 42); boom(g.boss.x, g.boss.y, '#ff5b36', 28); audio.sfx('explode', { vol: 0.9 }); g.score += 1200; g.boss = null; finish(true); }
         } else {
           const n = g.enemies.length; g.enemies = []; g.kills += n; g.score += n * 40;
         }
@@ -89,12 +91,15 @@ export default function RaidenGame({ pack, onFinish }: GameProps) {
     const boom = (x: number, y: number, color: string, n = 12) => { for (let i = 0; i < n; i += 1) { const a = Math.random() * Math.PI * 2; const sp = 30 + Math.random() * 160; g.parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.35 + Math.random() * 0.35, max: 0.7, color, r: 1.5 + Math.random() * 2.5 }); } };
     const damageBoss = (dmg: number) => {
       if (!g.boss) return; g.boss.hp -= dmg; g.boss.hit = 0.12;
-      if (g.boss.hp <= 0) { boom(g.boss.x, g.boss.y, '#ffcf7a', 42); boom(g.boss.x, g.boss.y, '#ff5b36', 28); g.score += 1200; g.boss = null; finish(true); }
+      audio.sfx('hit', { vol: 0.3 });
+      if (g.boss.hp <= 0) { boom(g.boss.x, g.boss.y, '#ffcf7a', 42); boom(g.boss.x, g.boss.y, '#ff5b36', 28); audio.sfx('explode', { vol: 0.9 }); g.score += 1200; g.boss = null; finish(true); }
     };
     const killEnemy = (e: any, idx: number) => {
       g.enemies.splice(idx, 1); g.kills += 1; g.score += e.type === 'fighter' ? 130 : e.type === 'dart' ? 70 : 90;
       if (e.word?.id) g.seen.add(e.word.id);
       boom(e.x, e.y, e.type === 'fighter' ? '#a78bfa' : '#38bdf8', 12);
+      audio.sfx('explode', { vol: 0.45 });
+      if ((e.type === 'fighter' || Math.random() < 0.16) && g.drops.length < 2) g.drops.push({ x: e.x, y: e.y, vy: 92, t: 0 });
       if (!g.boss && g.kills > 0 && g.kills % 6 === 0) triggerQuiz();
     };
 
@@ -144,7 +149,18 @@ export default function RaidenGame({ pack, onFinish }: GameProps) {
           if (e.type === 'fighter') { const a = Math.atan2(p.y - e.y, p.x - e.x); g.eBullets.push({ x: e.x, y: e.y + 14, vx: Math.cos(a) * 165, vy: Math.sin(a) * 165, r: 5, c: '#fb7185' }); }
           else if (e.type === 'scout') g.eBullets.push({ x: e.x, y: e.y + 14, vx: 0, vy: 190, r: 4.5, c: '#f97316' });
         }
-        if (Math.hypot(e.x - p.x, e.y - p.y) < e.r + 14 && p.inv <= 0) { p.hp -= 1; p.inv = 1.3; boom(e.x, e.y, '#ff5b36', 14); g.enemies.splice(i, 1); if (p.hp <= 0) { finish(false); return; } }
+        if (Math.hypot(e.x - p.x, e.y - p.y) < e.r + 14 && p.inv <= 0) { p.hp -= 1; p.inv = 1.3; audio.sfx('hit'); boom(e.x, e.y, '#ff5b36', 14); g.enemies.splice(i, 1); if (p.hp <= 0) { finish(false); return; } }
+      }
+      // 补给道具（击落敌机掉落，拾取修复机体或加分）
+      for (let i = g.drops.length - 1; i >= 0; i -= 1) {
+        const d = g.drops[i]; d.t += dt; d.y += d.vy * dt;
+        if (d.y > H + 24) { g.drops.splice(i, 1); continue; }
+        if (Math.hypot(d.x - p.x, d.y - p.y) < 26) {
+          g.drops.splice(i, 1);
+          audio.sfx('shield');
+          if (p.hp < p.maxHp) { p.hp += 1; g.banner = '补给：机体修复 +1'; } else { g.score += 150; g.banner = '补给：满血转化 +150 分'; }
+          g.bannerT = 1.2;
+        }
       }
       // Boss 行为
       if (g.boss) {
@@ -158,7 +174,7 @@ export default function RaidenGame({ pack, onFinish }: GameProps) {
         const b = g.eBullets[i]; b.x += b.vx * dt; b.y += b.vy * dt;
         if (b.y > H + 20 || b.y < -20 || b.x < -20 || b.x > W + 20) { g.eBullets.splice(i, 1); continue; }
         if (p.inv <= 0 && Math.hypot(b.x - p.x, b.y - p.y) < b.r + 13) {
-          g.eBullets.splice(i, 1); p.hp -= 1; p.inv = 1.4; boom(p.x, p.y, '#ffcf7a', 16);
+          g.eBullets.splice(i, 1); p.hp -= 1; p.inv = 1.4; audio.sfx('hit'); boom(p.x, p.y, '#ffcf7a', 16);
           if (p.hp <= 0) { finish(false); return; }
         }
       }
@@ -226,6 +242,16 @@ export default function RaidenGame({ pack, onFinish }: GameProps) {
       }
       // 敌机
       for (const e of g.enemies) drawEnemy(e);
+      // 补给道具
+      for (const d of g.drops) {
+        const pulse = 1 + Math.sin(d.t * 6) * 0.12;
+        ctx.save(); ctx.translate(d.x, d.y); ctx.scale(pulse, pulse);
+        ctx.fillStyle = 'rgba(74,222,128,.22)'; ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#dcfce7'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 16px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('+', 0, 1);
+        ctx.restore();
+      }
       // 玩家子弹
       for (const b of g.bullets) { ctx.fillStyle = '#bae6fd'; ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 8; ctx.beginPath(); ctx.ellipse(b.x, b.y, b.r, b.r * 2.4, 0, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0; }
       // 敌方子弹
@@ -312,7 +338,7 @@ export default function RaidenGame({ pack, onFinish }: GameProps) {
           </div>
           <div className="game-hud-card">
             <span><Crosshair size={12} /> 操作</span>
-            <div className="raiden-rule">方向键 / WASD 移动，自动开火；手机按住并拖动屏幕即可移动。P 暂停，R 重开。击落 8 架后火力升级为三发。</div>
+            <div className="raiden-rule">方向键 / WASD 移动，自动开火；手机按住并拖动屏幕即可移动。P 暂停，R 重开。击落 8 架后火力升级为三发；击落精英敌机可能掉落绿色「+」补给，拾取修复 1 点机体（满血则 +150 分）。</div>
           </div>
           <div className="game-hud-card">
             <span>战场提示</span>

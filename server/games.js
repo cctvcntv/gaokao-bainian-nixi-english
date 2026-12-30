@@ -8,7 +8,7 @@ import {
 export const GAME_META = [
   { id: 'tetris', title: '俄罗斯方块', subtitle: '单词消行', icon: 'blocks', tone: 'indigo', minutes: 5, skill: '词义辨认', desc: '经典 10×20 方块：旋转、消行、加速升级；每消行或每落 5 块触发一次词义选择，答对加分。', how: '← → 移动，↑ 旋转，↓ 加速，空格 直落，P 暂停；手机用下方按键。' },
   { id: 'sokoban', title: '推箱子', subtitle: '词义配对', icon: 'package', tone: 'amber', minutes: 6, skill: '英汉配对', desc: '箱子写着中文释义，目标点写着英文单词；把每个箱子推到与它匹配的单词上，3 关递进。', how: '方向键 / WASD 移动，Z 撤销，R 重来；手机用方向按钮。推错位置不会过关，箱子可以互相挪动。' },
-  { id: 'raiden', title: '雷电2000', subtitle: '词弹突围', icon: 'rocket', tone: 'cyan', minutes: 6, skill: '快速辨认', desc: '纵版飞行射击：躲避弹幕、自动开火、四波敌机后迎战 Boss；每击落 6 架触发词汇空投，答对释放全屏清弹。', how: '方向键 / WASD 移动，自动开火，P 暂停；手机拖动屏幕移动。' },
+  { id: 'raiden', title: '雷电2000', subtitle: '词弹突围', icon: 'rocket', tone: 'cyan', minutes: 6, skill: '快速辨认', desc: '纵版飞行射击：躲避弹幕、自动开火、四波敌机后迎战 Boss；每击落 6 架触发词汇空投，答对释放全屏清弹；击落精英敌机可能掉落绿色「+」补给，拾取修复 1 点机体或 +150 分。', how: '方向键 / WASD 移动，自动开火，P 暂停；手机拖动屏幕移动；击落 8 架后升级三发火力。' },
   { id: 'match3', title: '开心消消乐', subtitle: '词力连锁', icon: 'gem', tone: 'pink', minutes: 5, skill: '词义巩固', desc: '8×8 三消：交换相邻方块，三连及以上消除并触发连锁掉落；每 4 步一次词义配对，答对加步数、加分。', how: '点击一个方块，再点相邻方块交换；无法三连会自动换回。' },
   { id: 'iq250', title: '智商贼高250', subtitle: '英文脑筋急转弯', icon: 'brain', tone: 'violet', minutes: 4, skill: '词义双关', desc: '10 道英文文字陷阱与逻辑题：考的不是生僻词，而是对一词多义、拼写与句子结构的敏感度。', how: '每题 15 秒，四选一；答完立即看中英解析，最后按正确率与速度给出“脑力评级”。' },
   { id: 'watermelon', title: '合成大西瓜', subtitle: '单词合成', icon: 'circle', tone: 'green', minutes: 6, skill: '词形复现', desc: '把单词果实投进容器，两个同级相遇合成下一级单词，直到合成最大果实；超过警戒线即结束。', how: '← → 移动落点，空格 / 点击投放；手机点下方按钮投放。每合成 3 次触发一次词义配对。' },

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, RotateCcw, ArrowLeft, ArrowRight, ArrowDown, Sparkles, Trophy } from 'lucide-react';
 import { WordQuizModal, type GameProps, type GameWord, formatNum } from './shared';
+import { audio } from '../audio';
 
 const W = 380; const H = 580; const WALL_L = 16; const WALL_R = W - 16; const FLOOR = H - 16; const DROP_Y = 56; const LINE_Y = 108;
 const R = [17, 23, 30, 38, 47, 58];
@@ -37,7 +38,7 @@ export default function WatermelonGame({ pack, onFinish }: GameProps) {
     const addFloat = (x: number, y: number, text: string) => { g.floats.push({ x, y, text, life: 1.1 }); };
     const flash = (t: string) => { flashText = t; flashT = 1.6; };
     const finish = () => {
-      if (finishSent.current) return; finishSent.current = true; g.over = true; g.paused = true; sync(true); draw();
+      if (finishSent.current) return; finishSent.current = true; g.over = true; g.paused = true; audio.sfx('lose'); sync(true); draw();
       setTimeout(() => onFinishRef.current({ score: Math.round(g.score), correct: g.quizCorrect, total: g.quizTotal, words: [...g.seen], durationMs: Date.now() - start }), 520);
     };
     const triggerQuiz = () => {
@@ -61,11 +62,13 @@ export default function WatermelonGame({ pack, onFinish }: GameProps) {
       g.merges += 1;
       if (nt > MAX_TIER) {
         g.score += 500; addFloat(wx, wy - 20, '最大果实爆裂 +500'); flash('两个最大果实合体，直接爆裂 +500！');
+        audio.sfx('explode', { vol: 0.8 });
         return null;
       }
       const nw = wordFor(nt); if (nw?.id) g.seen.add(nw.id);
       g.maxTier = Math.max(g.maxTier, nt);
       const gain = (nt + 1) * 30; g.score += gain;
+      audio.sfx(nt >= 3 ? 'combo' : 'coin', { combo: nt + 1 });
       addFloat(wx, wy - 18, `合成 ${nw.w} +${gain}`);
       if (nt >= 4) flash(`合成「${nw.w}」！${nw.w} · ${nw.zhShort}`);
       return { id: idSeq++, x: Math.max(WALL_L + R[nt], Math.min(WALL_R - R[nt], wx)), y: Math.min(FLOOR - R[nt], wy), vx: (a.vx + b.vx) * 0.45, vy: Math.min(-40, (a.vy + b.vy) * 0.35), tier: nt, r: R[nt], age: 0 };
@@ -120,11 +123,12 @@ export default function WatermelonGame({ pack, onFinish }: GameProps) {
       const now = performance.now(); if (g.over || g.paused || challengeRef.current || now < dropReadyAt) return;
       const tier = g.nextTier; const r = R[tier];
       g.bodies.push({ id: idSeq++, x: Math.max(WALL_L + r, Math.min(WALL_R - r, dropX)), y: DROP_Y, vx: (Math.random() - 0.5) * 12, vy: 30, tier, r, age: 0 });
+      audio.sfx('tick', { vol: 0.4 });
       g.drops += 1; g.nextTier = Math.floor(Math.random() * 3); dropReadyAt = now + 480; g._lastSync = 0; sync(true);
     };
     const reset = () => {
       g = fresh(); dropX = W / 2; dropReadyAt = 0; start = Date.now(); idSeq = 1; overTimer = 0; flashText = ''; flashT = 0;
-      challengeRef.current = false; finishSent.current = false; setChallenge(null); sync(true); draw();
+      challengeRef.current = false; finishSent.current = false; setChallenge(null); audio.sfx('click'); sync(true); draw();
     };
     const togglePause = () => { if (g.over || challengeRef.current) return; g.paused = !g.paused; g._lastSync = 0; sync(true); };
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { RotateCcw, Sparkles, Target, Footprints, Trophy } from 'lucide-react';
 import { WordQuizModal, type GameProps, type GameWord, formatNum } from './shared';
+import { audio } from '../audio';
 
 const N = 8; const TARGET = 1000; const START_MOVES = 20;
 const COLORS = ['#ff5b36', '#facc15', '#4ade80', '#38bdf8', '#a78bfa', '#f472b6'];
@@ -100,10 +101,10 @@ export default function Match3Game({ pack, onFinish }: GameProps) {
     const cur = gridRef.current;
     const swapped = [...cur]; [swapped[a], swapped[b]] = [swapped[b], swapped[a]];
     if (!findMatches(swapped).size) {
-      setSelected(null); setBusy(true); flashMsg('这样交换不能形成三连，已自动换回');
+      setSelected(null); setBusy(true); audio.sfx('wrong', { vol: 0.4 }); flashMsg('这样交换不能形成三连，已自动换回');
       const t = setTimeout(() => { setBusy(false); setSelected(b); }, 260); timers.current.push(t); return;
     }
-    setBusy(true); setSelected(null);
+    setBusy(true); setSelected(null); audio.sfx('flip', { vol: 0.5 });
     gridRef.current = swapped; setGrid(swapped);
     const t = setTimeout(() => {
       const res = resolve(swapped);
@@ -111,6 +112,7 @@ export default function Match3Game({ pack, onFinish }: GameProps) {
       scoreRef.current += res.gained; setScore(scoreRef.current);
       movesRef.current -= 1; setMoves(movesRef.current);
       usedRef.current += 1;
+      audio.sfx(res.chain >= 2 ? 'combo' : 'coin', { combo: res.chain });
       if (res.chain >= 2) flashMsg(`连锁 ×${res.chain}！+${res.gained} 分`);
       else if (!hasMove(swapped)) flashMsg('已无可消组合，自动洗牌');
       setHud((h) => ({ ...h, maxChain: Math.max(h.maxChain, res.chain) }));
@@ -124,11 +126,11 @@ export default function Match3Game({ pack, onFinish }: GameProps) {
 
   const clickTile = (idx: number) => {
     if (busy || challenge || overRef.current) return;
-    if (selected === null) { setSelected(idx); return; }
+    if (selected === null) { setSelected(idx); audio.sfx('tick', { vol: 0.4 }); return; }
     if (selected === idx) { setSelected(null); return; }
     const sr = Math.floor(selected / N); const sc = selected % N; const tr = Math.floor(idx / N); const tc = idx % N;
     if (Math.abs(sr - tr) + Math.abs(sc - tc) === 1) trySwap(selected, idx);
-    else setSelected(idx);
+    else { setSelected(idx); audio.sfx('tick', { vol: 0.4 }); }
   };
 
   const onQuizDone = (correct: boolean, w: GameWord) => {
@@ -150,7 +152,7 @@ export default function Match3Game({ pack, onFinish }: GameProps) {
     const g = makeBoard(); gridRef.current = g; setGrid(g); setSelected(null);
     scoreRef.current = 0; setScore(0); movesRef.current = START_MOVES; setMoves(START_MOVES); usedRef.current = 0;
     statsRef.current = { correct: 0, total: 0, seen: new Set() }; wordCursor.current = 0; setHud({ correct: 0, total: 0, seen: 0, maxChain: 0 });
-    setChallenge(null); setFlash(''); setBusy(false); startRef.current = Date.now();
+    setChallenge(null); setFlash(''); setBusy(false); startRef.current = Date.now(); audio.sfx('click');
   };
 
   return (

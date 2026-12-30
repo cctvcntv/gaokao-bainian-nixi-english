@@ -3,6 +3,7 @@ import { Brain, Play, Timer, CheckCircle2, XCircle, RotateCcw, ArrowRight, Spark
 import { speakText } from '../api';
 import type { GameProps } from './shared';
 import { formatNum } from './shared';
+import { audio } from '../audio';
 
 interface Opt { t: string; z: string }
 interface Q { q: string; zh: string; options: Opt[]; answer: number; explain: string; word: string }
@@ -57,6 +58,7 @@ export default function Iq250Game({ onFinish }: GameProps) {
   const begin = () => {
     setPhase('playing'); setQi(0); setSelected(null); setRevealed(false); setTimeLeft(TOTAL_SEC); setScore(0); setCorrect(0); setRecords([]); setFlash('');
     playedRef.current = 0; sentRef.current = false; startRef.current = Date.now();
+    audio.unlock(); audio.sfx('start');
   };
 
   const reveal = (idx: number, timeout = false) => {
@@ -71,6 +73,7 @@ export default function Iq250Game({ onFinish }: GameProps) {
     playedRef.current += 1;
     setFlash(isRight ? `答对了！+${add} 分（速度奖励 +${bonus}）` : timeout ? '时间到！看看解析，记住这个坑' : '掉进文字陷阱了，看看解析');
     setRecords((r) => [...r, { qi, selected: idx, answer: cur.answer, correct: isRight, timeout, q: cur.q, explain: cur.explain, word: cur.word }]);
+    audio.sfx(isRight ? 'correct' : 'wrong');
     if (isRight) speakText(cur.word);
   };
 

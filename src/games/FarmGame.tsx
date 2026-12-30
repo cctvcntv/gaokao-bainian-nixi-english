@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Sprout, Coins, Droplets, Plus, X, Clock3, CheckCircle2, Sparkles, Trophy, Wheat, Loader2 } from 'lucide-react';
 import { apiGet, apiPut } from '../api';
 import { WordQuizModal, type GameProps, type GameWord, formatNum } from './shared';
+import { audio } from '../audio';
 
 const CROPS = [
   { id: 'wheat', name: '小麦', glyph: '麦', cost: 2, growMs: 12000, reward: 8, color: '#eab308' },
@@ -70,6 +71,7 @@ export default function FarmGame({ pack, onFinish }: GameProps) {
     if (w?.id) statsRef.current.seen.add(w.id);
     update({ plots, coins: cur.coins - crop.cost });
     setSeedFor(null);
+    audio.sfx('flip', { vol: 0.7 });
     flashMsg(`种下${crop.name}（${w.w} ${w.zhShort}）· ${Math.round(crop.growMs / 1000)} 秒后成熟`);
   };
 
@@ -78,7 +80,7 @@ export default function FarmGame({ pack, onFinish }: GameProps) {
     const ts = Date.now(); if (p.readyAt <= ts) return;
     const nri = Math.max(ts + 1000, p.readyAt - 4000);
     const plots = cur.plots.map((x, i) => (i === plotIdx ? { ...x, readyAt: nri, watered: true } : x));
-    update({ plots }); flashMsg('浇水完成，成熟时间缩短 4 秒');
+    update({ plots }); audio.sfx('tick', { vol: 0.5 }); flashMsg('浇水完成，成熟时间缩短 4 秒');
   };
 
   const openHarvest = (plotIdx: number) => {
@@ -95,6 +97,7 @@ export default function FarmGame({ pack, onFinish }: GameProps) {
     sessionEarnedRef.current += gain;
     const plots = cur.plots.map((p, i) => (i === h.plotIdx ? emptyPlot() : p));
     update({ plots, coins: cur.coins + gain, harvested: cur.harvested + 1, totalEarned: cur.totalEarned + gain });
+    audio.sfx(correct ? 'coin' : 'correct', { vol: 0.8 });
     flashMsg(`收获${h.crop.name} +${gain} 金币${correct ? '（词义答对 +4）' : ''}`);
   };
 
@@ -103,6 +106,7 @@ export default function FarmGame({ pack, onFinish }: GameProps) {
     const cur = farmRef.current; if (!cur || cur.plots.length >= 9) return;
     if (cur.coins < expandCost) { flashMsg(`扩建需要 ${expandCost} 金币，再去收获几轮吧`); return; }
     update({ plots: [...cur.plots, emptyPlot()], coins: cur.coins - expandCost });
+    audio.sfx('coin');
     flashMsg(`新土地开垦完成！现在有 ${cur.plots.length + 1} 块地`);
   };
 
