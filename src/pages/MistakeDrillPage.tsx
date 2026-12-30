@@ -106,7 +106,7 @@ export default function MistakeDrillPage() {
       <PageHead
         title="错词特训 · 游戏错词强化"
         sub="把游戏里答错的词重新过一遍：答对减少 1 次错误次数，错误次数清零后自动移出错词本；答错会累加错误次数。"
-        actions={<button className="btn btn-ghost" onClick={() => { audio.sfx('click'); nav('/relax'); }}><ArrowLeft size={15} /> 返回放松一下</button>}
+        actions={<button className="btn btn-ghost" onClick={() => { audio.sfx('click'); nav('/relax'); }}><ArrowLeft size={15} /> 返回单词游乐场</button>}
       />
 
       {loading ? <div className="card"><Loading text="正在整理你的游戏错词…" /></div>
@@ -139,7 +139,7 @@ export default function MistakeDrillPage() {
               {summary && !summary.error && summary.remaining === 0 && <div className="md-allclear">🎉 当前错词本已清空，所有错词都已巩固！</div>}
               <div className="row mt-3" style={{ gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
                 <button className="btn btn-primary" onClick={() => { audio.sfx('click'); load(); }}><RotateCcw size={15} /> 再来一轮</button>
-                <button className="btn btn-soft" onClick={() => { audio.sfx('click'); nav('/relax'); }}>返回放松一下</button>
+                <button className="btn btn-soft" onClick={() => { audio.sfx('click'); nav('/relax'); }}>返回单词游乐场</button>
                 <button className="btn btn-ghost" onClick={() => { audio.sfx('click'); nav('/study?mode=review'); }}>回去复习 <ArrowRight size={14} /></button>
               </div>
             </div>

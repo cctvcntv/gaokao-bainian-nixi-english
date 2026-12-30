@@ -211,7 +211,7 @@ export default function GamePlayPage() {
   const wrongSet = useMemo(() => new Set<string>((result?.wrongWords || []).map((x: string) => String(x).toLowerCase())), [result]);
 
   if (loading) return <div className="card"><Loading text="正在装载游戏与词包…" /></div>;
-  if (err || !meta) return <div className="card">加载失败：{err || '游戏不存在'} <button className="btn btn-soft btn-sm" onClick={() => nav('/relax')}>返回放松一下</button></div>;
+  if (err || !meta) return <div className="card">加载失败：{err || '游戏不存在'} <button className="btn btn-soft btn-sm" onClick={() => nav('/relax')}>返回单词游乐场</button></div>;
 
   const Game = GAME_COMPONENTS[meta.id];
   const emoji = GAME_EMOJI[meta.id] || '🎮';
@@ -230,7 +230,7 @@ export default function GamePlayPage() {
   return (
     <div className="game-play-page">
       <div className="row between wrap" style={{ marginBottom: 12 }}>
-        <button className="link-btn" onClick={() => { audio.sfx('click'); nav('/relax'); }}><ArrowLeft size={15} /> 返回放松一下</button>
+        <button className="link-btn" onClick={() => { audio.sfx('click'); nav('/relax'); }}><ArrowLeft size={15} /> 返回单词游乐场</button>
         <div className="row" style={{ gap: 7, flexWrap: 'wrap', alignItems: 'center' }}>
           {audioTools}
           <Badge tone="violet">{GAME_CATEGORY[meta.id] || meta.skill}</Badge>
@@ -351,7 +351,7 @@ export default function GamePlayPage() {
                   {practiced.map((w: any) => <span key={w.id} className={`gr-word-chip ${wrongSet.has(String(w.id).toLowerCase()) ? 'wrong' : ''}`}><b>{w.w}</b>{w.zhShort && <i>{w.zhShort}</i>}</span>)}
                 </div>
                 {result.wrongWords?.length > 0 && (
-                  <div className="tiny" style={{ marginTop: 8, color: '#c2410c' }}>本局答错的 {result.wrongWords.length} 个词已记入「游戏错词本」，可在放松一下首页随时复看或朗读。</div>
+                  <div className="tiny" style={{ marginTop: 8, color: '#c2410c' }}>本局答错的 {result.wrongWords.length} 个词已记入「游戏错词本」，可在单词游乐场首页随时复看或朗读。</div>
                 )}
               </div>
             )}

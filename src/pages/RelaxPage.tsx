@@ -82,7 +82,7 @@ export default function RelaxPage() {
   return (
     <div className="relax-page">
       <PageHead
-        title="放松一下 · 单词游乐场"
+        title="单词游乐场"
         sub="12 款原创单词小游戏：经典益智 + 听音竞技 + 拼写对战 + 城堡守城。每局 3–6 分钟，词包自动取自你当前最该复习 / 最该学的词；支持全屏与原创 8-bit 音乐。"
         actions={<button className="btn btn-primary" onClick={randomPlay}><Shuffle size={15} /> 随机来一局</button>}
       />

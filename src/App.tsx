@@ -49,7 +49,7 @@ const NAV_INPUT = [
   { to: '/tutor', label: 'AI 助学', icon: Sparkles },
 ];
 const NAV_RELAX = [
-  { to: '/relax', label: '放松一下', icon: Gamepad2 },
+  { to: '/relax', label: '单词游乐场', icon: Gamepad2 },
 ];
 const NAV_FEEDBACK = [
   { to: '/report', label: '学情报告', icon: BarChart3 },
@@ -111,7 +111,7 @@ function Layout({ children }: { children: React.ReactNode }) {
               <n.icon size={18} /> {n.label}
             </NavLink>
           ))}
-          <div className="nav-sep">放松一下</div>
+          <div className="nav-sep">游戏化学习</div>
           {NAV_RELAX.map((n) => (
             <NavLink key={n.to} to={n.to} className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
               <n.icon size={18} /> {n.label}

@@ -179,7 +179,7 @@ export default function TutorPage() {
       {license && !licActive && (
         <div className="tip-banner mt-3" style={{ background: 'linear-gradient(135deg,#fff3e9,#ffeadf)', borderColor: '#f3cdbb', color: '#7a3a1e' }}>
           <AlertCircle size={18} />
-          <div><b>AI 功能需要系统注册码：</b>基础学习与「放松一下」小游戏不受影响。请联系项目作者获取注册码，然后在「设置 → 系统注册码」粘贴激活；激活成功后本页即可对话与讲解。</div>
+          <div><b>AI 功能需要系统注册码：</b>基础学习与「单词游乐场」小游戏不受影响。请联系项目作者获取注册码，然后在「设置 → 系统注册码」粘贴激活；激活成功后本页即可对话与讲解。</div>
         </div>
       )}
 
