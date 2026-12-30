@@ -11,6 +11,7 @@ const MAX_HEARTS = 3;
 
 interface Enemy { x: number; y: number; baseY: number; phase: number; text: string; correct: boolean; dead: boolean; flash: '' | 'ok' | 'bad'; flashAt: number }
 interface Particle { x: number; y: number; vx: number; vy: number; life: number; maxLife: number; color: string; size: number }
+interface Pickup { x: number; y: number; kind: 'shield' | 'star'; born: number }
 interface Laser { x1: number; y1: number; x2: number; y2: number; life: number; color: string }
 interface RoundInfo { word: GameWord; options: { text: string; correct: boolean }[]; typed: number; hadError: boolean }
 
@@ -38,6 +39,7 @@ export default function JetGame({ pack, onFinish }: GameProps) {
   const enemiesRef = useRef<Enemy[]>([]);
   const particlesRef = useRef<Particle[]>([]);
   const lasersRef = useRef<Laser[]>([]);
+  const pickupsRef = useRef<Pickup[]>([]);
   const starsRef = useRef<{ x: number; y: number; s: number; r: number; a: number }[]>([]);
   const playerRef = useRef({ x: W / 2, targetX: W / 2, keys: new Set<string>() });
   const stateRef = useRef({ score: 0, combo: 0, hearts: MAX_HEARTS, correct: 0, total: 0, round: 0, totalRounds: 0 });
@@ -136,7 +138,7 @@ export default function JetGame({ pack, onFinish }: GameProps) {
     bossRef.current = { active: false, hp: 0, maxHp: BOSS_HP };
     setBoss(null);
     stateRef.current = { score: 0, combo: 0, hearts: MAX_HEARTS, correct: 0, total: 0, round: 0, totalRounds };
-    enemiesRef.current = []; particlesRef.current = []; lasersRef.current = []; touchedRef.current = [];
+    enemiesRef.current = []; particlesRef.current = []; lasersRef.current = []; pickupsRef.current = []; touchedRef.current = [];
     playerRef.current.x = W / 2; playerRef.current.targetX = W / 2;
     lockRef.current = false; setBanner(''); setSpellProgress(null);
     setMode(m); setResult(null); setPhase('playing'); setRunKey((k) => k + 1);
@@ -165,6 +167,11 @@ export default function JetGame({ pack, onFinish }: GameProps) {
       s.score += bonus;
       audio.sfx('laser'); audio.sfx(s.combo > 1 ? 'combo' : 'correct', { combo: s.combo });
       audio.sfx('explode', { vol: 0.6 });
+      // 每 3 连击掉落一个可点击补给（护盾 / 星币）
+      if (s.combo > 0 && s.combo % 3 === 0 && pickupsRef.current.length < 2) {
+        const kind: Pickup['kind'] = s.combo % 6 === 0 ? 'star' : 'shield';
+        pickupsRef.current.push({ x: 88 + Math.random() * (W - 176), y: 166 + Math.random() * 112, kind, born: performance.now() });
+      }
       if (modeRef.current === 'listen') {
         lockRef.current = true;
         if (!info.hadError) s.correct += 1;
@@ -307,6 +314,25 @@ export default function JetGame({ pack, onFinish }: GameProps) {
       ctx.restore();
     }
 
+    // 补给道具（点击拾取）
+    const nowP = performance.now();
+    pickupsRef.current = pickupsRef.current.filter((pk) => nowP - pk.born < 7000);
+    for (const pk of pickupsRef.current) {
+      const left = 7000 - (nowP - pk.born);
+      const pulse = 1 + Math.sin(nowP / 150) * 0.1;
+      const py = pk.y + Math.sin(nowP / 420 + pk.x) * 6;
+      ctx.save(); ctx.translate(pk.x, py); ctx.scale(pulse, pulse);
+      ctx.globalAlpha = left < 1200 ? Math.max(0.3, left / 1200) : 1;
+      ctx.fillStyle = pk.kind === 'shield' ? 'rgba(56,189,248,.24)' : 'rgba(250,204,21,.24)';
+      ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = pk.kind === 'shield' ? '#0ea5e9' : '#f59e0b';
+      ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 15px "Segoe UI", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(pk.kind === 'shield' ? '🛡' : '★', 0, 1);
+      ctx.restore();
+    }
+
     // 激光
     lasersRef.current = lasersRef.current.filter((l) => { l.life -= dt; return l.life > 0; });
     for (const l of lasersRef.current) {
@@ -346,10 +372,30 @@ export default function JetGame({ pack, onFinish }: GameProps) {
   }, [phase, shoot, prompt?.w]);
 
   const onCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    if (phaseRef.current !== 'playing' || lockRef.current) return;
+    if (phaseRef.current !== 'playing') return;
     const rect = canvasRef.current!.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * W; const y = ((e.clientY - rect.top) / rect.height) * H;
     playerRef.current.targetX = Math.max(46, Math.min(W - 46, x));
+    // 优先判定补给道具（即使当前锁定也能拾取）
+    const arr = pickupsRef.current;
+    for (let i = arr.length - 1; i >= 0; i -= 1) {
+      const pk = arr[i];
+      const py = pk.y + Math.sin(performance.now() / 420 + pk.x) * 6;
+      if (Math.hypot(x - pk.x, y - py) <= 30) {
+        arr.splice(i, 1);
+        const s = stateRef.current;
+        if (pk.kind === 'shield') {
+          if (s.hearts < MAX_HEARTS) { s.hearts += 1; flashBanner('拾取护盾补给 · 护盾 +1', 950); }
+          else { s.score += 100; flashBanner('拾取护盾补给 · 满盾转化 +100 分', 950); }
+          audio.sfx('shield');
+        } else {
+          s.score += 120; flashBanner('拾取星币补给 · +120 分', 950); audio.sfx('coin');
+        }
+        syncHud();
+        return;
+      }
+    }
+    if (lockRef.current) return;
     const idx = enemiesRef.current.findIndex((en) => {
       if (en.dead) return false;
       const bob = Math.sin(performance.now() / 520 + en.phase) * 6;
@@ -407,7 +453,7 @@ export default function JetGame({ pack, onFinish }: GameProps) {
         {banner && <div className="wg-banner">{banner}</div>}
         {result && <div className="wg-over-line">本局结束 · 得分 {result.score} · 正在上报成绩…</div>}
       </div>
-      <div className="wg-controls-hint">← → / A D 移动战机 · 点击敌机或按 1–4 开火 · 空格重听</div>
+      <div className="wg-controls-hint">← → / A D 移动战机 · 点击敌机或按 1–4 开火 · 每 3 连击掉落 🛡/★ 补给可点击拾取 · 空格重听</div>
     </div>
   );
 }

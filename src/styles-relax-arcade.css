@@ -248,6 +248,29 @@
   .md-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .md-opt { padding: 10px 11px; font-size: 14px; }
 }
+/* ---------------- v2.1 结算庆祝动画 ---------------- */
+.gr-celebrate { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+.gr-cf { position: absolute; top: -16px; width: 8px; height: 14px; border-radius: 2px; opacity: .9; animation: grConfetti 2.6s linear infinite; }
+.gr-cf.c0 { background: #fb7185; }
+.gr-cf.c1 { background: #fbbf24; }
+.gr-cf.c2 { background: #34d399; }
+.gr-cf.c3 { background: #60a5fa; }
+.gr-cf.c4 { background: #a78bfa; }
+.gr-cf.c5 { background: #f472b6; }
+@keyframes grConfetti {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(105vh) rotate(560deg); opacity: .85; }
+}
+.gr-perfect { text-align: center; margin-top: 6px; font-size: 13px; font-weight: 800; color: #b45309; letter-spacing: .5px; animation: grPerfect 1.6s ease-in-out infinite alternate; }
+@keyframes grPerfect {
+  from { opacity: .72; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gr-cf { animation: none; display: none; }
+  .gr-perfect { animation: none; }
+}
 @media print {
   .relax-hero-art, .relax-audio-row { display: none !important; }
 }

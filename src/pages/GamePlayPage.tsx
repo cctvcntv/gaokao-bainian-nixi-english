@@ -323,6 +323,13 @@ export default function GamePlayPage() {
 
       {result && (
         <div className="game-result-mask">
+          {result.stars === 3 && (
+            <div className="gr-celebrate" aria-hidden="true">
+              {Array.from({ length: 18 }).map((_, i) => (
+                <i key={i} className={`gr-cf c${i % 6}`} style={{ left: `${(i * 53 + 7) % 96}%`, animationDelay: `${(i % 6) * 0.18}s`, animationDuration: `${2.2 + (i % 5) * 0.35}s` }} />
+              ))}
+            </div>
+          )}
           <div className="game-result-card">
             <div className="row" style={{ gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
               <Badge tone="coral"><Gamepad2 size={12} /> {meta.title}</Badge>
@@ -333,6 +340,7 @@ export default function GamePlayPage() {
                 <Star key={i} size={34} className={`gr-star ${i <= (result.stars || 1) ? 'on' : ''} d${i}`} fill={i <= (result.stars || 1) ? '#fbbf24' : 'none'} />
               ))}
             </div>
+            {result.stars === 3 && <div className="gr-perfect">✨ 完美通关 · 三星评价</div>}
             <div className="gr-score-row">
               <div>
                 <div className="gr-score-label">本局得分</div>
