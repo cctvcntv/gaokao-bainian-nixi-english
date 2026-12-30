@@ -9,6 +9,7 @@ type GMode = 'listen' | 'spell';
 const W = 720; const H = 440;
 const LANES = [185, 360, 535];
 const MAX_HEARTS = 3;
+const MAX_NITRO = 2;
 const PLAYER_Y = 330;
 const ROUNDS_LISTEN = 10;
 const ROUNDS_SPELL = 6;
@@ -22,7 +23,7 @@ export default function DashGame({ pack, onFinish }: GameProps) {
   const [mode, setMode] = useState<GMode | null>(null);
   const [phase, setPhase] = useState<'pick' | 'playing' | 'over'>('pick');
   const [runKey, setRunKey] = useState(0);
-  const [hud, setHud] = useState({ score: 0, combo: 0, hearts: MAX_HEARTS, round: 0, totalRounds: 0, correct: 0, total: 0, speed: 1 });
+  const [hud, setHud] = useState({ score: 0, combo: 0, hearts: MAX_HEARTS, nitro: 0, round: 0, totalRounds: 0, correct: 0, total: 0, speed: 1 });
   const [prompt, setPrompt] = useState<{ w: string; zh: string } | null>(null);
   const [spellProgress, setSpellProgress] = useState<{ typed: string; length: number } | null>(null);
   const [banner, setBanner] = useState('');
@@ -40,7 +41,7 @@ export default function DashGame({ pack, onFinish }: GameProps) {
   const carXRef = useRef(LANES[0]);
   const scrollRef = useRef(0);
   const lockRef = useRef(false);
-  const stateRef = useRef({ score: 0, combo: 0, hearts: MAX_HEARTS, correct: 0, total: 0, round: 0, totalRounds: 0, speed: 1 });
+  const stateRef = useRef({ score: 0, combo: 0, hearts: MAX_HEARTS, nitro: 0, correct: 0, total: 0, round: 0, totalRounds: 0, speed: 1 });
   const touchedRef = useRef<string[]>([]);
   const timersRef = useRef<number[]>([]);
   const aliveRef = useRef(true);
@@ -62,7 +63,7 @@ export default function DashGame({ pack, onFinish }: GameProps) {
     if (bannerTimer.current) window.clearTimeout(bannerTimer.current);
     bannerTimer.current = window.setTimeout(() => { if (aliveRef.current) setBanner(''); }, ms);
   };
-  const syncHud = () => { const s = stateRef.current; setHud({ score: s.score, combo: s.combo, hearts: s.hearts, round: s.round, totalRounds: s.totalRounds, correct: s.correct, total: s.total, speed: s.speed }); };
+  const syncHud = () => { const s = stateRef.current; setHud({ score: s.score, combo: s.combo, hearts: s.hearts, nitro: s.nitro, round: s.round, totalRounds: s.totalRounds, correct: s.correct, total: s.total, speed: s.speed }); };
   const boom = (x: number, y: number, color: string, n = 14) => {
     for (let i = 0; i < n; i += 1) { const a = Math.random() * Math.PI * 2; const sp = 50 + Math.random() * 170; particlesRef.current.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0, maxLife: 0.35 + Math.random() * 0.4, color, size: 2 + Math.random() * 3 }); }
   };
@@ -108,7 +109,7 @@ export default function DashGame({ pack, onFinish }: GameProps) {
     modeRef.current = m;
     const totalRounds = m === 'listen' ? ROUNDS_LISTEN : ROUNDS_SPELL;
     queueRef.current = shuffle(pack).slice(0, totalRounds);
-    stateRef.current = { score: 0, combo: 0, hearts: MAX_HEARTS, correct: 0, total: 0, round: 0, totalRounds, speed: 1 };
+    stateRef.current = { score: 0, combo: 0, hearts: MAX_HEARTS, nitro: 0, correct: 0, total: 0, round: 0, totalRounds, speed: 1 };
     rowRef.current = null; roundRef.current = null; particlesRef.current = []; touchedRef.current = [];
     laneRef.current = 1; carXRef.current = LANES[1]; scrollRef.current = 0; lockRef.current = false;
     setMode(m); setResult(null); setBanner(''); setSpellProgress(null);
@@ -129,12 +130,15 @@ export default function DashGame({ pack, onFinish }: GameProps) {
     if (gate && gate.correct) {
       gate.flash = 'ok';
       s.combo += 1; const streakBonus = s.combo > 0 && s.combo % 5 === 0 ? 50 : 0;
+      const gotNitro = streakBonus > 0 && s.nitro < MAX_NITRO;
+      if (gotNitro) s.nitro += 1;
       const bonus = 100 + Math.min(100, (s.combo - 1) * 10) + streakBonus; s.score += bonus;
       boom(gate.x, gate.y, '#4ade80', 18);
       audio.sfx('correct'); audio.sfx(s.combo > 1 ? 'combo' : 'coin', { combo: s.combo });
+      if (gotNitro) audio.sfx('shield');
       if (modeRef.current === 'listen') {
         if (!info.hadError) s.correct += 1;
-        syncHud(); flashBanner(`冲门成功 +${bonus}${streakBonus ? ' · 5连击奖励' : ''}`, 750);
+        syncHud(); flashBanner(`冲门成功 +${bonus}${streakBonus ? ' · 5连击奖励' : ''}${gotNitro ? ' · 氮气护盾 +1' : ''}`, 850);
         lockRef.current = true;
         later(() => startRound(idxRef.current + 1), 420);
       } else {
@@ -144,7 +148,7 @@ export default function DashGame({ pack, onFinish }: GameProps) {
         setSpellProgress({ typed: typedStr, length: ls.length });
         if (info.typed >= ls.length) {
           if (!info.hadError) s.correct += 1;
-          s.score += 80; syncHud(); flashBanner(`拼写完成 +${bonus + 80}`, 820);
+          s.score += 80; syncHud(); flashBanner(`拼写完成 +${bonus + 80}${gotNitro ? ' · 氮气护盾 +1' : ''}`, 900);
           lockRef.current = true;
           later(() => startRound(idxRef.current + 1), 480);
         } else {
@@ -156,7 +160,24 @@ export default function DashGame({ pack, onFinish }: GameProps) {
       gate && (gate.flash = 'bad');
       info.hadError = true;
       recordGameMistake(row.word.id);
-      s.combo = 0; s.hearts = Math.max(0, s.hearts - 1);
+      s.combo = 0;
+      if (s.nitro > 0) {
+        s.nitro -= 1;
+        boom(LANES[lane], 330, '#fbbf24', 16);
+        audio.sfx('shield'); audio.sfx('wrong', { vol: 0.5 });
+        syncHud();
+        if (modeRef.current === 'listen') {
+          lockRef.current = true;
+          flashBanner(`氮气护盾抵消撞击！正确是「${row.word.w}」`, 1050);
+          later(() => startRound(idxRef.current + 1), 780);
+        } else {
+          flashBanner(`氮气护盾抵消！剩余 ⚡x${s.nitro}，再试一次`, 850);
+          laneRef.current = 1;
+          rowRef.current = { word: row.word, gates: makeGates(letterOptions(row.word.w, info.typed, 3)), resolved: false, resultShown: false };
+        }
+        return;
+      }
+      s.hearts = Math.max(0, s.hearts - 1);
       boom(LANES[lane], 330, '#ff6b6b', 14);
       audio.sfx('wrong'); audio.sfx('hit', { vol: 0.6 });
       syncHud();
@@ -226,6 +247,15 @@ export default function DashGame({ pack, onFinish }: GameProps) {
     ctx.fillStyle = 'rgba(251,146,60,.85)';
     ctx.beginPath(); ctx.moveTo(cx - 16, cy + 34); ctx.lineTo(cx - 8, cy + 54 + Math.random() * 8); ctx.lineTo(cx, cy + 34); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(cx + 16, cy + 34); ctx.lineTo(cx + 8, cy + 54 + Math.random() * 8); ctx.lineTo(cx, cy + 34); ctx.closePath(); ctx.fill();
+    // 氮气护盾光环
+    if (stateRef.current.nitro > 0) {
+      const pulse = 0.55 + Math.sin(now / 180) * 0.25;
+      ctx.save();
+      ctx.strokeStyle = `rgba(250,204,21,${pulse})`; ctx.lineWidth = 4;
+      ctx.shadowColor = '#facc15'; ctx.shadowBlur = 18;
+      ctx.beginPath(); ctx.ellipse(cx, cy, 50, 62, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
     // 车身
     const body = ctx.createLinearGradient(cx - 30, cy - 40, cx + 30, cy + 34);
     body.addColorStop(0, '#fb923c'); body.addColorStop(0.55, '#f43f5e'); body.addColorStop(1, '#be123c');
@@ -328,7 +358,12 @@ export default function DashGame({ pack, onFinish }: GameProps) {
               { label: '进度', value: `${Math.min(hud.round, hud.totalRounds)}/${hud.totalRounds}` },
               { label: '耗时', value: fmtClock(sec) },
             ]}
-            right={<span className="wg-hearts" aria-label={`剩余护盾 ${hud.hearts}`}>{Array.from({ length: MAX_HEARTS }).map((_, i) => <Heart key={i} size={16} className={i < hud.hearts ? 'on' : 'off'} fill={i < hud.hearts ? '#fb7185' : 'none'} />)}</span>}
+            right={(
+              <span className="wg-hud-right">
+                <span className={`wg-nitro ${hud.nitro > 0 ? 'on' : ''}`} title="每 5 连击获得 1 层氮气护盾，可抵消一次撞错">⚡x{hud.nitro}</span>
+                <span className="wg-hearts" aria-label={`剩余护盾 ${hud.hearts}`}>{Array.from({ length: MAX_HEARTS }).map((_, i) => <Heart key={i} size={16} className={i < hud.hearts ? 'on' : 'off'} fill={i < hud.hearts ? '#fb7185' : 'none'} />)}</span>
+              </span>
+            )}
             onQuit={() => setPhase('pick')}
           />
         </div>

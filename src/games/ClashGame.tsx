@@ -10,6 +10,7 @@ type Stage = 'block' | 'spell' | 'done';
 const TOTAL_ROUNDS: Record<GMode, number> = { challenge: 12, practice: 10 };
 const MAX_STAMINA = 5;
 const OPP_HP = 5;
+const MAX_RAGE = 3;
 
 export default function ClashGame({ pack, onFinish }: GameProps) {
   const [mode, setMode] = useState<GMode | null>(null);
@@ -19,14 +20,14 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
   const [word, setWord] = useState<GameWord | null>(null);
   const [options, setOptions] = useState<{ text: string; correct: boolean }[]>([]);
   const [stage, setStage] = useState<Stage>('block');
-  const [hud, setHud] = useState({ score: 0, combo: 0, stamina: MAX_STAMINA, oppHp: OPP_HP, correct: 0, total: 0 });
+  const [hud, setHud] = useState({ score: 0, combo: 0, stamina: MAX_STAMINA, oppHp: OPP_HP, rage: 0, correct: 0, total: 0 });
   const [banner, setBanner] = useState('');
   const [picked, setPicked] = useState<number | null>(null);
   const [hit, setHit] = useState<'' | 'player' | 'opp'>('');
   const [sec, setSec] = useState(0);
 
   const queueRef = useRef<GameWord[]>([]);
-  const stateRef = useRef({ score: 0, combo: 0, stamina: MAX_STAMINA, oppHp: OPP_HP, correct: 0, total: 0, round: 0 });
+  const stateRef = useRef({ score: 0, combo: 0, stamina: MAX_STAMINA, oppHp: OPP_HP, rage: 0, correct: 0, total: 0, round: 0 });
   const modeRef = useRef<GMode>('challenge');
   const stageRef = useRef<Stage>('block');
   const roundResolvedRef = useRef(false);
@@ -63,7 +64,7 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
     if (bannerTimer.current) window.clearTimeout(bannerTimer.current);
     bannerTimer.current = window.setTimeout(() => { if (aliveRef.current) setBanner(''); }, ms);
   };
-  const syncHud = () => { const s = stateRef.current; setHud({ score: s.score, combo: s.combo, stamina: s.stamina, oppHp: s.oppHp, correct: s.correct, total: s.total }); };
+  const syncHud = () => { const s = stateRef.current; setHud({ score: s.score, combo: s.combo, stamina: s.stamina, oppHp: s.oppHp, rage: s.rage, correct: s.correct, total: s.total }); };
   const setStageSafe = (s: Stage) => { stageRef.current = s; setStage(s); };
 
   const finishGame = useCallback((reason: 'win' | 'lose' | 'time') => {
@@ -95,7 +96,7 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
     timersRef.current.forEach((t) => window.clearTimeout(t)); timersRef.current = [];
     modeRef.current = m;
     queueRef.current = shuffle(pack).slice(0, TOTAL_ROUNDS[m]);
-    stateRef.current = { score: 0, combo: 0, stamina: MAX_STAMINA, oppHp: OPP_HP, correct: 0, total: 0, round: 0 };
+    stateRef.current = { score: 0, combo: 0, stamina: MAX_STAMINA, oppHp: OPP_HP, rage: 0, correct: 0, total: 0, round: 0 };
     touchedRef.current = []; finishedRef.current = false; roundResolvedRef.current = false;
     stageRef.current = 'block';
     startRef.current = Date.now();
@@ -122,15 +123,19 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
     if (opts[i].correct) {
       const quick = Date.now() - blockAtRef.current < 2600;
       const blockBonus = quick ? 30 : 10;
+      const rageUp = quick && s.rage < MAX_RAGE;
+      if (rageUp) s.rage += 1;
       s.score += blockBonus; syncHud();
+      if (rageUp) audio.sfx('combo', { combo: s.rage });
       audio.sfx('shield'); audio.sfx('correct');
-      flashBanner(`格挡成功 +${blockBonus}${quick ? '（快速格挡）' : ''}！接下来把单词拼出来反击`, 1100);
+      const rageTip = rageUp ? ` · 怒气 ${s.rage}/${MAX_RAGE}${s.rage >= MAX_RAGE ? '，下次反击暴击！' : ''}` : '';
+      flashBanner(`格挡成功 +${blockBonus}${quick ? '（快速格挡）' : ''}${rageTip}！接下来把单词拼出来反击`, 1250);
       setStageSafe('spell');
     } else {
       recordGameMistake(w.id);
       audio.sfx('wrong'); audio.sfx('punch', { vol: 0.7 });
       if (!roundResolvedRef.current) { roundResolvedRef.current = true; s.total += 1; }
-      s.combo = 0;
+      s.combo = 0; s.rage = 0;
       setHit('player'); later(() => setHit(''), 420);
       const dead = loseStamina(1);
       syncHud();
@@ -143,7 +148,7 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
   const onSpellWrong = () => {
     const s = stateRef.current;
     recordGameMistake(wordRef.current?.id);
-    s.combo = 0;
+    s.combo = 0; s.rage = 0;
     audio.sfx('wrong', { vol: 0.8 });
     setHit('player'); later(() => setHit(''), 320);
     const dead = loseStamina(1);
@@ -157,12 +162,15 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
     roundResolvedRef.current = true;
     const s = stateRef.current;
     s.total += 1; s.correct += 1; s.combo += 1;
-    const gain = 100 + Math.min(120, (s.combo - 1) * 15);
-    s.score += gain; s.oppHp = Math.max(0, s.oppHp - 1);
+    const crit = s.rage >= MAX_RAGE;
+    const dmg = crit ? 2 : 1;
+    if (crit) s.rage = 0;
+    const gain = 100 + Math.min(120, (s.combo - 1) * 15) + (crit ? 80 : 0);
+    s.score += gain; s.oppHp = Math.max(0, s.oppHp - dmg);
     syncHud();
     setHit('opp'); later(() => setHit(''), 480);
-    audio.sfx('punch'); later(() => audio.sfx(s.combo > 1 ? 'combo' : 'correct', { combo: s.combo }), 80);
-    flashBanner(`反击命中 +${gain}`, 850);
+    audio.sfx('punch'); later(() => audio.sfx(crit ? 'explode' : s.combo > 1 ? 'combo' : 'correct', crit ? { vol: 0.7 } : { combo: s.combo }), 80);
+    flashBanner(crit ? `怒气爆发 · 暴击命中 +${gain}（对手 HP -2）` : `反击命中 +${gain}`, crit ? 1000 : 850);
     setStageSafe('done');
     if (s.oppHp <= 0) { later(() => finishGame('win'), 760); return; }
     if (s.round >= queueRef.current.length) { later(() => finishGame('time'), 760); return; }
@@ -205,7 +213,12 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
             { label: '回合', value: `${Math.min(round, totalRounds)}/${totalRounds}` },
             { label: '耗时', value: fmtClock(sec) },
           ]}
-          right={isChallenge ? <span className="wg-hearts" aria-label={`剩余体力 ${hud.stamina}`}>{Array.from({ length: MAX_STAMINA }).map((_, i) => <Heart key={i} size={16} className={i < hud.stamina ? 'on' : 'off'} fill={i < hud.stamina ? '#fb7185' : 'none'} />)}</span> : <span className="wg-chip"><Shield size={13} /> 练习模式</span>}
+          right={(
+            <span className="wg-hud-right">
+              <span className={`clash-rage ${hud.rage >= MAX_RAGE ? 'full' : ''}`} title="快速格挡积攒怒气，满 3 层后下次反击造成双倍伤害">🔥 {hud.rage}/{MAX_RAGE}</span>
+              {isChallenge ? <span className="wg-hearts" aria-label={`剩余体力 ${hud.stamina}`}>{Array.from({ length: MAX_STAMINA }).map((_, i) => <Heart key={i} size={16} className={i < hud.stamina ? 'on' : 'off'} fill={i < hud.stamina ? '#fb7185' : 'none'} />)}</span> : <span className="wg-chip"><Shield size={13} /> 练习模式</span>}
+            </span>
+          )}
           onQuit={() => setPhase('pick')}
         />
 
@@ -261,7 +274,7 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
               <button className="wg-speak-btn" onClick={() => speakWord(word.w)} title="再听一次"><Volume2 size={16} /></button>
               <div>
                 <div className="clash-ask-title"><Flame size={15} /> 格挡成功！拼出完整单词打出反击</div>
-                <div className="clash-ask-sub">按顺序输入字母，拼对命中对手 HP -1{isChallenge ? '；拼错体力 -1' : '；练习赛不扣体力'}</div>
+                <div className="clash-ask-sub">按顺序输入字母，拼对命中对手 HP -1{isChallenge ? '；拼错体力 -1' : '；练习赛不扣体力'}{hud.rage >= MAX_RAGE ? '；怒气已满，本次反击暴击 HP -2' : ''}</div>
               </div>
             </div>
             <SpellBox word={word.w} zh={word.zh} pos={word.pos} disabled={stage !== 'spell'} onWrong={onSpellWrong} onDone={onSpellDone} />

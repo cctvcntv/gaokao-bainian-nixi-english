@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play, Heart, Timer, Flame, Target, Trophy, ArrowRight, Sparkles } from 'lucide-react';
 import { speakText } from '../api';
-import { type GameProps, type GameWord, formatNum } from './shared';
+import { audio } from '../audio';
+import { recordGameMistake, type GameProps, type GameWord, formatNum } from './shared';
 
 const HOLES = 12; const GAME_SEC = 60; const WAVE_MS = 2700;
 
@@ -77,6 +78,7 @@ export default function GooseGame({ pack, onFinish }: GameProps) {
     const cur = r.current;
     Object.assign(cur, { slots: Array(HOLES).fill(null), target: null, visible: false, playing: true, started: true, score: 0, hearts: 3, combo: 0, correct: 0, total: 0, seen: new Set<string>(), wordCursor: 0, timeLeft: GAME_SEC, waveId: 0, lastClick: -1, flash: '', finished: false, reason: '' });
     cur.startedAt = Date.now();
+    audio.unlock(); audio.sfx('start');
     spawnWave(nextWord());
     cur.tick = setInterval(() => {
       if (!cur.playing) return;
@@ -90,14 +92,19 @@ export default function GooseGame({ pack, onFinish }: GameProps) {
     const cur = r.current; if (!cur.playing || !cur.visible) return;
     const w: GameWord | null = cur.slots[i]; if (!w || !cur.target) return;
     if (w.id === cur.target.id) {
-      const gain = 100 + cur.combo * 20;
-      cur.score += gain; cur.combo += 1; cur.correct += 1; cur.total += 1; cur.seen.add(w.id); cur.lastClick = i;
-      cur.flash = `抓到了！${w.w} · ${w.zhShort}  +${gain}${cur.combo >= 2 ? ` · 连击 ×${cur.combo}` : ''}`;
+      const newCombo = cur.combo + 1;
+      const milestone = newCombo % 5 === 0;
+      const gain = 100 + cur.combo * 20 + (milestone ? 80 : 0);
+      cur.score += gain; cur.combo = newCombo; cur.correct += 1; cur.total += 1; cur.seen.add(w.id); cur.lastClick = i;
+      cur.flash = `抓到了！${w.w} · ${w.zhShort}  +${gain}${cur.combo >= 2 ? ` · 连击 ×${cur.combo}` : ''}${milestone ? ' · 5连击奖励 +80' : ''}`;
+      audio.sfx('correct'); if (cur.combo > 1) audio.sfx('combo', { combo: cur.combo });
       speakText(w.w);
       const next = nextWord();
       cur.target = next;
       spawnWave(next);
     } else {
+      recordGameMistake(w.id);
+      audio.sfx('wrong'); audio.sfx('hit', { vol: 0.5 });
       cur.combo = 0; cur.total += 1; cur.hearts -= 1; cur.seen.add(w.id); cur.lastClick = i;
       cur.slots[i] = null;
       cur.flash = `抓错了：${w.w} 是「${w.zhShort}」，不是当前目标`;
@@ -157,7 +164,7 @@ export default function GooseGame({ pack, onFinish }: GameProps) {
               <div className="iq-sub">60 秒 · 3 颗心 · 按中文提示抓出对应英文大鹅</div>
               <div className="iq-rules">
                 <div><b>规则</b><span>顶部给出中文释义、首字母与字母数；鹅群里只有一只叼着正确英文单词，点它即可抓住。</span></div>
-                <div><b>连击</b><span>连续抓对每次多加 20 分；抓错扣一颗心、连击清零，并告诉你那只鹅的词义。</span></div>
+                <div><b>连击</b><span>连续抓对每次多加 20 分，每满 5 连击额外 +80 分；抓错扣一颗心、连击清零并记入错词本。</span></div>
                 <div><b>走位</b><span>每 2.7 秒鹅群会躲回洞里再冒出来；心用完或 60 秒结束即结算。</span></div>
               </div>
               <button className="btn btn-primary btn-lg" onClick={begin}><Play size={17} /> 开始抓鹅</button>
