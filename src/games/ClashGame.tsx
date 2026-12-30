@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, Heart, Flame, Swords, Shield, Info } from 'lucide-react';
-import type { GameProps, GameWord } from './shared';
+import { recordGameMistake, type GameProps, type GameWord } from './shared';
 import { audio } from '../audio';
 import { ModePicker, SpellBox, WgHud, speakWord, wordOptions } from './wordGameKit';
 import { fmtClock, shuffle } from '../api';
@@ -38,6 +38,7 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
   const finishedRef = useRef(false);
   const wordRef = useRef<GameWord | null>(null);
   const optionsRef = useRef<{ text: string; correct: boolean }[]>([]);
+  const blockAtRef = useRef(Date.now());
 
   const onFinishRef = useRef(onFinish); onFinishRef.current = onFinish;
 
@@ -85,6 +86,7 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
     setRound(idx + 1); setWord(w); setOptions(opts); setPicked(null); setHit('');
     setStageSafe('block'); syncHud();
     touchedRef.current.push(w.id);
+    blockAtRef.current = Date.now();
     later(() => speakWord(w.w), 260);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pack, finishGame]);
@@ -118,10 +120,14 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
     setPicked(i);
     const s = stateRef.current;
     if (opts[i].correct) {
+      const quick = Date.now() - blockAtRef.current < 2600;
+      const blockBonus = quick ? 30 : 10;
+      s.score += blockBonus; syncHud();
       audio.sfx('shield'); audio.sfx('correct');
-      flashBanner('格挡成功！接下来把单词拼出来反击', 1100);
+      flashBanner(`格挡成功 +${blockBonus}${quick ? '（快速格挡）' : ''}！接下来把单词拼出来反击`, 1100);
       setStageSafe('spell');
     } else {
+      recordGameMistake(w.id);
       audio.sfx('wrong'); audio.sfx('punch', { vol: 0.7 });
       if (!roundResolvedRef.current) { roundResolvedRef.current = true; s.total += 1; }
       s.combo = 0;
@@ -136,6 +142,7 @@ export default function ClashGame({ pack, onFinish }: GameProps) {
 
   const onSpellWrong = () => {
     const s = stateRef.current;
+    recordGameMistake(wordRef.current?.id);
     s.combo = 0;
     audio.sfx('wrong', { vol: 0.8 });
     setHit('player'); later(() => setHit(''), 320);

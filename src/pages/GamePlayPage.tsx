@@ -7,7 +7,7 @@ import {
 import { apiGet, apiPost, refreshShell, fmtClock } from '../api';
 import { audio } from '../audio';
 import { Loading, Badge, useToast, Ring } from '../components/ui';
-import { ensurePack, type GameWord, type GameResult } from '../games/shared';
+import { ensurePack, resetGameMistakes, drainGameMistakes, type GameWord, type GameResult } from '../games/shared';
 import GameCover, { GAME_BGM, GAME_CATEGORY } from '../games/art';
 import TetrisGame from '../games/TetrisGame';
 import SokobanGame from '../games/SokobanGame';
@@ -123,6 +123,7 @@ export default function GamePlayPage() {
       const d = await apiGet('/api/games/wordpack?count=14');
       setPack(ensurePack(d.words || [], 8));
       if (resetResult) { finishLock.current = false; setResult(null); }
+      resetGameMistakes();
       setRoundKey((k) => k + 1);
       audio.unlock(); audio.sfx('flip');
     } catch (e: any) { toast(e.message || '词包加载失败'); } finally { setPackFetching(false); }
@@ -136,6 +137,7 @@ export default function GamePlayPage() {
       const m = overview.games.find((g: any) => g.id === gameId);
       if (!m) { setErr('游戏不存在'); return; }
       setMeta(m); setPack(ensurePack(wp.words || [], 8));
+      resetGameMistakes();
       finishLock.current = false; setRoundKey((k) => k + 1);
     }).catch((e) => { if (!cancelled) setErr(e.message); }).finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
@@ -171,7 +173,7 @@ export default function GamePlayPage() {
   const beginGame = () => {
     audio.unlock(); audio.sfx('start');
     audio.setBgm(GAME_BGM[meta.id] || 'arcade');
-    finishLock.current = false; setResult(null);
+    finishLock.current = false; setResult(null); resetGameMistakes();
     setStarted(true); setRoundKey((k) => k + 1);
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
   };
@@ -180,21 +182,23 @@ export default function GamePlayPage() {
     if (finishLock.current) return;
     finishLock.current = true;
     setSubmitting(true);
+    const wrongWords = [...new Set([...(r.wrongWords || []), ...drainGameMistakes()])];
+    const payload = { ...r, wrongWords };
     const stars = starsOf(r);
     try {
-      const res = await apiPost('/api/games/result', { gameId, ...r });
-      setResult({ ...r, stars, xpEarned: res.xpEarned, todayGameXp: res.todayGameXp, dailyXpCap: res.dailyXpCap, capReached: res.dailyCapReached });
+      const res = await apiPost('/api/games/result', { gameId, ...payload });
+      setResult({ ...payload, stars, xpEarned: res.xpEarned, todayGameXp: res.todayGameXp, dailyXpCap: res.dailyXpCap, capReached: res.dailyCapReached });
       audio.sfx(stars >= 2 ? 'win' : 'lose');
       if (stars >= 2) window.dispatchEvent(new CustomEvent('pet:cheer'));
       refreshShell();
     } catch (e: any) {
-      setResult({ ...r, stars, xpEarned: 0, error: e.message || '成绩记录失败' });
+      setResult({ ...payload, stars, xpEarned: 0, error: e.message || '成绩记录失败' });
       toast(e.message || '成绩记录失败，本局仍可查看');
     } finally { setSubmitting(false); }
   }, [gameId, toast]);
 
   const replay = () => {
-    finishLock.current = false; setResult(null); setRoundKey((k) => k + 1);
+    finishLock.current = false; setResult(null); resetGameMistakes(); setRoundKey((k) => k + 1);
     audio.unlock(); audio.sfx('start'); audio.setBgm(GAME_BGM[meta?.id] || 'arcade');
   };
   const changeWords = async () => { await loadPack(true); };
@@ -204,6 +208,7 @@ export default function GamePlayPage() {
     return (result?.words || []).map((id: string) => packMap.get(id) || { id, w: id, zh: '', zhShort: '' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result, pack]);
+  const wrongSet = useMemo(() => new Set<string>((result?.wrongWords || []).map((x: string) => String(x).toLowerCase())), [result]);
 
   if (loading) return <div className="card"><Loading text="正在装载游戏与词包…" /></div>;
   if (err || !meta) return <div className="card">加载失败：{err || '游戏不存在'} <button className="btn btn-soft btn-sm" onClick={() => nav('/relax')}>返回放松一下</button></div>;
@@ -343,8 +348,11 @@ export default function GamePlayPage() {
               <div className="gr-words">
                 <div className="tiny muted strong" style={{ marginBottom: 6 }}>本局遇到并处理的词</div>
                 <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-                  {practiced.map((w: any) => <span key={w.id} className="gr-word-chip"><b>{w.w}</b>{w.zhShort && <i>{w.zhShort}</i>}</span>)}
+                  {practiced.map((w: any) => <span key={w.id} className={`gr-word-chip ${wrongSet.has(String(w.id).toLowerCase()) ? 'wrong' : ''}`}><b>{w.w}</b>{w.zhShort && <i>{w.zhShort}</i>}</span>)}
                 </div>
+                {result.wrongWords?.length > 0 && (
+                  <div className="tiny" style={{ marginTop: 8, color: '#c2410c' }}>本局答错的 {result.wrongWords.length} 个词已记入「游戏错词本」，可在放松一下首页随时复看或朗读。</div>
+                )}
               </div>
             )}
 

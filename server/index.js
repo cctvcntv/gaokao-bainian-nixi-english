@@ -19,7 +19,7 @@ import {
   llmChat, llmJson, llmStream, testConnection, testConnectionWithKey, systemAssistant, CONVERSATION_SCENARIOS,
   promptConversation, promptConversationFeedback, promptExplainQuestion, promptExplainSentence, promptExplainWord, promptReportAdvice, promptSpeakCoach,
 } from './ai.js';
-import { getGamesOverview, getGameWordPack, recordGame, getFarmState, putFarmState, GAME_META } from './games.js';
+import { getGamesOverview, getGameWordPack, recordGame, getFarmState, putFarmState, clearGameMistakes, GAME_META } from './games.js';
 
 initDefaultUser();
 const app = express();
@@ -502,6 +502,8 @@ app.get('/api/games/meta', (req, res) => res.json({ games: GAME_META }));
 app.get('/api/games/wordpack', wrap(async (req, res) => { res.json(getGameWordPack(req.uid, Number(req.query.count) || 12)); }));
 app.get('/api/games', wrap(async (req, res) => { res.json(getGamesOverview(req.uid)); }));
 app.post('/api/games/result', wrap(async (req, res) => { res.json(recordGame(req.uid, req.body || {})); }));
+app.delete('/api/games/mistakes', wrap(async (req, res) => { res.json(clearGameMistakes(req.uid)); }));
+app.post('/api/games/mistakes/clear', wrap(async (req, res) => { res.json(clearGameMistakes(req.uid)); }));
 app.get('/api/games/farm', wrap(async (req, res) => { res.json(getFarmState(req.uid)); }));
 app.put('/api/games/farm', wrap(async (req, res) => { res.json(putFarmState(req.uid, req.body?.state)); }));
 

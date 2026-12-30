@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, Heart } from 'lucide-react';
-import type { GameProps, GameWord } from './shared';
+import { recordGameMistake, type GameProps, type GameWord } from './shared';
 import { audio } from '../audio';
 import { ModePicker, WgHud, lettersOf, letterOptions, playTone, speakWord, useElapsed, useRaf, wordOptions } from './wordGameKit';
 import { fmtClock, shuffle } from '../api';
@@ -128,12 +128,13 @@ export default function DashGame({ pack, onFinish }: GameProps) {
     s.total += 1;
     if (gate && gate.correct) {
       gate.flash = 'ok';
-      s.combo += 1; const bonus = 100 + Math.min(100, (s.combo - 1) * 10); s.score += bonus;
+      s.combo += 1; const streakBonus = s.combo > 0 && s.combo % 5 === 0 ? 50 : 0;
+      const bonus = 100 + Math.min(100, (s.combo - 1) * 10) + streakBonus; s.score += bonus;
       boom(gate.x, gate.y, '#4ade80', 18);
       audio.sfx('correct'); audio.sfx(s.combo > 1 ? 'combo' : 'coin', { combo: s.combo });
       if (modeRef.current === 'listen') {
         if (!info.hadError) s.correct += 1;
-        syncHud(); flashBanner(`冲门成功 +${bonus}`, 750);
+        syncHud(); flashBanner(`冲门成功 +${bonus}${streakBonus ? ' · 5连击奖励' : ''}`, 750);
         lockRef.current = true;
         later(() => startRound(idxRef.current + 1), 420);
       } else {
@@ -154,6 +155,7 @@ export default function DashGame({ pack, onFinish }: GameProps) {
     } else {
       gate && (gate.flash = 'bad');
       info.hadError = true;
+      recordGameMistake(row.word.id);
       s.combo = 0; s.hearts = Math.max(0, s.hearts - 1);
       boom(LANES[lane], 330, '#ff6b6b', 14);
       audio.sfx('wrong'); audio.sfx('hit', { vol: 0.6 });

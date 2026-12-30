@@ -26,8 +26,9 @@ ok('游戏词包：14 个词，含释义与精讲标记', wp.status === 200 && w
 ok('词包优先取未学精讲词（干净账号）', words[0]?.source === 'new' && !!words[0]?.phonetic);
 
 const w0 = words[0].id; const w1 = words[1].id; const w2 = words[2].id;
-const r1 = await req('POST', '/api/games/result', { gameId: 'tetris', score: 1200, correct: 2, total: 3, words: [w0, w1, w0], durationMs: 125000 });
+const r1 = await req('POST', '/api/games/result', { gameId: 'tetris', score: 1200, correct: 2, total: 3, words: [w0, w1, w0], wrongWords: [w2, w2, 'not-a-word'], durationMs: 125000 });
 ok('游戏结算：记录成绩、词包去重与 XP', r1.status === 200 && r1.data.score === 1200 && r1.data.words.length === 2 && r1.data.xpEarned > 0 && r1.data.todayGameXp === r1.data.xpEarned, `+${r1.data.xpEarned} XP`);
+ok('错词提交：去重并过滤非法词 id', Array.isArray(r1.data.wrongWords) && r1.data.wrongWords.length === 1 && r1.data.wrongWords[0] === w2, JSON.stringify(r1.data.wrongWords));
 const rBad = await req('POST', '/api/games/result', { gameId: 'not-a-game', score: 1, correct: 0, total: 0, words: [], durationMs: 10 });
 ok('非法游戏 id 被拒绝（404）', rBad.status === 404);
 
@@ -50,6 +51,23 @@ const tetris = ov1.data.games.find((g) => g.id === 'tetris');
 ok('游戏统计回写（最佳成绩 / 次数 / 遇见词数）', ov1.data.totals.plays >= 3 && tetris.best === 1200 && tetris.plays === 1 && ov1.data.totals.wordsUnique >= 3, `plays=${ov1.data.totals.plays} words=${ov1.data.totals.wordsUnique}`);
 ok('今日挑战统计回写（今日局数 / 答对数 / 不同游戏数）', ov1.data.totals.todayPlays >= 3 && ov1.data.totals.todayCorrect >= 10 && ov1.data.totals.todayGames >= 3, `plays=${ov1.data.totals.todayPlays} correct=${ov1.data.totals.todayCorrect} games=${ov1.data.totals.todayGames}`);
 
+// 游戏错词本
+ok('错词本返回词条信息（英文 / 释义 / 次数）', Array.isArray(ov1.data.mistakes) && ov1.data.mistakes.length === 1 && ov1.data.mistakes[0].id === w2 && ov1.data.mistakes[0].w && ov1.data.mistakes[0].zhShort && ov1.data.mistakes[0].count === 1, JSON.stringify(ov1.data.mistakes?.[0]));
+await req('POST', '/api/games/result', { gameId: 'jet', score: 400, correct: 1, total: 2, words: [w1], wrongWords: [w2, w0], durationMs: 40000 });
+const ovM = await req('GET', '/api/games');
+const m2 = ovM.data.mistakes?.find((x) => x.id === w2); const m0 = ovM.data.mistakes?.find((x) => x.id === w0);
+ok('同一错词累计次数并按次数降序', m2?.count === 2 && m0?.count === 1 && ovM.data.mistakes[0].id === w2, `w2=${m2?.count} w0=${m0?.count}`);
+const exporters = await req('GET', '/api/export');
+ok('导出数据包含游戏错词本', Array.isArray(exporters.data.gameMistakes) && exporters.data.gameMistakes.some((x) => x.word_id === w2 && x.count === 2));
+
+// 本周同机榜
+ok('本周同机榜结构与当前用户标记', Array.isArray(ovM.data.weeklyBoard) && ovM.data.weeklyBoard.length >= 1 && ovM.data.weeklyBoard[0].name && ovM.data.weeklyBoard[0].isMe === true && ovM.data.myWeek?.rank === 1 && ovM.data.weeklyBoard[0].scoreSum >= 1600, JSON.stringify(ovM.data.weeklyBoard[0]));
+
+// 清空错词本（保留战绩）
+const clearRes = await req('POST', '/api/games/mistakes/clear');
+const ovClear = await req('GET', '/api/games');
+ok('清空错词本后误词清零、战绩仍保留', clearRes.status === 200 && clearRes.data.ok === true && ovClear.data.mistakes.length === 0 && ovClear.data.totals.plays >= 5, `plays=${ovClear.data.totals.plays}`);
+
 // 农场存档
 const farm0 = await req('GET', '/api/games/farm');
 ok('新账号农场无存档', farm0.status === 200 && farm0.data.state === null);
@@ -61,11 +79,14 @@ ok('农场存档读取一致', farm1.data.state?.coins === 21 && farm1.data.stat
 const badFarm = await req('PUT', '/api/games/farm', { state: ['bad'] });
 ok('非法农场存档被拒绝（400）', badFarm.status === 400);
 
-// 清零并确认游戏/农场记录被清空
+// 清零并确认游戏/农场/错词本/周榜记录被清空
+await req('POST', '/api/games/result', { gameId: 'keep', score: 500, correct: 2, total: 2, words: [w0], wrongWords: [w0], durationMs: 30000 });
+const ovBefore = await req('GET', '/api/games');
 await req('POST', '/api/reset', {});
 const farm2 = await req('GET', '/api/games/farm');
 const ov2 = await req('GET', '/api/games');
 ok('重置学习数据同时清空游戏与农场', farm2.data.state === null && ov2.data.totals.plays === 0 && ov2.data.totals.todayGameXp === 0);
+ok('重置同时清空游戏错词本与本周榜', ovBefore.data.mistakes.length === 1 && ov2.data.mistakes.length === 0 && ov2.data.weeklyBoard.length === 0 && ov2.data.myWeek === null);
 
 console.log(`\n=== 游戏与农场测试：${pass} 通过 / ${fail} 失败 ===`);
 if (fail) process.exit(1);

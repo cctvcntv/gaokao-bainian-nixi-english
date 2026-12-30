@@ -72,6 +72,9 @@ export function recordGame(uid, body = {}) {
   const words = Array.isArray(body.words)
     ? [...new Set(body.words.map((x) => String(x || '').toLowerCase().trim().slice(0, 40)).filter(Boolean))].slice(0, 40)
     : [];
+  const wrongWords = Array.isArray(body.wrongWords)
+    ? [...new Set(body.wrongWords.map((x) => String(x || '').toLowerCase().trim().slice(0, 40)).filter((id) => id && (CORE_MAP.has(id) || WORD_MAP.has(id))))].slice(0, 20)
+    : [];
   const nowIso = new Date().toISOString();
   const used = todayGameXp(uid);
   const baseXp = Math.max(3, Math.min(24, 3 + correct * 2 + Math.min(5, Math.floor(score / 500))));
@@ -80,8 +83,11 @@ export function recordGame(uid, body = {}) {
     .run(uid, gameId, score, correct, total, JSON.stringify(words), durationMs, xp, nowIso);
   if (xp > 0) bumpDaily(uid, { xp, minutes: Math.max(1, Math.min(20, Math.round(durationMs / 60000))) });
   logActivity(uid, { kind: 'game', ref: gameId, correct: total > 0 ? correct / total >= 0.6 : true, durationMs });
+  for (const wid of wrongWords) {
+    db.prepare('INSERT INTO game_mistakes(user_id,word_id,count,last_at) VALUES(?,?,1,?) ON CONFLICT(user_id,word_id) DO UPDATE SET count=count+1, last_at=excluded.last_at').run(uid, wid, nowIso);
+  }
   return {
-    id: Number(info.lastInsertRowid), gameId, score, correct, total, words, durationMs, xpEarned: xp,
+    id: Number(info.lastInsertRowid), gameId, score, correct, total, words, wrongWords, durationMs, xpEarned: xp,
     todayGameXp: used + xp, dailyXpCap: DAILY_GAME_XP_CAP, dailyCapReached: used + xp >= DAILY_GAME_XP_CAP,
   };
 }
@@ -105,6 +111,25 @@ export function getGamesOverview(uid) {
   const today = todayStr();
   const trow = db.prepare('SELECT COUNT(*) plays, COALESCE(SUM(correct),0) correct, COUNT(DISTINCT game_id) games FROM game_sessions WHERE user_id=? AND created_at>=? AND created_at<=?')
     .get(uid, new Date(startOfDay(today)).toISOString(), new Date(endOfDay(today)).toISOString());
+  const mistakes = db.prepare('SELECT word_id, count, last_at FROM game_mistakes WHERE user_id=? ORDER BY count DESC, last_at DESC LIMIT 12').all(uid).map((r) => {
+    const data = CORE_MAP.get(r.word_id) || WORD_MAP.get(r.word_id);
+    if (!data) return null;
+    return { id: r.word_id, w: data.w, phonetic: data.phonetic || '', pos: data.pos || '', zhShort: shortZh(data.zh), zh: data.zh || '', count: Number(r.count) || 0, lastAt: r.last_at || null };
+  }).filter(Boolean);
+  // 本周同机榜（周一 00:00 起，同一台设备上的全部账号按本周累计得分排名）
+  const d0 = new Date(`${today}T12:00:00`); const wd0 = d0.getDay(); d0.setDate(d0.getDate() + (wd0 === 0 ? -6 : 1 - wd0));
+  const weekStartIso = new Date(startOfDay(dateStr(d0))).toISOString();
+  const boardRows = db.prepare(`SELECT u.id uid, COALESCE(NULLIF(u.display_name,''), u.username) name, COUNT(*) plays, COALESCE(SUM(g.score),0) scoreSum, COALESCE(SUM(g.correct),0) correct, COALESCE(SUM(g.total),0) total
+    FROM game_sessions g JOIN users u ON u.id=g.user_id WHERE g.created_at>=? GROUP BY u.id ORDER BY scoreSum DESC, plays DESC LIMIT 10`).all(weekStartIso);
+  const weeklyBoard = boardRows.map((r, i) => ({ rank: i + 1, name: r.name, plays: Number(r.plays) || 0, scoreSum: Number(r.scoreSum) || 0, correct: Number(r.correct) || 0, total: Number(r.total) || 0, isMe: Number(r.uid) === Number(uid) }));
+  let myWeek = weeklyBoard.find((r) => r.isMe) || null;
+  if (!myWeek) {
+    const own = db.prepare('SELECT COUNT(*) plays, COALESCE(SUM(score),0) scoreSum, COALESCE(SUM(correct),0) correct, COALESCE(SUM(total),0) total FROM game_sessions WHERE user_id=? AND created_at>=?').get(uid, weekStartIso);
+    if (Number(own?.plays || 0) > 0) {
+      const higher = db.prepare('SELECT COUNT(*) c FROM (SELECT user_id, SUM(score) s FROM game_sessions WHERE created_at>=? GROUP BY user_id HAVING s > ?)').get(weekStartIso, own.scoreSum);
+      myWeek = { rank: Number(higher?.c || 0) + 1, name: '我', plays: Number(own.plays) || 0, scoreSum: Number(own.scoreSum) || 0, correct: Number(own.correct) || 0, total: Number(own.total) || 0, isMe: true };
+    }
+  }
   return {
     games,
     totals: {
@@ -112,7 +137,15 @@ export function getGamesOverview(uid) {
       todayPlays: Number(trow?.plays || 0), todayCorrect: Number(trow?.correct || 0), todayGames: Number(trow?.games || 0),
     },
     recent,
+    mistakes,
+    weeklyBoard,
+    myWeek,
   };
+}
+
+export function clearGameMistakes(uid) {
+  db.prepare('DELETE FROM game_mistakes WHERE user_id=?').run(uid);
+  return { ok: true };
 }
 
 /* ---------------- 农场存档（每用户一份） ---------------- */

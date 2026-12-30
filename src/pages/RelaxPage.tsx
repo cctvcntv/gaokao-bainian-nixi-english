@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Gamepad2, Play, Clock3, Trophy, Sparkles, ArrowRight, Info, History, Shuffle, Music, Volume2, VolumeX, Lock, Star, CheckCircle2, Flame, Medal,
+  BookMarked, ListOrdered, Trash2, Crown,
 } from 'lucide-react';
-import { apiGet } from '../api';
+import { apiGet, apiPost, speakText } from '../api';
 import { audio } from '../audio';
-import { Loading, PageHead, Badge, Bar } from '../components/ui';
+import { Loading, PageHead, Badge, Bar, useToast } from '../components/ui';
 import { PetAvatar } from '../components/PetDock';
 import GameCover, { GAME_CATEGORY } from '../games/art';
 
@@ -20,6 +21,8 @@ export default function RelaxPage() {
   const [err, setErr] = useState('');
   const [cat, setCat] = useState('全部');
   const [au, setAu] = useState(audio.getState());
+  const [clearing, setClearing] = useState(false);
+  const toast = useToast();
 
   useEffect(() => {
     apiGet('/api/games').then(setData).catch((e) => setErr(e.message));
@@ -33,6 +36,9 @@ export default function RelaxPage() {
   const games = data?.games || [];
   const totals = data?.totals || { todayGameXp: 0, dailyXpCap: 60, plays: 0, wordsUnique: 0, todayPlays: 0, todayCorrect: 0, todayGames: 0 };
   const recent = data?.recent || [];
+  const mistakes = data?.mistakes || [];
+  const weeklyBoard = data?.weeklyBoard || [];
+  const myWeek = data?.myWeek || null;
 
   const challenges: Challenge[] = useMemo(() => [
     { id: 'plays', emoji: '🎮', title: '今日玩满 3 局', sub: '学累了就玩一局，3 分钟换个脑子', done: Math.min(3, totals.todayPlays || 0), goal: 3 },
@@ -63,6 +69,15 @@ export default function RelaxPage() {
   const shown = cat === '全部' ? games : games.filter((g: any) => (GAME_CATEGORY[g.id] || '经典益智') === cat);
   const randomPlay = () => { audio.unlock(); audio.sfx('click'); const pool = shown.length ? shown : games; if (pool.length) nav(`/relax/${pool[Math.floor(Math.random() * pool.length)].id}`); };
   const openGame = (id: string) => { audio.unlock(); audio.sfx('click'); nav(`/relax/${id}`); };
+  const clearMistakes = async () => {
+    if (clearing) return;
+    setClearing(true); audio.sfx('click');
+    try {
+      await apiPost('/api/games/mistakes/clear');
+      setData((d: any) => ({ ...d, mistakes: [] }));
+      toast('游戏错词本已清空');
+    } catch (e: any) { toast(e.message || '清空失败'); } finally { setClearing(false); }
+  };
 
   return (
     <div className="relax-page">
@@ -209,6 +224,54 @@ export default function RelaxPage() {
               <div className="bi-body"><b>{b.name}</b><small>{b.desc}</small></div>
             </div>
           ))}
+        </div>
+      </div>
+
+      <div className="two-col mt-4 relax-extra">
+        <div className="card relax-mistakes">
+          <div className="card-title between">
+            <span className="row" style={{ gap: 7, alignItems: 'center' }}><BookMarked size={17} /> 游戏错词本 <span className="small muted" style={{ fontWeight: 400 }}>· 各游戏答错的词会自动收集</span></span>
+            {mistakes.length > 0 && (
+              <button className="btn btn-ghost btn-sm" onClick={clearMistakes} disabled={clearing}><Trash2 size={13} /> {clearing ? '清空中…' : '清空'}</button>
+            )}
+          </div>
+          {mistakes.length === 0 ? (
+            <div className="small muted mt-2">还没有错词。玩游戏时听错、认错或拼错的单词会记到这里，按错误次数排序，方便集中复看与朗读。</div>
+          ) : (
+            <div className="mistake-list mt-2">
+              {mistakes.map((m: any) => (
+                <div key={m.id} className="mistake-row">
+                  <div className="grow">
+                    <b>{m.w}</b>
+                    <span>{m.phonetic ? `${m.phonetic} ` : ''}{m.zhShort}</span>
+                  </div>
+                  <Badge tone="coral">错 {m.count} 次</Badge>
+                  <button className="icon-btn" title="朗读" aria-label={`朗读 ${m.w}`} onClick={() => { audio.unlock(); speakText(m.w); }}><Volume2 size={15} /></button>
+                  <button className="btn btn-ghost btn-sm" onClick={() => { audio.sfx('click'); nav(`/words/${m.id}`); }}>查看</button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="card relax-weekly">
+          <div className="card-title between">
+            <span className="row" style={{ gap: 7, alignItems: 'center' }}><ListOrdered size={17} /> 本周同机榜 <span className="small muted" style={{ fontWeight: 400 }}>· 同一台设备全部账号</span></span>
+            {myWeek && <Badge tone="amber"><Crown size={11} /> 我第 {myWeek.rank} 名</Badge>}
+          </div>
+          {weeklyBoard.length === 0 ? (
+            <div className="small muted mt-2">本周还没有人开玩。完成任意一局，就能在这里留下本周的第一份成绩。</div>
+          ) : (
+            <div className="weekly-list mt-2">
+              {weeklyBoard.map((r: any) => (
+                <div key={`${r.rank}-${r.name}`} className={`weekly-row ${r.isMe ? 'me' : ''}`}>
+                  <span className={`wr-rank r${r.rank}`}>{r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : r.rank}</span>
+                  <div className="grow"><b>{r.name}{r.isMe ? '（我）' : ''}</b><span>{r.plays} 局 · 答对 {r.correct}/{r.total}</span></div>
+                  <b className="wr-score">{Math.round(r.scoreSum)}</b>
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="tiny muted" style={{ marginTop: 8, lineHeight: 1.6 }}>只统计本周一 00:00 起的游戏得分；同一台设备上的多个账号各自独立记录，用于互相鼓劲，不上传云端。</div>
         </div>
       </div>
 

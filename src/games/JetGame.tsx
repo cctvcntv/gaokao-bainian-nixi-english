@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, Heart } from 'lucide-react';
-import type { GameProps, GameWord } from './shared';
+import { recordGameMistake, type GameProps, type GameWord } from './shared';
 import { audio } from '../audio';
 import { ModePicker, WgHud, lettersOf, letterOptions, speakWord, useElapsed, useRaf, wordOptions } from './wordGameKit';
 import { fmtClock, shuffle } from '../api';
@@ -150,14 +150,15 @@ export default function JetGame({ pack, onFinish }: GameProps) {
       enemy.flash = 'ok'; enemy.flashAt = now;
       spawnParticles(enemy.x, enemy.y, '#5eead4', 18);
       s.combo += 1;
-      const bonus = 100 + Math.min(100, (s.combo - 1) * 10);
+      const streakBonus = s.combo > 0 && s.combo % 5 === 0 ? 50 : 0;
+      const bonus = 100 + Math.min(100, (s.combo - 1) * 10) + streakBonus;
       s.score += bonus;
       audio.sfx('laser'); audio.sfx(s.combo > 1 ? 'combo' : 'correct', { combo: s.combo });
       audio.sfx('explode', { vol: 0.6 });
       if (modeRef.current === 'listen') {
         lockRef.current = true;
         if (!info.hadError) s.correct += 1;
-        syncHud(); flashBanner(`击落正确 +${bonus}`, 750);
+        syncHud(); flashBanner(`击落正确 +${bonus}${streakBonus ? ' · 5连击奖励' : ''}`, 750);
         later(() => startRound(idxRef.current + 1), 520);
       } else {
         const word = info.word; const ls = lettersOf(word.w);
@@ -177,6 +178,7 @@ export default function JetGame({ pack, onFinish }: GameProps) {
     } else {
       enemy.flash = 'bad'; enemy.flashAt = now;
       info.hadError = true;
+      recordGameMistake(info.word.id);
       s.combo = 0; s.hearts = Math.max(0, s.hearts - 1);
       spawnParticles(enemy.x, enemy.y, '#ff6b6b', 14);
       audio.sfx('wrong'); audio.sfx('hit', { vol: 0.6 });

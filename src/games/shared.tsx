@@ -9,8 +9,14 @@ export interface GameWord {
   memory?: any;
 }
 export interface GameResult {
-  score: number; correct: number; total: number; words: string[]; durationMs: number;
+  score: number; correct: number; total: number; words: string[]; durationMs: number; wrongWords?: string[];
 }
+
+/** 跨游戏错词袋：本局答错的单词 id 会在结算时随战绩提交到游戏错词本 */
+const mistakeBag = new Set<string>();
+export function recordGameMistake(id: string | undefined | null) { const k = String(id || '').toLowerCase().trim(); if (k) mistakeBag.add(k); }
+export function resetGameMistakes() { mistakeBag.clear(); }
+export function drainGameMistakes(): string[] { const list = [...mistakeBag]; mistakeBag.clear(); return list; }
 export interface GameProps {
   pack: GameWord[];
   onFinish: (r: GameResult) => void;
@@ -83,7 +89,9 @@ export function WordQuizModal({ word, pack, title = '词义空投', hint = '选�
   const choose = (idx: number) => {
     if (picked !== null || doneRef.current) return;
     setPicked(idx);
-    audio.sfx(!!latest.current.options[idx]?.correct ? 'correct' : 'wrong');
+    const ok = !!latest.current.options[idx]?.correct;
+    if (!ok) recordGameMistake(latest.current.word?.id);
+    audio.sfx(ok ? 'correct' : 'wrong');
     speakText(latest.current.word?.w || '');
     timerRef.current = setTimeout(() => finish(idx), 1500);
   };

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Volume2, Heart, Shield, Info, Bomb } from 'lucide-react';
-import type { GameProps, GameWord } from './shared';
+import { recordGameMistake, type GameProps, type GameWord } from './shared';
 import { audio } from '../audio';
 import { ModePicker, SpellBox, WgHud, speakWord, wordOptions } from './wordGameKit';
 import { fmtClock, shuffle } from '../api';
@@ -41,6 +41,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
   const finishedRef = useRef(false);
   const wordRef = useRef<GameWord | null>(null);
   const spellDoneRef = useRef(false);
+  const pickAtRef = useRef(Date.now());
   const onFinishRef = useRef(onFinish); onFinishRef.current = onFinish;
 
   useEffect(() => {
@@ -98,6 +99,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
     setBoom(false); setCastleHit(false); setStageSafe('pick'); syncHud();
     setMarchKey((k) => k + 1);
     touchedRef.current.push(w.id);
+    pickAtRef.current = Date.now();
     later(() => speakWord(w.w), 280);
     // 挑战赛：小怪 8 秒后闯进城门（练习赛不限时）
     if (modeRef.current === 'defend') {
@@ -106,6 +108,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
         const s = stateRef.current;
         waveResolvedRef.current = true;
         s.total += 1; s.combo = 0;
+        recordGameMistake(w.id);
         setCastleHit(true);
         audio.sfx('wrong'); audio.sfx('hit', { vol: 0.7 });
         const dead = loseHeart();
@@ -137,11 +140,15 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
     waveResolvedRef.current = true;
     setEnemies((prev) => prev.map((e, idx) => ({ ...e, picked: idx === i })));
     if (target.correct) {
+      const quick = Date.now() - pickAtRef.current < 2600;
+      const pickBonus = quick ? 30 : 10;
+      s.score += pickBonus; syncHud();
       audio.sfx('correct');
-      flashBanner('听音命中！再拼出单词发射炮塔', 1000);
+      flashBanner(`听音命中 +${pickBonus}${quick ? '（神速）' : ''}！再拼出单词发射炮塔`, 1000);
       setStageSafe('spell');
     } else {
       s.total += 1; s.combo = 0;
+      recordGameMistake(w.id);
       audio.sfx('wrong');
       const dead = loseHeart();
       flashBanner(`认错了！正确是「${w.w}」`, 1100);
@@ -152,6 +159,7 @@ export default function KeepGame({ pack, onFinish }: GameProps) {
 
   const onSpellWrong = () => {
     const s = stateRef.current;
+    recordGameMistake(wordRef.current?.id);
     s.combo = 0; syncHud();
     const dead = loseHeart();
     if (dead) return;
