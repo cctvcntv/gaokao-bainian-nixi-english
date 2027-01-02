@@ -23,12 +23,33 @@ import { getGamesOverview, getGameWordPack, recordGame, getFarmState, putFarmSta
 
 initDefaultUser();
 const app = express();
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Permissions-Policy', 'camera=(), geolocation=(), microphone=(self)');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+  next();
+});
 app.use(express.json({ limit: '2mb' }));
 
 const wrap = (fn) => (req, res) => Promise.resolve(fn(req, res)).catch((e) => {
   console.error('[api error]', req.method, req.path, e.message);
   if (!res.headersSent) res.status(e.status && e.status >= 400 && e.status < 600 ? e.status : 500).json({ error: e.message || '服务器内部错误' });
 });
+
+// 登录防爆破：同一 IP + 用户名连续失败 8 次后锁定 10 分钟（成功登录后清零）
+const LOGIN_FAIL_LIMIT = 8;
+const LOGIN_FAIL_WINDOW = 10 * 60 * 1000;
+const loginFails = new Map();
+const loginKey = (req, username) => `${req.ip || req.socket?.remoteAddress || 'local'}|${String(username || '').trim().toLowerCase()}`;
+const cleanupTimer = setInterval(() => {
+  const now = Date.now();
+  for (const [k, v] of loginFails) if (now - v.first > LOGIN_FAIL_WINDOW) loginFails.delete(k);
+}, 60 * 1000);
+if (cleanupTimer.unref) cleanupTimer.unref();
 
 function parseCookies(req) {
   const out = {};
@@ -73,8 +94,19 @@ app.post('/api/auth/register', wrap(async (req, res) => {
 }));
 app.post('/api/auth/login', wrap(async (req, res) => {
   const { username, password } = req.body || {};
+  const key = loginKey(req, username);
+  const rec = loginFails.get(key);
+  if (rec && Date.now() - rec.first < LOGIN_FAIL_WINDOW && rec.n >= LOGIN_FAIL_LIMIT) {
+    return res.status(429).json({ error: '登录尝试过于频繁，请 10 分钟后再试' });
+  }
   const row = verifyUser(username, password);
-  if (!row) return res.status(400).json({ error: '用户名或密码不正确' });
+  if (!row) {
+    const cur = (!rec || Date.now() - rec.first >= LOGIN_FAIL_WINDOW) ? { n: 0, first: Date.now() } : rec;
+    cur.n += 1;
+    loginFails.set(key, cur);
+    return res.status(400).json({ error: '用户名或密码不正确' });
+  }
+  loginFails.delete(key);
   const token = createToken(row.id); setAuthCookie(res, token);
   res.json({ user: publicUser(getUserById(row.id)) });
 }));
@@ -512,17 +544,39 @@ app.put('/api/games/farm', wrap(async (req, res) => { res.json(putFarmState(req.
 /* ---------------- 静态资源与 SPA 回退 ---------------- */
 const DIST = path.join(ROOT, 'dist');
 if (fs.existsSync(DIST)) {
-  app.use(express.static(DIST, { index: false }));
+  app.use(express.static(DIST, {
+    index: false,
+    setHeaders: (res, fp) => { if (/[\\/]assets[\\/]/.test(fp)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable'); },
+  }));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api/')) return next();
+    res.setHeader('Cache-Control', 'no-cache');
     res.sendFile(path.join(DIST, 'index.html'));
   });
 }
 app.use((req, res) => res.status(404).json({ error: '接口不存在' }));
+// 统一异常出口：JSON 解析失败 / 请求体过大 / 未预期异常均返回 JSON，且不向客户端泄露堆栈
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err?.type === 'entity.too.large') return res.status(413).json({ error: '请求内容过大' });
+  if (err instanceof SyntaxError && 'body' in err) return res.status(400).json({ error: '请求 JSON 格式不正确' });
+  console.error('[server error]', req.method, req.path, err?.message || err);
+  res.status(500).json({ error: '服务器内部错误' });
+});
 
 const PORT = Number(process.env.PORT) || 8789;
 const HOST = process.env.HOST || '127.0.0.1';
-app.listen(PORT, HOST, () => {
+const server = app.listen(PORT, HOST, () => {
   console.log(`[english] 百日逆袭 · 高考英语 已启动: http://${HOST}:${PORT}`);
   console.log(`[english] 词库 ${WORD_MAP.size} 词 / 精讲 ${CORE_WORDS.length} / 精读 ${READINGS.length} / 句子 ${SENTENCES.length} / 语法 ${GRAMMAR.modules?.length || 0} / 微模考 ${EXAMS.length}`);
 });
+server.on('error', (e) => { console.error('[english] 启动失败:', e.message); process.exit(1); });
+let shuttingDown = false;
+function shutdown(signal) {
+  if (shuttingDown) return; shuttingDown = true;
+  console.log(`[english] 收到 ${signal}，正在安全退出…`);
+  server.close(() => { try { db.close(); } catch { /* ignore */ } process.exit(0); });
+  setTimeout(() => process.exit(0), 2500).unref();
+}
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));

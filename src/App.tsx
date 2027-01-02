@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Routes, Route, NavLink, useLocation, Navigate } from 'react-router-dom';
+import { Routes, Route, NavLink, Link, useLocation, Navigate } from 'react-router-dom';
+import ErrorBoundary from './components/ErrorBoundary';
 import { AuthProvider, useAuth } from './auth';
 import LoginPage from './pages/LoginPage';
 import {
@@ -200,19 +201,36 @@ function Gated() {
         <Route path="/report" element={<ReportPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/login" element={<Navigate to="/" replace />} />
-        <Route path="*" element={<div className="card" style={{ textAlign: 'center', padding: 44 }}>页面不存在，<a href="/" style={{ color: 'var(--coral)', fontWeight: 700 }}>返回今日学习</a></div>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
   );
 }
 
+function NotFound() {
+  return (
+    <div className="card nf-card">
+      <div className="nf-code" aria-hidden="true">404</div>
+      <div className="nf-title">页面走丢了</div>
+      <div className="nf-sub">这个地址不存在，可能是链接写错或页面已调整。可以回到今日学习继续，或者去单词游乐场放松一下。</div>
+      <div className="row nf-actions">
+        <Link className="btn btn-primary" to="/">返回今日学习</Link>
+        <Link className="btn btn-soft" to="/relax">去单词游乐场</Link>
+        <Link className="btn btn-ghost" to="/words">去词库</Link>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   return (
-    <ToastProvider>
-      <AuthProvider>
-        <Gated />
-        <LicenseRequiredModal />
-      </AuthProvider>
-    </ToastProvider>
+    <ErrorBoundary>
+      <ToastProvider>
+        <AuthProvider>
+          <Gated />
+          <LicenseRequiredModal />
+        </AuthProvider>
+      </ToastProvider>
+    </ErrorBoundary>
   );
 }
